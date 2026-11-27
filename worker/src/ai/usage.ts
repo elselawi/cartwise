@@ -15,6 +15,7 @@ export type Feature =
   | 'photo'
   | 'meal'
   | 'substitutes'
+  | 'fridge'
   | 'assistant'
   | 'receipt'
   | 'photo_add'

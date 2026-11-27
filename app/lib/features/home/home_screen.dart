@@ -85,6 +85,21 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         _Suggestion(seed.nameEn, seed.nameEn, seed.aisleId, false, 'seed'),
       );
     }
+    final history = ref.read(historyProvider(widget.houseId)).value ?? const [];
+    for (final entry in history) {
+      if (entry.name.toLowerCase().startsWith(value.toLowerCase()) &&
+          value.trim().isNotEmpty) {
+        local.add(
+          _Suggestion(
+            entry.name,
+            entry.name,
+            entry.aisleId,
+            false,
+            'history',
+          ),
+        );
+      }
+    }
     final open = _openItems();
     for (final item in open) {
       if (item.status == 'open' &&
@@ -131,7 +146,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               .suggest(
                 widget.houseId,
                 q: value.trim(),
-                recent: open.take(10).map((e) => e.name).toList(),
+                recent: [
+                  ...history.take(8).map((e) => e.name),
+                  ...open.take(10).map((e) => e.name),
+                ].take(10).toList(),
               );
           final merged = _merge([
             ..._suggestions,

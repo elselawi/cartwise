@@ -21,11 +21,29 @@ export function budgetGate(spendMicros: number, budgetMicros: number): BudgetGat
 /** Features paused automatically when the house reaches the degrade threshold. */
 export function featureAllowed(
   gate: BudgetGate,
-  feature: 'enrich' | 'market' | 'jev' | 'photo' | 'autocomplete' | 'alt' | 'meal' | 'substitutes',
+  feature:
+    | 'enrich'
+    | 'market'
+    | 'jev'
+    | 'photo'
+    | 'autocomplete'
+    | 'alt'
+    | 'meal'
+    | 'substitutes'
+    | 'receipt'
+    | 'fridge',
 ): boolean {
   if (gate.state === 'paused') return false;
   if (gate.state === 'degraded') {
-    return feature === 'enrich' || feature === 'market' || feature === 'jev' || feature === 'meal' || feature === 'substitutes';
+    return (
+      feature === 'enrich' ||
+      feature === 'market' ||
+      feature === 'jev' ||
+      feature === 'meal' ||
+      feature === 'substitutes' ||
+      feature === 'receipt' ||
+      feature === 'fridge'
+    );
   }
   return true;
 }

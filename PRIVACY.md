@@ -22,7 +22,7 @@ Cloudflare (Workers, D1, KV, R2, Queues, Durable Objects, Analytics Engine). AI 
 
 ## What is sent to AI providers
 
-When AI features run: item text, house country/city/language, dietary rules and household profile. Receipt/package photos only in v1.1 photo features. We never send email addresses, names, Google account data or another house's key. OpenRouter routes requests to model providers (for example DeepSeek, Google, Recraft, Black Forest Labs, ByteDance) under its own policy.
+When AI features run: item text, house country/city/language, dietary rules and household profile. When you choose to scan a receipt or photograph your fridge, the photo is sent to the vision model so it can extract products, prices, stock and meal suggestions; the raw photos are not stored by Cartwise, only the extracted receipt lines and your purchase history. We never send email addresses, names, Google account data or another house's key. OpenRouter routes requests to model providers (for example DeepSeek, Google, Recraft, Black Forest Labs, ByteDance) under its own policy.
 
 ## Retention
 

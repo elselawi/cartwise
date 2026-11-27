@@ -2,8 +2,10 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 
+import '../../core/api/models.dart';
 import '../../core/db/database.dart';
 import '../../core/format.dart';
 import '../../core/providers.dart';
@@ -19,8 +21,10 @@ class InsightsScreen extends ConsumerStatefulWidget {
 
 class _InsightsScreenState extends ConsumerState<InsightsScreen> {
   Map<String, dynamic>? _remote;
+  List<Map<String, dynamic>> _priceAlerts = const [];
   Object? _error;
   bool _loaded = false;
+  bool _scanningReceipt = false;
 
   @override
   void initState() {
@@ -30,10 +34,16 @@ class _InsightsScreenState extends ConsumerState<InsightsScreen> {
 
   Future<void> _load() async {
     try {
-      final data = await ref.read(apiClientProvider).insights(widget.houseId);
+      final api = ref.read(apiClientProvider);
+      final data = await api.insights(widget.houseId);
+      final alerts = await api.priceAlerts(widget.houseId);
+      if (alerts.isNotEmpty) {
+        unawaited(api.priceAlerts(widget.houseId, markSeen: true));
+      }
       if (!mounted) return;
       setState(() {
         _remote = data;
+        _priceAlerts = alerts;
         _error = null;
         _loaded = true;
       });
@@ -44,6 +54,155 @@ class _InsightsScreenState extends ConsumerState<InsightsScreen> {
         _loaded = true;
       });
     }
+  }
+
+  Future<void> _scanReceipt() async {
+    final l10n = AppLocalizations.of(context);
+    final source = await showModalBottomSheet<ImageSource>(
+      context: context,
+      builder: (context) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: const Icon(Icons.photo_camera_outlined),
+              title: Text(l10n.fromCamera),
+              onTap: () => Navigator.pop(context, ImageSource.camera),
+            ),
+            ListTile(
+              leading: const Icon(Icons.photo_library_outlined),
+              title: Text(l10n.fromGallery),
+              onTap: () => Navigator.pop(context, ImageSource.gallery),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (source == null || !mounted) return;
+    final file = await ImagePicker().pickImage(
+      source: source,
+      maxWidth: 1800,
+      imageQuality: 82,
+    );
+    if (file == null || !mounted) return;
+    setState(() => _scanningReceipt = true);
+    try {
+      final bytes = await file.readAsBytes();
+      final data = await ref
+          .read(apiClientProvider)
+          .scanReceipt(widget.houseId, bytes);
+      await _load();
+      unawaited(ref.read(syncEngineProvider).syncNow());
+      if (!mounted) return;
+      await _showReceipt(data);
+    } on ApiException catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(e.message)),
+        );
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('${l10n.error}: ${errorMessage(e)}')),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _scanningReceipt = false);
+    }
+  }
+
+  Future<void> _showReceipt(Map<String, dynamic> data) async {
+    final l10n = AppLocalizations.of(context);
+    final house = ref.read(houseProvider(widget.houseId)).value;
+    if (house == null) return;
+    final changes = ((data['priceChanges'] as List?) ?? const [])
+        .whereType<Map>()
+        .map((e) => e.cast<String, dynamic>())
+        .toList();
+    final items = ((data['items'] as List?) ?? const []).whereType<Map>().length;
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (context) => SafeArea(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 620),
+          child: ListView(
+            shrinkWrap: true,
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 28),
+            children: [
+              Text(
+                l10n.receiptScanned,
+                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const SizedBox(height: 12),
+              if ((data['storeName'] as String?)?.isNotEmpty ?? false)
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.storefront_outlined),
+                  title: Text(l10n.storeDetected),
+                  subtitle: Text(data['storeName'] as String),
+                ),
+              if (data['totalMinor'] is num)
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.receipt_long_outlined),
+                  title: Text(l10n.receiptTotal),
+                  trailing: Text(
+                    moneyText(house, (data['totalMinor'] as num).toInt()),
+                    style: const TextStyle(fontWeight: FontWeight.w700),
+                  ),
+                ),
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.shopping_basket_outlined),
+                title: Text('$items ${items == 1 ? 'item' : 'items'}'),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                l10n.priceChanges,
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              if (changes.isEmpty)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                  child: Text(
+                    l10n.noPriceChanges,
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                )
+              else
+                for (final change in changes)
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(change['name']?.toString() ?? ''),
+                    subtitle: Text(
+                      '${moneyText(house, (change['oldTypMinor'] as num?)?.toInt() ?? 0)} → '
+                      '${moneyText(house, (change['newTypMinor'] as num?)?.toInt() ?? 0)}',
+                    ),
+                    trailing: Text(
+                      '${(change['pct'] as num?)?.toStringAsFixed(1) ?? ''}%',
+                      style: TextStyle(
+                        color: (change['pct'] as num?) != null &&
+                                (change['pct'] as num) > 0
+                            ? Theme.of(context).colorScheme.error
+                            : Theme.of(context).colorScheme.primary,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 
   @override
@@ -68,6 +227,23 @@ class _InsightsScreenState extends ConsumerState<InsightsScreen> {
       child: Scaffold(
         appBar: AppBar(
           title: Text(l10n.insights),
+          actions: [
+            if (_scanningReceipt)
+              const Padding(
+                padding: EdgeInsets.all(14),
+                child: SizedBox(
+                  width: 20,
+                  height: 20,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                ),
+              )
+            else
+              IconButton(
+                tooltip: l10n.scanReceipt,
+                icon: const Icon(Icons.document_scanner_outlined),
+                onPressed: _scanReceipt,
+              ),
+          ],
           bottom: TabBar(
             tabs: [
               Tab(text: l10n.thisMonth),
@@ -103,6 +279,7 @@ class _InsightsScreenState extends ConsumerState<InsightsScreen> {
     if (data.isEmpty && _error != null) return [_retryState(l10n)];
     return [
       if (_error != null) _errorBanner(l10n),
+      if (_priceAlerts.isNotEmpty) _priceAlertsCard(l10n),
       ...cards(),
     ];
   }
@@ -114,6 +291,57 @@ class _InsightsScreenState extends ConsumerState<InsightsScreen> {
         physics: const AlwaysScrollableScrollPhysics(),
         padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 16, 28),
         children: children,
+      ),
+    );
+  }
+
+  Widget _priceAlertsCard(AppLocalizations l10n) {
+    final house = ref.read(houseProvider(widget.houseId)).value;
+    if (house == null) return const SizedBox.shrink();
+    final scheme = Theme.of(context).colorScheme;
+    return Card(
+      margin: const EdgeInsets.only(bottom: 12),
+      color: scheme.secondaryContainer,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(Icons.price_change_outlined, color: scheme.onSecondaryContainer),
+                const SizedBox(width: 8),
+                Text(
+                  l10n.priceChanges,
+                  style: TextStyle(
+                    fontWeight: FontWeight.w700,
+                    color: scheme.onSecondaryContainer,
+                  ),
+                ),
+              ],
+            ),
+            for (final alert in _priceAlerts.take(5))
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                dense: true,
+                title: Text(alert['name']?.toString() ?? ''),
+                subtitle: Text(
+                  '${moneyText(house, (alert['old_typ_minor'] as num?)?.toInt() ?? 0)} → '
+                  '${moneyText(house, (alert['new_typ_minor'] as num?)?.toInt() ?? 0)}'
+                  '${(alert['store_name'] as String?)?.isNotEmpty ?? false ? ' · ${alert['store_name']}' : ''}',
+                ),
+                trailing: Text(
+                  '${(alert['pct'] as num?)?.toStringAsFixed(1) ?? ''}%',
+                  style: TextStyle(
+                    fontWeight: FontWeight.w700,
+                    color: ((alert['pct'] as num?) ?? 0) > 0
+                        ? scheme.error
+                        : scheme.primary,
+                  ),
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }

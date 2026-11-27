@@ -36,7 +36,17 @@ export async function gateForHouse(env: Env, house: HouseRow): Promise<BudgetGat
   return budgetGate(spend, house.ai_budget_usd_micros);
 }
 
-export type GatedFeature = 'enrich' | 'market' | 'jev' | 'photo' | 'autocomplete' | 'alt' | 'meal' | 'substitutes';
+export type GatedFeature =
+  | 'enrich'
+  | 'market'
+  | 'jev'
+  | 'photo'
+  | 'autocomplete'
+  | 'alt'
+  | 'meal'
+  | 'substitutes'
+  | 'receipt'
+  | 'fridge';
 
 export async function assertFeatureAllowed(
   env: Env,

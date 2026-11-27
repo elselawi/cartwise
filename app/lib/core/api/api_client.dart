@@ -354,6 +354,42 @@ class ApiClient {
         .toList();
   }
 
+  Future<Map<String, dynamic>> scanReceipt(
+    String houseId,
+    Uint8List bytes, {
+    String mimeType = 'image/jpeg',
+  }) =>
+      post('/api/v1/houses/$houseId/receipts', body: {
+        'images': ['data:$mimeType;base64,${base64Encode(bytes)}'],
+      });
+
+  Future<Map<String, dynamic>> fridgeMeals(
+    String houseId,
+    List<Uint8List> images, {
+    int? servings,
+  }) =>
+      post('/api/v1/houses/$houseId/meals/fridge', body: {
+        'images': [
+          for (final bytes in images)
+            'data:image/jpeg;base64,${base64Encode(bytes)}',
+        ],
+        'servings': ?servings,
+      });
+
+  Future<List<Map<String, dynamic>>> priceAlerts(
+    String houseId, {
+    bool markSeen = false,
+  }) async {
+    final data = await get(
+      '/api/v1/houses/$houseId/price-alerts',
+      query: {'markSeen': markSeen ? '1' : '0'},
+    );
+    return ((data['alerts'] as List?) ?? const [])
+        .whereType<Map>()
+        .map((e) => e.cast<String, dynamic>())
+        .toList();
+  }
+
   Future<MealPlan> planMeal(
     String houseId, {
     required String prompt,

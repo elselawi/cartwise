@@ -32,6 +32,14 @@ Production sign-in is **Google only** (OAuth web client). `seed:local` still cre
 
 `MAILER=log` prints any locally generated mail to the Worker console. `assets/data/catalog_seed.json` is a curated 1,200-item English + Arabic catalog used for instant offline categorization and autocomplete; `0004_catalog_seed.sql` pre-populates the same catalog in D1 so a fresh deployment has server-side suggestions and `/meta/starter` data before the first AI call.
 
+## AI features
+
+- **Enrichment cache**: catalog items, English aliases, aisle confidence, price estimates per country (45 days), alternatives and generated photos are global caches. Re-adding a known item usually reuses the catalog/aisle/price/photo and only runs the household-specific importance decision.
+- **Autocomplete history**: local suggestions merge the seed catalog, purchase history, open items and cached server answers. The server also receives recent purchased item names as context.
+- **Receipt scan**: History → scan icon. A receipt photo is sent to the vision model; extracted lines update `purchase_history`, the per-country `price_cache`, matching open-item prices, store names and a `price_alerts` inbox. Raw receipt images are not retained.
+- **Fridge meals**: Meals → **Cook from my fridge**. Up to three fridge/pantry photos are analysed and up to five meals are ranked by time and difficulty, with missing ingredients that can be added to the list.
+- **Price alerts**: changes of 5 % or more from a scanned receipt appear in the History tab and are stored for the house.
+
 ## Verify
 
 ```bash

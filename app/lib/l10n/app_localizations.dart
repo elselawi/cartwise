@@ -2143,6 +2143,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sign-in and account recovery are managed by Google. Cartwise never stores a password.'**
   String get googleAccountNote;
+
+  /// No description provided for @scanReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan receipt'**
+  String get scanReceipt;
+
+  /// No description provided for @scanReceiptBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Photograph a paper receipt. Cartwise reads the products and prices, updates your price history, and shows any changes.'**
+  String get scanReceiptBody;
+
+  /// No description provided for @fromCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera'**
+  String get fromCamera;
+
+  /// No description provided for @fromGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo library'**
+  String get fromGallery;
+
+  /// No description provided for @receiptScanned.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt scanned'**
+  String get receiptScanned;
+
+  /// No description provided for @receiptTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt total'**
+  String get receiptTotal;
+
+  /// No description provided for @priceChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Price changes'**
+  String get priceChanges;
+
+  /// No description provided for @noPriceChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'No significant price changes found.'**
+  String get noPriceChanges;
+
+  /// No description provided for @receiptNoItems.
+  ///
+  /// In en, this message translates to:
+  /// **'No product lines found on that receipt.'**
+  String get receiptNoItems;
+
+  /// No description provided for @storeDetected.
+  ///
+  /// In en, this message translates to:
+  /// **'Store'**
+  String get storeDetected;
+
+  /// No description provided for @cookFromFridge.
+  ///
+  /// In en, this message translates to:
+  /// **'Cook from my fridge'**
+  String get cookFromFridge;
+
+  /// No description provided for @fridgeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Take up to three photos of your fridge or pantry. AI will suggest meals you can make now, ranked by time and difficulty.'**
+  String get fridgeBody;
+
+  /// No description provided for @timeMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} min'**
+  String timeMinutes(Object count);
+
+  /// No description provided for @difficulty.
+  ///
+  /// In en, this message translates to:
+  /// **'Difficulty'**
+  String get difficulty;
+
+  /// No description provided for @easy.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy'**
+  String get easy;
+
+  /// No description provided for @medium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get medium;
+
+  /// No description provided for @hard.
+  ///
+  /// In en, this message translates to:
+  /// **'Hard'**
+  String get hard;
+
+  /// No description provided for @ingredientsYouHave.
+  ///
+  /// In en, this message translates to:
+  /// **'You have'**
+  String get ingredientsYouHave;
+
+  /// No description provided for @ingredientsMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing'**
+  String get ingredientsMissing;
+
+  /// No description provided for @addMissingToList.
+  ///
+  /// In en, this message translates to:
+  /// **'Add missing items'**
+  String get addMissingToList;
+
+  /// No description provided for @selectPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Select photos'**
+  String get selectPhotos;
 }
 
 class _AppLocalizationsDelegate

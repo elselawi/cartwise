@@ -91,6 +91,49 @@ export const MealOut = z.object({
     .max(40),
 });
 
+export const ReceiptItemSchema = z.object({
+  display_name: z.string().min(1).max(120),
+  name_en: z.string().min(1).max(120),
+  quantity: z.number().positive().nullable(),
+  unit: UnitEnum.nullable(),
+  total_price: z.number().positive(),
+  confidence: z.number().min(0).max(1),
+});
+
+export const ReceiptOut = z.object({
+  store_name: z.string().max(80).nullable(),
+  purchased_at: z.string().max(40).nullable(),
+  currency: z.string().max(3).nullable(),
+  total: z.number().positive().nullable(),
+  items: z.array(ReceiptItemSchema).min(1).max(60),
+});
+
+export const FridgeMealsOut = z.object({
+  meals: z
+    .array(
+      z.object({
+        title: z.string().min(1).max(120),
+        time_minutes: z.number().int().min(1).max(240),
+        difficulty: z.enum(['easy', 'medium', 'hard']),
+        ingredients_have: z.array(z.string().max(80)).max(20),
+        ingredients_missing: z
+          .array(
+            z.object({
+              display_name: z.string().min(1).max(80),
+              name_en: z.string().min(1).max(80),
+              quantity: z.number().positive().nullable(),
+              unit: UnitEnum.nullable(),
+              aisle_guess: AisleEnum,
+            }),
+          )
+          .max(20),
+        steps: z.array(z.string().max(240)).max(10),
+      }),
+    )
+    .min(1)
+    .max(5),
+});
+
 export const SubstitutesOut = z.object({
   options: z
     .array(
@@ -123,3 +166,5 @@ export type MarketOutT = z.infer<typeof MarketOut>;
 export type AutocompleteOutT = z.infer<typeof AutocompleteOut>;
 export type MealOutT = z.infer<typeof MealOut>;
 export type SubstitutesOutT = z.infer<typeof SubstitutesOut>;
+export type ReceiptOutT = z.infer<typeof ReceiptOut>;
+export type FridgeMealsOutT = z.infer<typeof FridgeMealsOut>;

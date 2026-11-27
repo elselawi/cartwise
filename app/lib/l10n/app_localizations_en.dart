@@ -1127,4 +1127,71 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get googleAccountNote =>
       'Sign-in and account recovery are managed by Google. Cartwise never stores a password.';
+
+  @override
+  String get scanReceipt => 'Scan receipt';
+
+  @override
+  String get scanReceiptBody =>
+      'Photograph a paper receipt. Cartwise reads the products and prices, updates your price history, and shows any changes.';
+
+  @override
+  String get fromCamera => 'Camera';
+
+  @override
+  String get fromGallery => 'Photo library';
+
+  @override
+  String get receiptScanned => 'Receipt scanned';
+
+  @override
+  String get receiptTotal => 'Receipt total';
+
+  @override
+  String get priceChanges => 'Price changes';
+
+  @override
+  String get noPriceChanges => 'No significant price changes found.';
+
+  @override
+  String get receiptNoItems => 'No product lines found on that receipt.';
+
+  @override
+  String get storeDetected => 'Store';
+
+  @override
+  String get cookFromFridge => 'Cook from my fridge';
+
+  @override
+  String get fridgeBody =>
+      'Take up to three photos of your fridge or pantry. AI will suggest meals you can make now, ranked by time and difficulty.';
+
+  @override
+  String timeMinutes(Object count) {
+    return '$count min';
+  }
+
+  @override
+  String get difficulty => 'Difficulty';
+
+  @override
+  String get easy => 'Easy';
+
+  @override
+  String get medium => 'Medium';
+
+  @override
+  String get hard => 'Hard';
+
+  @override
+  String get ingredientsYouHave => 'You have';
+
+  @override
+  String get ingredientsMissing => 'Missing';
+
+  @override
+  String get addMissingToList => 'Add missing items';
+
+  @override
+  String get selectPhotos => 'Select photos';
 }

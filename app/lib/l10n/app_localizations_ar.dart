@@ -1129,4 +1129,71 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get googleAccountNote =>
       'تتم إدارة تسجيل الدخول واستعادة الحساب عبر Google. لا يخزن Cartwise كلمة مرور.';
+
+  @override
+  String get scanReceipt => 'مسح إيصال';
+
+  @override
+  String get scanReceiptBody =>
+      'صوّر إيصالاً ورقيًا. يقرأ Cartwise المنتجات والأسعار ويحدّث سجل الأسعار ويعرض التغييرات.';
+
+  @override
+  String get fromCamera => 'الكاميرا';
+
+  @override
+  String get fromGallery => 'مكتبة الصور';
+
+  @override
+  String get receiptScanned => 'تم مسح الإيصال';
+
+  @override
+  String get receiptTotal => 'إجمالي الإيصال';
+
+  @override
+  String get priceChanges => 'تغيّرات الأسعار';
+
+  @override
+  String get noPriceChanges => 'لم يتم العثور على تغييرات كبيرة في الأسعار.';
+
+  @override
+  String get receiptNoItems => 'لم يتم العثور على منتجات في هذا الإيصال.';
+
+  @override
+  String get storeDetected => 'المتجر';
+
+  @override
+  String get cookFromFridge => 'اطبخ من ثلاجتي';
+
+  @override
+  String get fridgeBody =>
+      'التقط حتى ثلاث صور لثلاجتك أو مؤنك. سيقترح الذكاء الاصطناعي وجبات يمكنك طهيها الآن، مرتبة حسب الوقت والصعوبة.';
+
+  @override
+  String timeMinutes(Object count) {
+    return '$count دقيقة';
+  }
+
+  @override
+  String get difficulty => 'الصعوبة';
+
+  @override
+  String get easy => 'سهل';
+
+  @override
+  String get medium => 'متوسط';
+
+  @override
+  String get hard => 'صعب';
+
+  @override
+  String get ingredientsYouHave => 'لديك';
+
+  @override
+  String get ingredientsMissing => 'ناقص';
+
+  @override
+  String get addMissingToList => 'أضف العناصر الناقصة';
+
+  @override
+  String get selectPhotos => 'اختر الصور';
 }

@@ -1,6 +1,9 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:image_picker/image_picker.dart';
 
 import '../../core/api/models.dart';
 import '../../core/db/database.dart';
@@ -28,6 +31,7 @@ class _MealsScreenState extends ConsumerState<MealsScreen> {
   final _promptController = TextEditingController();
   int? _servings;
   bool _planning = false;
+  bool _fridgeLoading = false;
   bool _adding = false;
   MealPlan? _plan;
   Set<int> _selected = {};
@@ -74,6 +78,209 @@ class _MealsScreenState extends ConsumerState<MealsScreen> {
         _error = e;
         _planning = false;
       });
+    }
+  }
+
+  Future<void> _planFridge() async {
+    final l10n = AppLocalizations.of(context);
+    final picked = await ImagePicker().pickMultiImage(
+      maxWidth: 1600,
+      imageQuality: 75,
+    );
+    if (picked.isEmpty || !mounted) return;
+    final files = picked.take(3).toList();
+    setState(() {
+      _fridgeLoading = true;
+      _error = null;
+    });
+    try {
+      final images = <Uint8List>[];
+      for (final file in files) {
+        images.add(await file.readAsBytes());
+      }
+      final data = await ref
+          .read(apiClientProvider)
+          .fridgeMeals(widget.houseId, images, servings: _servings);
+      if (!mounted) return;
+      setState(() => _fridgeLoading = false);
+      await _showFridgeMeals(data);
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _error = e;
+        _fridgeLoading = false;
+      });
+      if (e is! ApiException) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('${l10n.error}: ${errorMessage(e)}')),
+        );
+      }
+    }
+  }
+
+  Future<void> _showFridgeMeals(Map<String, dynamic> data) async {
+    final l10n = AppLocalizations.of(context);
+    final meals = ((data['meals'] as List?) ?? const [])
+        .whereType<Map>()
+        .map((e) => e.cast<String, dynamic>())
+        .toList();
+    if (meals.isEmpty) return;
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (context) => SafeArea(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 720),
+          child: ListView(
+            shrinkWrap: true,
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 28),
+            children: [
+              Text(
+                l10n.cookFromFridge,
+                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                l10n.fridgeBody,
+                style: TextStyle(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
+              ),
+              const SizedBox(height: 16),
+              for (final meal in meals) _fridgeMealCard(meal, l10n),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _fridgeMealCard(Map<String, dynamic> meal, AppLocalizations l10n) {
+    final theme = Theme.of(context);
+    final have = ((meal['ingredientsHave'] as List?) ?? const [])
+        .map((e) => e.toString())
+        .where((e) => e.isNotEmpty)
+        .toList();
+    final missing = ((meal['ingredientsMissing'] as List?) ?? const [])
+        .whereType<Map>()
+        .map((e) => e.cast<String, dynamic>())
+        .toList();
+    final steps = ((meal['steps'] as List?) ?? const [])
+        .map((e) => e.toString())
+        .where((e) => e.isNotEmpty)
+        .toList();
+    final difficulty = switch (meal['difficulty']?.toString()) {
+      'easy' => l10n.easy,
+      'hard' => l10n.hard,
+      _ => l10n.medium,
+    };
+    return Card(
+      margin: const EdgeInsets.only(bottom: 12),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    meal['title']?.toString() ?? '',
+                    style: theme.textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+                Chip(
+                  label: Text(
+                    l10n.timeMinutes((meal['timeMinutes'] as num?)?.toInt() ?? 0),
+                  ),
+                  visualDensity: VisualDensity.compact,
+                ),
+              ],
+            ),
+            const SizedBox(height: 4),
+            Text(
+              '${l10n.difficulty}: $difficulty',
+              style: TextStyle(color: theme.colorScheme.onSurfaceVariant),
+            ),
+            if (have.isNotEmpty) ...[
+              const SizedBox(height: 12),
+              Text(l10n.ingredientsYouHave, style: const TextStyle(fontWeight: FontWeight.w600)),
+              const SizedBox(height: 6),
+              Wrap(
+                spacing: 6,
+                runSpacing: 4,
+                children: [for (final name in have) Chip(label: Text(name))],
+              ),
+            ],
+            if (missing.isNotEmpty) ...[
+              const SizedBox(height: 12),
+              Text(l10n.ingredientsMissing, style: const TextStyle(fontWeight: FontWeight.w600)),
+              const SizedBox(height: 6),
+              for (final item in missing)
+                ListTile(
+                  dense: true,
+                  contentPadding: EdgeInsets.zero,
+                  leading: Text(aisleEmoji(item['aisleId']?.toString() ?? 'other')),
+                  title: Text(item['displayName']?.toString() ?? ''),
+                  subtitle: item['quantity'] != null
+                      ? Text('${item['quantity']} ${item['unit'] ?? ''}'.trim())
+                      : null,
+                ),
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: OutlinedButton.icon(
+                  onPressed: _adding ? null : () => _addFridgeMissing(missing),
+                  icon: const Icon(Icons.add_shopping_cart),
+                  label: Text(l10n.addMissingToList),
+                ),
+              ),
+            ],
+            if (steps.isNotEmpty) ...[
+              const SizedBox(height: 12),
+              for (final step in steps)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 4),
+                  child: Text('• $step'),
+                ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _addFridgeMissing(List<Map<String, dynamic>> missing) async {
+    final lists = ref.read(listsProvider(widget.houseId)).value ?? const [];
+    if (lists.isEmpty) return;
+    final session = ref.read(sessionControllerProvider).value;
+    final db = ref.read(databaseProvider);
+    final engine = ref.read(syncEngineProvider);
+    setState(() => _adding = true);
+    try {
+      for (final item in missing) {
+        final name = item['displayName']?.toString().trim() ?? '';
+        if (name.isEmpty) continue;
+        await db.createLocalItem(
+          houseId: widget.houseId,
+          listId: lists.first.id,
+          rawText: name,
+          name: name,
+          createdBy: session?.user?.id ?? '',
+          hlc: engine.nextHlc(),
+          aisleId: item['aisleId']?.toString() ?? 'other',
+          quantity: (item['quantity'] as num?)?.toDouble(),
+          unit: item['unit']?.toString(),
+        );
+      }
+      engine.schedulePush();
+      if (mounted) Navigator.pop(context);
+    } finally {
+      if (mounted) setState(() => _adding = false);
     }
   }
 
@@ -235,6 +442,21 @@ class _MealsScreenState extends ConsumerState<MealsScreen> {
                           )
                         : const Icon(Icons.auto_awesome),
                     label: Text(_planning ? l10n.loading : l10n.planMeal),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                SizedBox(
+                  width: double.infinity,
+                  child: OutlinedButton.icon(
+                    onPressed: _fridgeLoading ? null : _planFridge,
+                    icon: _fridgeLoading
+                        ? const SizedBox(
+                            width: 18,
+                            height: 18,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : const Icon(Icons.photo_camera_outlined),
+                    label: Text(l10n.cookFromFridge),
                   ),
                 ),
                 if (_error != null) ...[

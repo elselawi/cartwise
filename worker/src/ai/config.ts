@@ -69,6 +69,8 @@ export interface AiConfig {
     photoRegenPerDay: number;
     mealsPerDay: number;
     substitutesPerDay: number;
+    receiptsPerDay: number;
+    fridgeMealsPerDay: number;
     mutationsPerSync: number;
     changedRowsPerSync: number;
   };
@@ -160,6 +162,8 @@ export const DEFAULT_AI_CONFIG: AiConfig = {
     photoRegenPerDay: 10,
     mealsPerDay: 30,
     substitutesPerDay: 60,
+    receiptsPerDay: 20,
+    fridgeMealsPerDay: 20,
     mutationsPerSync: 200,
     changedRowsPerSync: 500,
   },

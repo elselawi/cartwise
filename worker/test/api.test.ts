@@ -2,6 +2,7 @@ import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { env, SELF } from 'cloudflare:test';
 import type { Env } from '../src/env';
 import { makeHlc } from '../src/domain/hlc';
+import { canonicalKeyFor } from '../src/domain/normalize';
 import { ulid } from '../src/lib/ids';
 
 const ORIGIN = 'https://cartwise.test';
@@ -756,5 +757,189 @@ describe('Google auth', () => {
     );
     expect(callback.status).toBe(400);
     expect(await callback.text()).toContain('Sign-in expired');
+  });
+});
+
+
+describe('receipt scanning', () => {
+  it('turns a receipt into price history and price alerts', async () => {
+    const owner = await register('receipt');
+    const house = await createHouse(owner.token);
+    const key = 'sk-or-v1-abcdefghijklmnopqrstuvwxyz0123456789';
+    const canonicalKey = canonicalKeyFor('milk');
+    await binding.DB.prepare(
+      `INSERT OR REPLACE INTO price_cache (canonical_key, country, currency, currency_exp, basis_value,
+        basis_unit, piece_g, low_minor, typ_minor, high_minor, confidence, model, prompt_version, checked_at)
+       VALUES (?, 'IQ', 'IQD', 3, 1, 'l', NULL, 900000, 1000000, 1100000, 0.8, 'test', 'test', ?)`,
+    )
+      .bind(canonicalKey, Date.now())
+      .run();
+
+    const realFetch = globalThis.fetch;
+    const mockFetch = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = typeof input === 'string' ? input : input instanceof URL ? input.toString() : input.url;
+      if (url.includes('openrouter.ai/api/v1/key')) {
+        return Response.json({
+          data: {
+            label: 'receipt key',
+            limit_remaining: 4.5,
+            is_management_key: false,
+            is_provisioning_key: false,
+          },
+        });
+      }
+      if (url.includes('openrouter.ai/api/v1/chat/completions')) {
+        return Response.json({
+          model: 'deepseek/deepseek-v4.1-flash-20261017',
+          choices: [
+            {
+              message: {
+                content: JSON.stringify({
+                  store_name: 'Fresh Mart',
+                  purchased_at: '2026-11-27',
+                  currency: 'IQD',
+                  total: 3000,
+                  items: [
+                    {
+                      display_name: 'Milk',
+                      name_en: 'milk',
+                      quantity: 2,
+                      unit: 'l',
+                      total_price: 3000,
+                      confidence: 0.95,
+                    },
+                  ],
+                }),
+              },
+            },
+          ],
+          usage: { prompt_tokens: 100, completion_tokens: 80, cost: 0.0001 },
+        });
+      }
+      return realFetch(input, init);
+    });
+    vi.stubGlobal('fetch', mockFetch);
+    try {
+      const put = await api(`/api/v1/houses/${house.houseId}/ai-key`, {
+        token: owner.token,
+        method: 'PUT',
+        body: { apiKey: key },
+      });
+      expect(put.status).toBe(200);
+
+      const res = await api(`/api/v1/houses/${house.houseId}/receipts`, {
+        token: owner.token,
+        body: { images: ['data:image/jpeg;base64,AAAA'] },
+      });
+      expect(res.status).toBe(200);
+      const json = (await res.json()) as {
+        storeName: string;
+        items: Array<{ canonicalKey: string; basisTypMinor: number }>;
+        priceChanges: Array<{ name: string; oldTypMinor: number; newTypMinor: number }>;
+      };
+      expect(json.storeName).toBe('Fresh Mart');
+      expect(json.items[0]?.basisTypMinor).toBe(1500000);
+      expect(json.priceChanges[0]?.name).toBe('Milk');
+      expect(json.priceChanges[0]?.oldTypMinor).toBe(1000000);
+      expect(json.priceChanges[0]?.newTypMinor).toBe(1500000);
+
+      const history = await binding.DB.prepare(
+        'SELECT name, store_name, price_paid_minor FROM purchase_history WHERE house_id=?',
+      )
+        .bind(house.houseId)
+        .first<{ name: string; store_name: string; price_paid_minor: number }>();
+      expect(history?.name).toBe('Milk');
+      expect(history?.store_name).toBe('Fresh Mart');
+      expect(history?.price_paid_minor).toBe(3000000);
+
+      const alerts = await api(`/api/v1/houses/${house.houseId}/price-alerts`, { token: owner.token });
+      expect(alerts.status).toBe(200);
+      const alertsJson = (await alerts.json()) as { alerts: Array<{ pct: number }> };
+      expect(alertsJson.alerts[0]?.pct).toBe(50);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+});
+
+describe('fridge meals', () => {
+  it('sorts vision meal suggestions by time then difficulty', async () => {
+    const owner = await register('fridge');
+    const house = await createHouse(owner.token);
+    const key = 'sk-or-v1-abcdefghijklmnopqrstuvwxyz0123456789';
+    const realFetch = globalThis.fetch;
+    const mockFetch = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = typeof input === 'string' ? input : input instanceof URL ? input.toString() : input.url;
+      if (url.includes('openrouter.ai/api/v1/key')) {
+        return Response.json({
+          data: {
+            label: 'fridge key',
+            limit_remaining: 4.5,
+            is_management_key: false,
+            is_provisioning_key: false,
+          },
+        });
+      }
+      if (url.includes('openrouter.ai/api/v1/chat/completions')) {
+        return Response.json({
+          model: 'deepseek/deepseek-v4.1-flash-20261017',
+          choices: [
+            {
+              message: {
+                content: JSON.stringify({
+                  meals: [
+                    {
+                      title: 'Slow soup',
+                      time_minutes: 45,
+                      difficulty: 'easy',
+                      ingredients_have: ['onion'],
+                      ingredients_missing: [],
+                      steps: ['Cook.'],
+                    },
+                    {
+                      title: 'Quick eggs',
+                      time_minutes: 10,
+                      difficulty: 'hard',
+                      ingredients_have: ['eggs'],
+                      ingredients_missing: [],
+                      steps: ['Fry.'],
+                    },
+                    {
+                      title: 'Toast',
+                      time_minutes: 10,
+                      difficulty: 'easy',
+                      ingredients_have: ['bread'],
+                      ingredients_missing: [],
+                      steps: ['Toast.'],
+                    },
+                  ],
+                }),
+              },
+            },
+          ],
+          usage: { prompt_tokens: 100, completion_tokens: 80, cost: 0.0001 },
+        });
+      }
+      return realFetch(input, init);
+    });
+    vi.stubGlobal('fetch', mockFetch);
+    try {
+      const put = await api(`/api/v1/houses/${house.houseId}/ai-key`, {
+        token: owner.token,
+        method: 'PUT',
+        body: { apiKey: key },
+      });
+      expect(put.status).toBe(200);
+      const res = await api(`/api/v1/houses/${house.houseId}/meals/fridge`, {
+        token: owner.token,
+        body: { images: ['data:image/jpeg;base64,AAAA'] },
+      });
+      expect(res.status).toBe(200);
+      const json = (await res.json()) as { meals: Array<{ title: string; timeMinutes: number }> };
+      expect(json.meals.map((m) => m.title)).toEqual(['Toast', 'Quick eggs', 'Slow soup']);
+      expect(json.meals[0]?.timeMinutes).toBe(10);
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });

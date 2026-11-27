@@ -14,6 +14,8 @@ import { houseRoutes } from './routes/houses';
 import { syncRoutes } from './routes/sync';
 import { aiRoutes } from './routes/ai';
 import { aiFeatureRoutes } from './routes/aiFeatures';
+import { receiptRoutes } from './routes/receipts';
+import { fridgeRoutes } from './routes/fridge';
 import { publicRoutes } from './routes/public';
 import { imgRoutes } from './routes/img';
 
@@ -57,7 +59,10 @@ app.use('/api/*', async (c, next) => {
   const contentType = c.req.header('content-type') ?? '';
   if (contentType.includes('multipart/form-data')) return next();
   const length = Number(c.req.header('content-length') ?? '0');
-  if (Number.isFinite(length) && length > 256 * 1024) {
+  const path = new URL(c.req.url).pathname;
+  const imageJson = path.endsWith('/receipts') || path.endsWith('/meals/fridge');
+  const limit = imageJson ? 24 * 1024 * 1024 : 256 * 1024;
+  if (Number.isFinite(length) && length > limit) {
     return c.json({ error: { code: 'validation', message: 'Request body is too large' } }, 413);
   }
   await next();
@@ -92,6 +97,8 @@ app.route('/api/v1/houses', houseRoutes);
 app.route('/api/v1/houses', syncRoutes);
 app.route('/api/v1/houses', aiRoutes);
 app.route('/api/v1/houses', aiFeatureRoutes);
+app.route('/api/v1/houses', receiptRoutes);
+app.route('/api/v1/houses', fridgeRoutes);
 
 app.get('/healthz', (c) => c.json({ ok: true, version: '1.0.0' }));
 
