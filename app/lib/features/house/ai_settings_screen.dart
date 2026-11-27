@@ -1009,15 +1009,15 @@ String _featureLabel(AppLocalizations l10n, String feature) {
     case 'assistant':
       return l10n.aiFeatureAssistant;
     case 'receipt':
+    case 'receipts':
       return l10n.aiFeatureReceipts;
+    case 'fridge':
+      return l10n.aiFeatureFridge;
     case 'photo_add':
       return l10n.aiFeaturePhotoAdd;
     case 'live_price':
       return l10n.aiFeatureLivePrice;
     default:
-      final readable = feature.replaceAll('_', ' ');
-      return readable.isEmpty
-          ? feature
-          : readable[0].toUpperCase() + readable.substring(1);
+      return l10n.aiFeatureOther;
   }
 }
