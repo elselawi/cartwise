@@ -77,7 +77,7 @@ The Flutter client reads `API_ORIGIN` at build time. Leave it empty for the same
 ## Deploy
 
 1. Create D1, KV and R2, then fill the IDs in `wrangler.jsonc`; create the queues and DLQ named `cartwise-enrich`, `cartwise-photo`, `cartwise-dlq`.
-2. Set `PUBLIC_ORIGIN`; create a Google OAuth **Web application** client with `<PUBLIC_ORIGIN>/api/v1/auth/google/callback` as an authorized redirect URI, then run `GOOGLE_CLIENT_ID=… GOOGLE_CLIENT_SECRET=… pnpm --filter worker configure:google`. Set the other secrets with `wrangler secret put`.
+2. Set `PUBLIC_ORIGIN`; create a Google OAuth **Web application** client with `<PUBLIC_ORIGIN>/api/v1/auth/google/callback` as an authorized redirect URI, then run `GOOGLE_CLIENT_ID=… GOOGLE_CLIENT_SECRET=… pnpm --filter worker configure:google`. Set the other secrets with `wrangler secret put`. Alternatively, enable the Google provider in a Firebase project and use its auto-created **Web client** (add the same redirect URI); Cartwise keeps its server-side flow, so no Firebase SDK is required in the client.
 3. Apply migrations: `wrangler d1 migrations apply DB --remote`.
 4. The bundled catalog is applied by migration `0004_catalog_seed.sql`. Seed cities with `pnpm --filter worker seed:geo --remote`. Optionally expand the catalog or pre-generate photos with `SERVICE_OPENROUTER_KEY=… pnpm --filter worker seed:catalog --remote` (the app works without this step).
 5. Build the web client (`flutter build web --wasm --no-web-resources-cdn --release`) and deploy the Worker; it serves `app/build/web` as static assets from the same origin.

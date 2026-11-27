@@ -58,7 +58,7 @@ Inspect `cartwise-dlq` in the Cloudflare dashboard or `wrangler queues consumer`
 ### 5. Google sign-in setup
 
 1. In Google Cloud Console create (or pick) a project and configure the OAuth consent screen. Add the production domain as an authorised domain.
-2. Create an OAuth client of type **Web application**. Add `<PUBLIC_ORIGIN>/api/v1/auth/google/callback` under **Authorised redirect URIs**. No JavaScript origins are needed: Cartwise uses the server-side code flow.
+2. Create an OAuth client of type **Web application**. Add `<PUBLIC_ORIGIN>/api/v1/auth/google/callback` under **Authorised redirect URIs**. No JavaScript origins are needed: Cartwise uses the server-side code flow. You can also let Firebase Authentication's Google provider create the client for you: enable Google in a Firebase project, open its auto-created Web client in Google Cloud, and add the same redirect URI.
 3. Run `GOOGLE_CLIENT_ID=… GOOGLE_CLIENT_SECRET=… pnpm --filter worker configure:google`. The script sets both Worker secrets for the Worker in `wrangler.jsonc` and redeploys.
 4. Verify: `curl -s -X POST <PUBLIC_ORIGIN>/api/v1/auth/google/start -H 'content-type: application/json' -d '{}'` returns `200` with an `accounts.google.com` URL. A `503 google_not_configured` means a secret is still missing.
 5. For local development add `http://localhost:8787/api/v1/auth/google/callback` to the same client and put the same two values in `worker/.dev.vars`.
