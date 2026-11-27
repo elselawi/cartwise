@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:ui';
 
 import 'package:collection/collection.dart';
 
@@ -462,13 +461,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     ),
                   ),
                 ),
-              ),
-            ),
-            Align(
-              alignment: Alignment.bottomCenter,
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 1108),
-                child: _footer(house, l10n, items, activeTrip, lists),
               ),
             ),
           ],
@@ -1717,101 +1709,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               ],
             ),
           ],
-        ),
-      ),
-    );
-  }
-
-  Widget _footer(
-    House house,
-    AppLocalizations l10n,
-    List<Item> items,
-    Trip? activeTrip,
-    List<ListEntry> lists,
-  ) {
-    final typ = items.estimatedTotal;
-    final low = items.fold<int>(0, (sum, i) => sum + (i.line?.low ?? 0));
-    final high = items.fold<int>(0, (sum, i) => sum + (i.line?.high ?? 0));
-    final unpriced = items.unpricedCount;
-    final open = items.where((item) => item.status == 'open').length;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(14, 0, 14, 8),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(26),
-        child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
-          child: Container(
-            padding: const EdgeInsets.fromLTRB(16, 12, 10, 12),
-            decoration: BoxDecoration(
-              gradient: AppGradients.hero,
-              borderRadius: BorderRadius.circular(26),
-              boxShadow: AppShadows.soft(Theme.of(context).brightness),
-            ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        items.isEmpty
-                            ? l10n.readyToShop
-                            : moneyText(house, typ, approximate: true),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.w800,
-                          fontSize: 18,
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        items.isEmpty
-                            ? l10n.addFirstItem
-                            : [
-                                l10n.estimatedTotal,
-                                l10n.readyItems(open),
-                                if (high > 0) rangeText(house, low, high),
-                                if (unpriced > 0) l10n.itemsUnpriced(unpriced),
-                              ].join(' · '),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 10.5,
-                          color: Colors.white.withValues(alpha: 0.64),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 10),
-                FilledButton.icon(
-                  style: FilledButton.styleFrom(
-                    backgroundColor: AppColors.lime,
-                    foregroundColor: AppColors.forest,
-                    minimumSize: const Size(132, 46),
-                    padding: const EdgeInsets.symmetric(horizontal: 14),
-                  ),
-                  onPressed: lists.isEmpty
-                      ? null
-                      : () {
-                          AppHaptics.tap();
-                          context.go('/house/${widget.houseId}/shopping');
-                        },
-                  icon: const Icon(Icons.shopping_basket_rounded, size: 18),
-                  label: Text(
-                    activeTrip == null ? l10n.imShopping : l10n.continueLabel,
-                    style: const TextStyle(
-                      fontWeight: FontWeight.w800,
-                      fontSize: 13,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
         ),
       ),
     );

@@ -141,7 +141,7 @@ class _AppShellState extends ConsumerState<AppShell>
 
     if (compact) {
       return Scaffold(
-        backgroundColor: Colors.transparent,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         body: AppBackdrop(
           dark: Theme.of(context).brightness == Brightness.dark,
           child: widget.child,
