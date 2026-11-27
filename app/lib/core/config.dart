@@ -2,7 +2,7 @@ import 'dart:io' show Platform;
 
 import 'package:flutter/foundation.dart';
 
-/// Set with `--dart-define=API_ORIGIN=https://cartwise.example`.
+/// Set with `--dart-define=API_ORIGIN=https://cartwise.alisaleem.workers.dev`.
 /// Empty means "same origin" on web, and local development elsewhere.
 const String kConfiguredApiOrigin = String.fromEnvironment('API_ORIGIN');
 

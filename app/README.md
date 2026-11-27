@@ -10,7 +10,7 @@ flutter gen-l10n
 flutter run -d chrome --dart-define=API_ORIGIN=http://localhost:8787
 ```
 
-Android emulators default to `http://10.0.2.2:8787`; desktop and iOS simulators default to `http://localhost:8787` when `API_ORIGIN` is omitted. Production builds must pass the public Worker origin.
+Android emulators default to `http://10.0.2.2:8787`; desktop and iOS simulators default to `http://localhost:8787` when `API_ORIGIN` is omitted. Production builds must pass the public Worker origin. Sign-in is Google-only; the Worker needs `GOOGLE_CLIENT_ID`/`GOOGLE_CLIENT_SECRET` and the local redirect URI registered in Google Cloud.
 
 ## Build
 

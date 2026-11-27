@@ -6,11 +6,15 @@ Cartwise is a household shopping list. This policy explains what is stored and w
 
 ## What we store
 
-- Account: email address, display name, password hash (scrypt), locale, avatar colour.
+- Account: Google account subject identifier, email address, display name, locale and avatar colour. Cartwise never creates or stores a password.
 - Houses: name, country, city, language, household profile and dietary rules you choose.
 - Lists, items, trips, purchase history, item preferences and AI usage totals.
 - Photos you upload and catalog photos generated for items.
 - Session metadata (device label/platform, timestamps). Raw session tokens are never stored — only SHA-256 hashes.
+
+## Sign-in
+
+Cartwise uses Google Sign-In. Google authenticates you and returns your name and email address; Cartwise stores only the Google subject identifier, email and profile fields needed for your account. Google handles your Google password, recovery and two-factor authentication under Google's privacy policy.
 
 ## Where it is stored
 
@@ -18,7 +22,7 @@ Cloudflare (Workers, D1, KV, R2, Queues, Durable Objects, Analytics Engine). AI 
 
 ## What is sent to AI providers
 
-When AI features run: item text, house country/city/language, dietary rules and household profile. Receipt/package photos only in v1.1 photo features. We never send email addresses, names, passwords or another house's key. OpenRouter routes requests to model providers (for example DeepSeek, Google, Recraft, Black Forest Labs, ByteDance) under its own policy.
+When AI features run: item text, house country/city/language, dietary rules and household profile. Receipt/package photos only in v1.1 photo features. We never send email addresses, names, Google account data or another house's key. OpenRouter routes requests to model providers (for example DeepSeek, Google, Recraft, Black Forest Labs, ByteDance) under its own policy.
 
 ## Retention
 

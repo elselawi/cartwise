@@ -485,5 +485,15 @@
         "type": "String"
       }
     }
-  }
+  },
+  "continueWithGoogle": "Continue with Google",
+  "googleOnlyNote": "Use your Google account to sign in or create your Cartwise account.",
+  "waitingForGoogle": "Waiting for Google sign-in…",
+  "googleWindowHint": "Complete sign-in in the browser window. This screen updates automatically.",
+  "googleSignInFailed": "Google sign-in could not be completed. Try again.",
+  "googleSignInTimeout": "Google sign-in timed out. Try again.",
+  "googleNotConfigured": "Google sign-in is not configured on this deployment yet.",
+  "googlePrivacyNote": "Cartwise receives your Google name and email address. No password is created or stored.",
+  "googleAccount": "Google account",
+  "googleAccountNote": "Sign-in and account recovery are managed by Google. Cartwise never stores a password."
 }

@@ -1091,4 +1091,40 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0 · $total estimated';
   }
+
+  @override
+  String get continueWithGoogle => 'Continue with Google';
+
+  @override
+  String get googleOnlyNote =>
+      'Use your Google account to sign in or create your Cartwise account.';
+
+  @override
+  String get waitingForGoogle => 'Waiting for Google sign-in…';
+
+  @override
+  String get googleWindowHint =>
+      'Complete sign-in in the browser window. This screen updates automatically.';
+
+  @override
+  String get googleSignInFailed =>
+      'Google sign-in could not be completed. Try again.';
+
+  @override
+  String get googleSignInTimeout => 'Google sign-in timed out. Try again.';
+
+  @override
+  String get googleNotConfigured =>
+      'Google sign-in is not configured on this deployment yet.';
+
+  @override
+  String get googlePrivacyNote =>
+      'Cartwise receives your Google name and email address. No password is created or stored.';
+
+  @override
+  String get googleAccount => 'Google account';
+
+  @override
+  String get googleAccountNote =>
+      'Sign-in and account recovery are managed by Google. Cartwise never stores a password.';
 }

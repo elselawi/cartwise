@@ -8,6 +8,7 @@ import { isDev } from './types';
 import { HttpError } from './lib/errors';
 import { logger } from './lib/logger';
 import { authRoutes } from './routes/auth';
+import { googleAuthRoutes } from './routes/googleAuth';
 import { meRoutes } from './routes/me';
 import { houseRoutes } from './routes/houses';
 import { syncRoutes } from './routes/sync';
@@ -65,6 +66,7 @@ app.use('/api/*', async (c, next) => {
 app.use('/api/v1/*', appVersion);
 
 app.route('/api/v1/auth', authRoutes);
+app.route('/api/v1/auth/google', googleAuthRoutes);
 app.route('/api/v1', publicRoutes);
 
 const isWebSocketRoute = (c: { req: { method: string; path: string } }) =>

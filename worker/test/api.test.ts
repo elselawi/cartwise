@@ -652,3 +652,107 @@ describe('health and meta', () => {
     expect(metaJson.aislesVersion).toBe(1);
   });
 });
+
+describe('Google auth', () => {
+  async function googleSignIn(sub: string, email: string, name: string) {
+    const start = await api('/api/v1/auth/google/start', { body: {} });
+    expect(start.status).toBe(200);
+    const startJson = (await start.json()) as { state: string; url: string };
+    expect(startJson.state.length).toBeGreaterThan(20);
+    expect(new URL(startJson.url).host).toBe('accounts.google.com');
+    expect(startJson.url).toContain('redirect_uri=');
+    expect(startJson.url).toContain('code_challenge_method=S256');
+
+    const realFetch = globalThis.fetch;
+    const mockFetch = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url =
+        typeof input === 'string'
+          ? input
+          : input instanceof URL
+            ? input.toString()
+            : input.url;
+      if (url.startsWith('https://oauth2.googleapis.com/token')) {
+        return new Response(JSON.stringify({ access_token: 'google-access-token' }), {
+          status: 200,
+          headers: { 'content-type': 'application/json' },
+        });
+      }
+      if (url.startsWith('https://openidconnect.googleapis.com/v1/userinfo')) {
+        return new Response(
+          JSON.stringify({ sub, email, email_verified: true, name }),
+          { status: 200, headers: { 'content-type': 'application/json' } },
+        );
+      }
+      return realFetch(input as RequestInfo, init);
+    });
+    vi.stubGlobal('fetch', mockFetch);
+    try {
+      const callback = await SELF.fetch(
+        `${ORIGIN}/api/v1/auth/google/callback?code=google-code&state=${encodeURIComponent(startJson.state)}`,
+        { headers: { 'x-app-version': '1.0.0' } },
+      );
+      expect(callback.status).toBe(200);
+      expect(await callback.text()).toContain('Signed in');
+    } finally {
+      vi.unstubAllGlobals();
+    }
+    const poll = await api('/api/v1/auth/google/poll', {
+      body: { state: startJson.state },
+    });
+    expect(poll.status).toBe(200);
+    const pollJson = (await poll.json()) as {
+      status: string;
+      user: { id: string; email: string; displayName: string };
+      session: { token: string };
+    };
+    expect(pollJson.status).toBe('ok');
+    return pollJson;
+  }
+
+  it('exchanges a Google account for a Cartwise session without a password', async () => {
+    const signedIn = await googleSignIn(
+      'google-sub-test-1',
+      'google.user@example.com',
+      'Google User',
+    );
+    expect(signedIn.user.email).toBe('google.user@example.com');
+    expect(signedIn.user.displayName).toBe('Google User');
+    const me = await api('/api/v1/me', { token: signedIn.session.token });
+    expect(me.status).toBe(200);
+    const meJson = (await me.json()) as { user: { email: string } };
+    expect(meJson.user.email).toBe('google.user@example.com');
+  });
+
+  it('lets a deleted Google account sign in again with a fresh account', async () => {
+    const sub = 'google-sub-deleted-1';
+    const email = 'delete.me@example.com';
+    const first = await googleSignIn(sub, email, 'Delete Me');
+    const removed = await api('/api/v1/me', {
+      method: 'DELETE',
+      token: first.session.token,
+    });
+    expect(removed.status).toBe(204);
+    const signedOut = await api('/api/v1/me', { token: first.session.token });
+    expect(signedOut.status).toBe(401);
+
+    const second = await googleSignIn(sub, email, 'Delete Me');
+    expect(second.user.id).not.toBe(first.user.id);
+    expect(second.user.email).toBe(email);
+  });
+
+  it('rejects an unknown or expired sign-in state', async () => {
+    const poll = await api('/api/v1/auth/google/poll', {
+      body: { state: 'unknown-state-unknown-state-unknown' },
+    });
+    expect(poll.status).toBe(404);
+    const body = (await poll.json()) as { error: { code: string } };
+    expect(body.error.code).toBe('google_login_expired');
+
+    const callback = await SELF.fetch(
+      `${ORIGIN}/api/v1/auth/google/callback?code=x&state=unknown-state-unknown-state-unknown`,
+      { headers: { 'x-app-version': '1.0.0' } },
+    );
+    expect(callback.status).toBe(400);
+    expect(await callback.text()).toContain('Sign-in expired');
+  });
+});

@@ -7,9 +7,9 @@ export interface Env {
   HOUSE_ROOM: DurableObjectNamespace<HouseRoom>;
   ENRICH_Q: Queue<EnrichMessage>;
   PHOTO_Q: Queue<PhotoMessage>;
-  IMAGES: ImagesBinding;
-  EMAIL: SendEmail;
-  METRICS: AnalyticsEngineDataset;
+  IMAGES?: ImagesBinding;
+  EMAIL?: SendEmail;
+  METRICS?: AnalyticsEngineDataset;
   ASSETS: Fetcher;
   RL_GENERAL?: RateLimit;
   RL_AUTH?: RateLimit;
@@ -21,6 +21,8 @@ export interface Env {
   JOIN_PEPPER: string;
   SERVICE_OPENROUTER_KEY?: string;
   RESEND_API_KEY?: string;
+  GOOGLE_CLIENT_ID?: string;
+  GOOGLE_CLIENT_SECRET?: string;
 
   PUBLIC_ORIGIN: string;
   EMAIL_FROM: string;

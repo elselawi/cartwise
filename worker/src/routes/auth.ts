@@ -46,6 +46,17 @@ export function publicUser(user: UserRow) {
 }
 
 authRoutes.post('/register', async (c) => {
+  if (c.env.ENVIRONMENT !== 'test') {
+    return c.json(
+      {
+        error: {
+          code: 'google_only',
+          message: 'Sign in with Google is the only supported method.',
+        },
+      },
+      410,
+    );
+  }
   await rateLimit(c, 'auth', `register:${clientIp(c)}`);
   const body = await readJson(c, RegisterBody);
   if (body.password.toLowerCase() === body.email.toLowerCase()) {
@@ -113,6 +124,17 @@ authRoutes.post('/register', async (c) => {
 });
 
 authRoutes.post('/login', async (c) => {
+  if (c.env.ENVIRONMENT !== 'test') {
+    return c.json(
+      {
+        error: {
+          code: 'google_only',
+          message: 'Sign in with Google is the only supported method.',
+        },
+      },
+      410,
+    );
+  }
   await rateLimit(c, 'auth', `login:${clientIp(c)}`);
   const body = await readJson(c, LoginBody);
   const user = await first<UserRow>(
@@ -135,6 +157,17 @@ authRoutes.post('/logout', auth, async (c) => {
 });
 
 authRoutes.post('/verify-email', async (c) => {
+  if (c.env.ENVIRONMENT !== 'test') {
+    return c.json(
+      {
+        error: {
+          code: 'google_only',
+          message: 'Sign in with Google is the only supported method.',
+        },
+      },
+      410,
+    );
+  }
   const body = await readJson(c, TokenBody);
   const row = await first<{ token_hash: string; user_id: string; expires_at: number; used_at: number | null }>(
     c.env.DB,
@@ -150,6 +183,17 @@ authRoutes.post('/verify-email', async (c) => {
 });
 
 authRoutes.post('/forgot', async (c) => {
+  if (c.env.ENVIRONMENT !== 'test') {
+    return c.json(
+      {
+        error: {
+          code: 'google_only',
+          message: 'Sign in with Google is the only supported method.',
+        },
+      },
+      410,
+    );
+  }
   await rateLimit(c, 'auth', `forgot:${clientIp(c)}`);
   const body = await readJson(c, ForgotBody);
   const user = await first<UserRow>(
@@ -171,6 +215,17 @@ authRoutes.post('/forgot', async (c) => {
 });
 
 authRoutes.post('/reset', async (c) => {
+  if (c.env.ENVIRONMENT !== 'test') {
+    return c.json(
+      {
+        error: {
+          code: 'google_only',
+          message: 'Sign in with Google is the only supported method.',
+        },
+      },
+      410,
+    );
+  }
   await rateLimit(c, 'auth', `reset:${clientIp(c)}`);
   const body = await readJson(c, ResetBody);
   const row = await first<{ token_hash: string; user_id: string; expires_at: number; used_at: number | null }>(

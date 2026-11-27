@@ -56,6 +56,17 @@ meRoutes.patch('/', async (c) => {
 });
 
 meRoutes.post('/password', async (c) => {
+  if (c.env.ENVIRONMENT !== 'test') {
+    return c.json(
+      {
+        error: {
+          code: 'google_only',
+          message: 'Password accounts are not available. Sign in with Google.',
+        },
+      },
+      410,
+    );
+  }
   const body = await readJson(c, ChangePassword);
   const user = await first<UserRow>(c.env.DB, 'SELECT * FROM users WHERE id=?', c.get('userId'));
   if (!user || !(await verifyPassword(user.password_hash, body.current))) {
@@ -217,7 +228,7 @@ meRoutes.delete('/', async (c) => {
   const anonymized = `deleted-${userId}@deleted.invalid`;
   await run(
     c.env.DB,
-    `UPDATE users SET email=?, display_name='Deleted user', password_hash='deleted', deleted_at=?, email_verified_at=NULL WHERE id=?`,
+    `UPDATE users SET email=?, display_name='Deleted user', password_hash='deleted', deleted_at=?, email_verified_at=NULL, google_sub=NULL WHERE id=?`,
     anonymized,
     nowMs(),
     userId,

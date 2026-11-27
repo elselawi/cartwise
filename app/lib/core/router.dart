@@ -35,7 +35,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       final active = ref.read(activeHouseIdProvider);
       final signedIn = session.value?.signedIn ?? false;
       final houses = session.value?.houses ?? const [];
-      final publicPath = path.startsWith('/auth/') || path.startsWith('/join/');
+      final publicPath = path.startsWith('/join/');
 
       if (session.isLoading || (signedIn && active.isLoading)) {
         return path == '/splash' ? null : '/splash';
@@ -48,7 +48,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         return path == '/onboarding' ? null : '/onboarding';
       }
       final houseId = active.value ?? houses.first.id;
-      if (path == '/' || path == '/splash' || path == '/welcome' || path == '/onboarding') {
+      if (path == '/' ||
+          path == '/splash' ||
+          path == '/welcome' ||
+          path == '/onboarding') {
         return '/house/$houseId/lists';
       }
       if (path.startsWith('/house/')) {
@@ -66,53 +69,48 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/onboarding', builder: (_, _) => const OnboardingScreen()),
       GoRoute(
         path: '/join/:code',
-        builder: (_, state) => JoinScreen(code: state.pathParameters['code'] ?? ''),
-      ),
-      GoRoute(
-        path: '/auth/verify',
-        builder: (_, state) => TokenScreen(
-          token: state.uri.queryParameters['token'] ?? '',
-          mode: TokenMode.verify,
-        ),
-      ),
-      GoRoute(
-        path: '/auth/reset',
-        builder: (_, state) => TokenScreen(
-          token: state.uri.queryParameters['token'] ?? '',
-          mode: TokenMode.reset,
-        ),
+        builder: (_, state) =>
+            JoinScreen(code: state.pathParameters['code'] ?? ''),
       ),
       GoRoute(path: '/me', builder: (_, _) => const MeScreen()),
       ShellRoute(
-        builder: (context, state, child) => AppShell(state: state, child: child),
+        builder: (context, state, child) =>
+            AppShell(state: state, child: child),
         routes: [
           GoRoute(
             path: '/house/:hid/lists',
-            builder: (_, state) => HomeScreen(houseId: state.pathParameters['hid']!),
+            builder: (_, state) =>
+                HomeScreen(houseId: state.pathParameters['hid']!),
           ),
           GoRoute(
             path: '/house/:hid/shopping',
-            builder: (_, state) => ShoppingScreen(houseId: state.pathParameters['hid']!),
+            builder: (_, state) =>
+                ShoppingScreen(houseId: state.pathParameters['hid']!),
           ),
           GoRoute(
             path: '/house/:hid/meals',
-            builder: (_, state) => MealsScreen(houseId: state.pathParameters['hid']!),
+            builder: (_, state) =>
+                MealsScreen(houseId: state.pathParameters['hid']!),
           ),
           GoRoute(
             path: '/house/:hid/insights',
-            builder: (_, state) => InsightsScreen(houseId: state.pathParameters['hid']!),
+            builder: (_, state) =>
+                InsightsScreen(houseId: state.pathParameters['hid']!),
           ),
           GoRoute(
             path: '/house/:hid/settings',
-            builder: (_, state) => HouseSettingsScreen(houseId: state.pathParameters['hid']!),
+            builder: (_, state) =>
+                HouseSettingsScreen(houseId: state.pathParameters['hid']!),
           ),
           GoRoute(
             path: '/house/:hid/settings/members',
-            builder: (_, state) => MembersScreen(houseId: state.pathParameters['hid']!),
+            builder: (_, state) =>
+                MembersScreen(houseId: state.pathParameters['hid']!),
           ),
           GoRoute(
             path: '/house/:hid/settings/ai',
-            builder: (_, state) => AiSettingsScreen(houseId: state.pathParameters['hid']!),
+            builder: (_, state) =>
+                AiSettingsScreen(houseId: state.pathParameters['hid']!),
           ),
         ],
       ),
@@ -124,7 +122,6 @@ class SplashScreen extends StatelessWidget {
   const SplashScreen({super.key});
 
   @override
-  Widget build(BuildContext context) => const Scaffold(
-        body: Center(child: CircularProgressIndicator()),
-      );
+  Widget build(BuildContext context) =>
+      const Scaffold(body: Center(child: CircularProgressIndicator()));
 }

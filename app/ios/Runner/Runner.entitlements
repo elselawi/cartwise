@@ -4,7 +4,7 @@
 <dict>
 	<key>com.apple.developer.associated-domains</key>
 	<array>
-		<string>applinks:cartwise.example</string>
+		<string>applinks:cartwise.alisaleem.workers.dev</string>
 	</array>
 </dict>
 </plist>

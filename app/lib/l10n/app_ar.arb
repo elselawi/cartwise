@@ -440,5 +440,15 @@
   "noListsTitle": "لا توجد قوائم في منزلك بعد",
   "createListBeforeTrip": "أنشئ قائمة أولاً، ثم عد لبدء رحلة تسوق.",
   "essentialsOverBudgetAmount": "حتى أساسياتك تتجاوز الميزانية بـ ≈ {amount}.",
-  "startItemsSummary": "{count, plural, =0 {لا عناصر} =1 {عنصر واحد} =2 {عنصران} few {{count} عناصر} many {{count} عنصراً} other {{count} عنصر}} · {total} تقديري"
+  "startItemsSummary": "{count, plural, =0 {لا عناصر} =1 {عنصر واحد} =2 {عنصران} few {{count} عناصر} many {{count} عنصراً} other {{count} عنصر}} · {total} تقديري",
+  "continueWithGoogle": "المتابعة باستخدام Google",
+  "googleOnlyNote": "استخدم حساب Google لتسجيل الدخول أو إنشاء حساب Cartwise.",
+  "waitingForGoogle": "بانتظار تسجيل الدخول عبر Google…",
+  "googleWindowHint": "أكمل تسجيل الدخول في نافذة المتصفح. ستتحدث هذه الشاشة تلقائياً.",
+  "googleSignInFailed": "تعذر إكمال تسجيل الدخول عبر Google. حاول مرة أخرى.",
+  "googleSignInTimeout": "انتهت مهلة تسجيل الدخول عبر Google. حاول مرة أخرى.",
+  "googleNotConfigured": "لم يتم إعداد تسجيل الدخول عبر Google على هذا النشر بعد.",
+  "googlePrivacyNote": "يتلقى Cartwise اسمك وبريدك الإلكتروني من Google. لا يتم إنشاء كلمة مرور أو تخزينها.",
+  "googleAccount": "حساب Google",
+  "googleAccountNote": "تتم إدارة تسجيل الدخول واستعادة الحساب عبر Google. لا يخزن Cartwise كلمة مرور."
 }

@@ -153,35 +153,19 @@ class ApiClient {
   }
 
   // ───────── auth ─────────
-  Future<Map<String, dynamic>> register({
-    required String email,
-    required String password,
-    required String displayName,
-  }) async {
-    final data = await post('/api/v1/auth/register', body: {
-      'email': email,
-      'password': password,
-      'displayName': displayName,
-    });
-    final session = data['session'] as Map<String, dynamic>?;
-    final token = session?['token'] as String?;
-    if (token != null) await _tokenStore.write(token);
-    return data;
-  }
+  Future<Map<String, dynamic>> googleStart() =>
+      post('/api/v1/auth/google/start', body: const {});
 
-  Future<Map<String, dynamic>> login({
-    required String email,
-    required String password,
-  }) async {
-    final data = await post('/api/v1/auth/login', body: {
-      'email': email,
-      'password': password,
-      'deviceLabel': kIsWeb ? 'Web browser' : defaultTargetPlatform.name,
-      'platform': kIsWeb ? 'web' : defaultTargetPlatform.name,
-    });
-    final session = data['session'] as Map<String, dynamic>?;
-    final token = session?['token'] as String?;
-    if (token != null) await _tokenStore.write(token);
+  Future<Map<String, dynamic>> googlePoll(String state) async {
+    final data = await post('/api/v1/auth/google/poll', body: {'state': state});
+    final error = data['error'];
+    if (error is Map) {
+      throw ApiException(
+        null,
+        error['code'] as String? ?? 'google_auth_failed',
+        error['message'] as String? ?? 'Google sign-in failed',
+      );
+    }
     return data;
   }
 
@@ -192,15 +176,6 @@ class ApiClient {
       await _tokenStore.clear();
     }
   }
-
-  Future<void> verifyEmail(String token) =>
-      post('/api/v1/auth/verify-email', body: {'token': token});
-
-  Future<void> forgotPassword(String email) =>
-      post('/api/v1/auth/forgot', body: {'email': email});
-
-  Future<void> resetPassword(String token, String newPassword) =>
-      post('/api/v1/auth/reset', body: {'token': token, 'newPassword': newPassword});
 
   // ───────── me ─────────
   Future<Map<String, dynamic>> me() => get('/api/v1/me');
@@ -213,9 +188,6 @@ class ApiClient {
         'displayName': ?displayName,
         'locale': ?locale,
       });
-
-  Future<void> changePassword(String current, String next) =>
-      post('/api/v1/me/password', body: {'current': current, 'new': next});
 
   Future<List<Map<String, dynamic>>> sessions() async {
     final data = await get('/api/v1/me/sessions');

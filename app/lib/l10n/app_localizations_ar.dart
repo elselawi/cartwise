@@ -1092,4 +1092,41 @@ class AppLocalizationsAr extends AppLocalizations {
     );
     return '$_temp0 · $total تقديري';
   }
+
+  @override
+  String get continueWithGoogle => 'المتابعة باستخدام Google';
+
+  @override
+  String get googleOnlyNote =>
+      'استخدم حساب Google لتسجيل الدخول أو إنشاء حساب Cartwise.';
+
+  @override
+  String get waitingForGoogle => 'بانتظار تسجيل الدخول عبر Google…';
+
+  @override
+  String get googleWindowHint =>
+      'أكمل تسجيل الدخول في نافذة المتصفح. ستتحدث هذه الشاشة تلقائياً.';
+
+  @override
+  String get googleSignInFailed =>
+      'تعذر إكمال تسجيل الدخول عبر Google. حاول مرة أخرى.';
+
+  @override
+  String get googleSignInTimeout =>
+      'انتهت مهلة تسجيل الدخول عبر Google. حاول مرة أخرى.';
+
+  @override
+  String get googleNotConfigured =>
+      'لم يتم إعداد تسجيل الدخول عبر Google على هذا النشر بعد.';
+
+  @override
+  String get googlePrivacyNote =>
+      'يتلقى Cartwise اسمك وبريدك الإلكتروني من Google. لا يتم إنشاء كلمة مرور أو تخزينها.';
+
+  @override
+  String get googleAccount => 'حساب Google';
+
+  @override
+  String get googleAccountNote =>
+      'تتم إدارة تسجيل الدخول واستعادة الحساب عبر Google. لا يخزن Cartwise كلمة مرور.';
 }

@@ -12,7 +12,7 @@ pnpm seed:local                          # 50 cities + demo house
 pnpm dev                                 # http://localhost:8787
 ```
 
-`MAILER=log` prints verification/reset links. Queue consumers run under `wrangler dev` when the local Queues simulator is available; otherwise items still add and are enriched when the queue is next drained/deployed.
+`MAILER=log` prints generated mail to the console. Queue consumers run under `wrangler dev` when the local Queues simulator is available; otherwise items still add and are enriched when the queue is next drained/deployed.
 
 ## Design notes
 
@@ -55,7 +55,15 @@ The nightly cron calls `GET /api/v1/models` and logs `cron.model_slugs_missing`.
 
 Inspect `cartwise-dlq` in the Cloudflare dashboard or `wrangler queues consumer` logs. Fix the cause (usually a bad item or a persistent provider error), then re-send the message to `cartwise-enrich`/`cartwise-photo`. Enrichment is idempotent by `(houseId,itemId)` and photo generation is CAS-guarded.
 
-### 5. Runaway spend
+### 5. Google sign-in setup
+
+1. In Google Cloud Console create (or pick) a project and configure the OAuth consent screen. Add the production domain as an authorised domain.
+2. Create an OAuth client of type **Web application**. Add `<PUBLIC_ORIGIN>/api/v1/auth/google/callback` under **Authorised redirect URIs**. No JavaScript origins are needed: Cartwise uses the server-side code flow.
+3. Run `GOOGLE_CLIENT_ID=… GOOGLE_CLIENT_SECRET=… pnpm --filter worker configure:google`. The script sets both Worker secrets for the Worker in `wrangler.jsonc` and redeploys.
+4. Verify: `curl -s -X POST <PUBLIC_ORIGIN>/api/v1/auth/google/start -H 'content-type: application/json' -d '{}'` returns `200` with an `accounts.google.com` URL. A `503 google_not_configured` means a secret is still missing.
+5. For local development add `http://localhost:8787/api/v1/auth/google/callback` to the same client and put the same two values in `worker/.dev.vars`.
+
+### 6. Runaway spend
 
 Set `ai_config.kill_switch=true` (all paid AI stops). Inspect `ai_usage` by house/feature/time, fix the trigger (loop, retry storm, bad batch), then clear the flag. Per-house spend is also capped by `house_spend` + `ai_budget_usd_micros`.
 
@@ -71,4 +79,4 @@ Cloudflare keeps the previous Worker version. `wrangler rollback` returns code t
 
 ## Configuration
 
-Secrets: `KEY_ENC_SECRET`, `KEY_ENC_SECRET_PREV`, `JOIN_PEPPER`, `SERVICE_OPENROUTER_KEY`, optional `RESEND_API_KEY`, `SENTRY_DSN`. Everything else lives in `wrangler.jsonc` vars and the D1 `ai_config` table.
+Secrets: `KEY_ENC_SECRET`, `KEY_ENC_SECRET_PREV`, `JOIN_PEPPER`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `SERVICE_OPENROUTER_KEY`, optional `SENTRY_DSN`. Production sign-in is Google-only. Everything else lives in `wrangler.jsonc` vars and the D1 `ai_config` table.

@@ -1,6 +1,8 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "cartwise",
+  "workers_dev": true,
+  "preview_urls": false,
   "main": "src/index.ts",
   "compatibility_date": "2026-11-27",
   "compatibility_flags": ["nodejs_compat"],
@@ -17,11 +19,11 @@
     {
       "binding": "DB",
       "database_name": "cartwise",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "6171f4b4-177b-45db-9d20-9d85de4ef29d",
       "migrations_dir": "migrations"
     }
   ],
-  "kv_namespaces": [{ "binding": "CACHE", "id": "00000000000000000000000000000000" }],
+  "kv_namespaces": [{ "binding": "CACHE", "id": "b9bcd4c8a6df4a3184eb3b5d0c8d49e5" }],
   "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "cartwise-media" }],
 
   "durable_objects": { "bindings": [{ "name": "HOUSE_ROOM", "class_name": "HouseRoom" }] },
@@ -51,9 +53,6 @@
     ]
   },
 
-  "images": { "binding": "IMAGES" },
-  "send_email": [{ "name": "EMAIL" }],
-  "analytics_engine_datasets": [{ "binding": "METRICS", "dataset": "cartwise_metrics" }],
 
   "ratelimits": [
     { "name": "RL_GENERAL", "namespace_id": "1001", "simple": { "limit": 120, "period": 60 } },
@@ -65,10 +64,10 @@
   "triggers": { "crons": ["*/15 * * * *", "10 3 * * *"] },
 
   "vars": {
-    "PUBLIC_ORIGIN": "https://cartwise.example",
-    "EMAIL_FROM": "Cartwise <no-reply@cartwise.example>",
+    "PUBLIC_ORIGIN": "https://cartwise.alisaleem.workers.dev",
+    "EMAIL_FROM": "Cartwise <no-reply@cartwise.alisaleem.workers.dev>",
     "APP_MIN_VERSION": "1.0.0",
-    "MAILER": "cloudflare",
+    "MAILER": "log",
     "ENVIRONMENT": "production"
   }
 }

@@ -28,9 +28,9 @@ dart compile js -O2 -o web/drift_worker.dart.js web/drift_worker.dart   # only w
 flutter run -d chrome --dart-define=API_ORIGIN=http://localhost:8787
 ```
 
-Demo sign-in after `seed:local`: `owner@cartwise.test` / `cartwise-demo` (second user: `member@cartwise.test`).
+Production sign-in is **Google only** (OAuth web client). `seed:local` still creates a demo house for tests, but email/password endpoints are disabled outside the test environment. For local Google sign-in, set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in `worker/.dev.vars` and add `http://localhost:8787/api/v1/auth/google/callback` as an authorized redirect URI.
 
-`MAILER=log` prints verification and reset links to the Worker console. `assets/data/catalog_seed.json` is a curated 1,200-item English + Arabic catalog used for instant offline categorization and autocomplete; `0004_catalog_seed.sql` pre-populates the same catalog in D1 so a fresh deployment has server-side suggestions and `/meta/starter` data before the first AI call.
+`MAILER=log` prints any locally generated mail to the Worker console. `assets/data/catalog_seed.json` is a curated 1,200-item English + Arabic catalog used for instant offline categorization and autocomplete; `0004_catalog_seed.sql` pre-populates the same catalog in D1 so a fresh deployment has server-side suggestions and `/meta/starter` data before the first AI call.
 
 ## Verify
 
@@ -66,8 +66,9 @@ The Worker's non-secret settings live in [worker/wrangler.jsonc](./worker/wrangl
 | `KEY_ENC_SECRET_PREV` | Only during rotation. |
 | `JOIN_PEPPER` | HMAC pepper for invite codes at rest. |
 | `SERVICE_OPENROUTER_KEY` | Canary/seeding only; never used for houses. |
-| `RESEND_API_KEY` | Optional email fallback. |
 | `SENTRY_DSN` | Optional error reporting. |
+| `GOOGLE_CLIENT_ID` | Google OAuth Web application client id. |
+| `GOOGLE_CLIENT_SECRET` | Google OAuth client secret; used only for the server-side code exchange. |
 
 Set them with `wrangler secret put <NAME>`. AI model IDs, thresholds, budgets and limits live in the D1 table `ai_config` (seeded by `0003_ai_config.sql`, cached in KV for 5 minutes): a model change is one SQL update, never an app release. The defaults are plan Appendix B.
 
@@ -76,7 +77,7 @@ The Flutter client reads `API_ORIGIN` at build time. Leave it empty for the same
 ## Deploy
 
 1. Create D1, KV and R2, then fill the IDs in `wrangler.jsonc`; create the queues and DLQ named `cartwise-enrich`, `cartwise-photo`, `cartwise-dlq`.
-2. Set the Worker secrets and a real `PUBLIC_ORIGIN` (custom domain; needed for email and universal links).
+2. Set `PUBLIC_ORIGIN`; create a Google OAuth **Web application** client with `<PUBLIC_ORIGIN>/api/v1/auth/google/callback` as an authorized redirect URI, then run `GOOGLE_CLIENT_ID=… GOOGLE_CLIENT_SECRET=… pnpm --filter worker configure:google`. Set the other secrets with `wrangler secret put`.
 3. Apply migrations: `wrangler d1 migrations apply DB --remote`.
 4. The bundled catalog is applied by migration `0004_catalog_seed.sql`. Seed cities with `pnpm --filter worker seed:geo --remote`. Optionally expand the catalog or pre-generate photos with `SERVICE_OPENROUTER_KEY=… pnpm --filter worker seed:catalog --remote` (the app works without this step).
 5. Build the web client (`flutter build web --wasm --no-web-resources-cdn --release`) and deploy the Worker; it serves `app/build/web` as static assets from the same origin.
@@ -94,6 +95,6 @@ The iOS job publishes an unsigned `Runner.app`; signing and TestFlight upload re
 
 ## Privacy and licence
 
-Cartwise stores account and household data on Cloudflare and sends item text plus house context to OpenRouter/model providers when AI features run. It never sends emails, names or passwords. In-app export and account deletion are implemented. Details: [PRIVACY.md](./PRIVACY.md) and `/privacy` (served from the web build).
+Cartwise stores account and household data on Cloudflare and sends item text plus house context to OpenRouter/model providers when AI features run. It never sends emails, names or Google credentials to AI providers. In-app export and account deletion are implemented. Details: [PRIVACY.md](./PRIVACY.md) and `/privacy` (served from the web build).
 
 Apache-2.0. See [LICENSE](./LICENSE).

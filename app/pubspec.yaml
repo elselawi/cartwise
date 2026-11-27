@@ -57,6 +57,7 @@ dependencies:
   flutter_animate: ^4.5.2
   sentry_flutter: ^10.7.0
   collection: ^1.19.1
+  url_launcher: ^6.3.3
 
 dev_dependencies:
   flutter_test:

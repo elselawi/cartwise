@@ -2083,6 +2083,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1 {1 item} other {{count} items}} · {total} estimated'**
   String startItemsSummary(int count, String total);
+
+  /// No description provided for @continueWithGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Google'**
+  String get continueWithGoogle;
+
+  /// No description provided for @googleOnlyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Use your Google account to sign in or create your Cartwise account.'**
+  String get googleOnlyNote;
+
+  /// No description provided for @waitingForGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for Google sign-in…'**
+  String get waitingForGoogle;
+
+  /// No description provided for @googleWindowHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete sign-in in the browser window. This screen updates automatically.'**
+  String get googleWindowHint;
+
+  /// No description provided for @googleSignInFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Google sign-in could not be completed. Try again.'**
+  String get googleSignInFailed;
+
+  /// No description provided for @googleSignInTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'Google sign-in timed out. Try again.'**
+  String get googleSignInTimeout;
+
+  /// No description provided for @googleNotConfigured.
+  ///
+  /// In en, this message translates to:
+  /// **'Google sign-in is not configured on this deployment yet.'**
+  String get googleNotConfigured;
+
+  /// No description provided for @googlePrivacyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Cartwise receives your Google name and email address. No password is created or stored.'**
+  String get googlePrivacyNote;
+
+  /// No description provided for @googleAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Google account'**
+  String get googleAccount;
+
+  /// No description provided for @googleAccountNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in and account recovery are managed by Google. Cartwise never stores a password.'**
+  String get googleAccountNote;
 }
 
 class _AppLocalizationsDelegate

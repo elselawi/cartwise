@@ -124,32 +124,9 @@ class SessionController extends AsyncNotifier<SessionState> {
     state = AsyncData(newState);
   }
 
-  Future<void> login(String email, String password) async {
-    state = const AsyncLoading();
-    try {
-      await ref.read(apiClientProvider).login(email: email, password: password);
-      await _loadAfterAuth();
-    } catch (e, st) {
-      state = AsyncError(e, st);
-      rethrow;
-    }
-  }
-
-  Future<void> register(
-    String email,
-    String password,
-    String displayName,
-  ) async {
-    state = const AsyncLoading();
-    try {
-      await ref
-          .read(apiClientProvider)
-          .register(email: email, password: password, displayName: displayName);
-      await _loadAfterAuth();
-    } catch (e, st) {
-      state = AsyncError(e, st);
-      rethrow;
-    }
+  Future<void> completeGoogleLogin(String token) async {
+    await ref.read(apiClientProvider).tokens.write(token);
+    await _loadAfterAuth();
   }
 
   Future<SessionState> refresh() async {

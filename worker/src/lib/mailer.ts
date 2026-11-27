@@ -31,6 +31,10 @@ export async function sendMail(env: Env, mail: Mail): Promise<void> {
     if (res.ok) return;
     logger.warn('mail.resend_failed', { status: res.status });
   }
+  if (!env.EMAIL) {
+    logger.warn('mail.not_configured', { subject: mail.subject });
+    return;
+  }
   try {
     const { EmailMessage } = await import('cloudflare:email');
     const raw = buildMime(env.EMAIL_FROM, mail);

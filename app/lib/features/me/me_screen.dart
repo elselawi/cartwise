@@ -430,32 +430,15 @@ class _MeScreenState extends ConsumerState<MeScreen> {
 
   Widget _securityCard(AppLocalizations l10n) {
     return _SettingsCard(
-      title: l10n.changePassword,
+      title: l10n.googleAccount,
       children: [
         ListTile(
-          leading: const Icon(Icons.lock_reset),
-          title: Text(l10n.changePassword),
-          subtitle: Text(l10n.atLeast10Chars),
-          trailing: const Icon(Icons.chevron_right),
-          onTap: _busy ? null : _changePassword,
+          leading: const Icon(Icons.verified_user_outlined),
+          title: Text(l10n.googleAccount),
+          subtitle: Text(l10n.googleAccountNote),
         ),
       ],
     );
-  }
-
-  Future<void> _changePassword() async {
-    final changed = await showDialog<bool>(
-      context: context,
-      builder: (_) => _ChangePasswordDialog(
-        onSubmit: (current, next) =>
-            ref.read(apiClientProvider).changePassword(current, next),
-      ),
-    );
-    if (changed == true && mounted) {
-      _snack('Password changed.');
-      // Keep the list of sessions honest if the server rotates them.
-      unawaited(_loadSessions(force: true));
-    }
   }
 
   Widget _dataCard(AppLocalizations l10n) {
@@ -810,130 +793,6 @@ class _MeScreenState extends ConsumerState<MeScreen> {
           ),
         ],
       ),
-    );
-  }
-}
-
-class _ChangePasswordDialog extends StatefulWidget {
-  const _ChangePasswordDialog({required this.onSubmit});
-  final Future<void> Function(String current, String next) onSubmit;
-
-  @override
-  State<_ChangePasswordDialog> createState() => _ChangePasswordDialogState();
-}
-
-class _ChangePasswordDialogState extends State<_ChangePasswordDialog> {
-  final _current = TextEditingController();
-  final _next = TextEditingController();
-  final _confirm = TextEditingController();
-  bool _busy = false;
-  String? _error;
-
-  @override
-  void dispose() {
-    _current.dispose();
-    _next.dispose();
-    _confirm.dispose();
-    super.dispose();
-  }
-
-  Future<void> _submit() async {
-    final l10n = AppLocalizations.of(context);
-    if (_next.text.length < 10) {
-      setState(() => _error = 'The new password needs at least 10 characters.');
-      return;
-    }
-    if (_next.text != _confirm.text) {
-      setState(() => _error = 'The new passwords do not match.');
-      return;
-    }
-    if (_current.text.isEmpty) {
-      setState(() => _error = 'Enter your current password.');
-      return;
-    }
-    setState(() {
-      _busy = true;
-      _error = null;
-    });
-    try {
-      await widget.onSubmit(_current.text, _next.text);
-      if (!mounted) return;
-      Navigator.pop(context, true);
-    } on ApiException catch (e) {
-      if (!mounted) return;
-      setState(
-        () => _error = e.isOffline
-            ? 'Changing the password needs a connection.'
-            : e.message,
-      );
-    } catch (e) {
-      if (!mounted) return;
-      setState(() => _error = '${l10n.error}: ${errorMessage(e)}');
-    } finally {
-      if (mounted) setState(() => _busy = false);
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    return AlertDialog(
-      title: Text(l10n.changePassword),
-      content: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            TextField(
-              controller: _current,
-              autofocus: true,
-              obscureText: true,
-              decoration: const InputDecoration(labelText: 'Current password'),
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              controller: _next,
-              obscureText: true,
-              decoration: const InputDecoration(
-                labelText: 'New password',
-                helperText: 'At least 10 characters',
-              ),
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              controller: _confirm,
-              obscureText: true,
-              onSubmitted: (_) => _submit(),
-              decoration: const InputDecoration(
-                labelText: 'Repeat new password',
-              ),
-            ),
-            if (_error != null) ...[
-              const SizedBox(height: 12),
-              Text(
-                _error!,
-                style: TextStyle(color: Theme.of(context).colorScheme.error),
-              ),
-            ],
-          ],
-        ),
-      ),
-      actions: [
-        TextButton(
-          onPressed: _busy ? null : () => Navigator.pop(context),
-          child: Text(l10n.cancel),
-        ),
-        FilledButton(
-          onPressed: _busy ? null : _submit,
-          child: _busy
-              ? const SizedBox(
-                  width: 18,
-                  height: 18,
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                )
-              : Text(l10n.save),
-        ),
-      ],
     );
   }
 }

@@ -17,6 +17,8 @@ export default defineConfig({
           MAILER: 'log',
           ENVIRONMENT: 'test',
           SCRYPT_N: '1024',
+          GOOGLE_CLIENT_ID: 'google-test-client.apps.googleusercontent.com',
+          GOOGLE_CLIENT_SECRET: 'google-test-secret',
           TEST_MIGRATIONS: migrations,
         },
       },

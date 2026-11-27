@@ -163,6 +163,7 @@ export interface UserRow {
   email: string;
   email_verified_at: number | null;
   password_hash: string;
+  google_sub?: string | null;
   display_name: string;
   color: string;
   locale: string;
