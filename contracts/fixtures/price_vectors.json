@@ -1,0 +1,96 @@
+{
+  "lineMultiplier": [
+    {
+      "qty": 2,
+      "unit": "kg",
+      "basisValue": 1,
+      "basisUnit": "kg",
+      "pieceG": null,
+      "expected": 2
+    },
+    {
+      "qty": 500,
+      "unit": "g",
+      "basisValue": 1,
+      "basisUnit": "kg",
+      "pieceG": null,
+      "expected": 0.5
+    },
+    {
+      "qty": 1.5,
+      "unit": "l",
+      "basisValue": 1,
+      "basisUnit": "l",
+      "pieceG": null,
+      "expected": 1.5
+    },
+    {
+      "qty": null,
+      "unit": null,
+      "basisValue": 1,
+      "basisUnit": "pack",
+      "pieceG": null,
+      "expected": 1
+    },
+    {
+      "qty": 3,
+      "unit": "pcs",
+      "basisValue": 1,
+      "basisUnit": "kg",
+      "pieceG": 120,
+      "expected": 0.36
+    },
+    {
+      "qty": 3,
+      "unit": "pack",
+      "basisValue": 1,
+      "basisUnit": "kg",
+      "pieceG": null,
+      "expected": 3
+    },
+    {
+      "qty": 6,
+      "unit": "pcs",
+      "basisValue": 1,
+      "basisUnit": "kg",
+      "pieceG": 120,
+      "expected": 0.72
+    }
+  ],
+  "money": [
+    {
+      "major": 2.5,
+      "exp": 2,
+      "minor": 250
+    },
+    {
+      "major": 3.49,
+      "exp": 3,
+      "minor": 3490
+    },
+    {
+      "major": 1000,
+      "exp": 3,
+      "minor": 1000000
+    },
+    {
+      "major": 1000,
+      "exp": 0,
+      "minor": 1000
+    }
+  ],
+  "roundSig": [
+    {
+      "value": 3.456,
+      "expected": 3.5
+    },
+    {
+      "value": 0.0001234,
+      "expected": 0.00012
+    },
+    {
+      "value": 84,
+      "expected": 84
+    }
+  ]
+}

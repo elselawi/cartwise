@@ -1,0 +1,45 @@
+# Node
+node_modules/
+.pnpm-store/
+*.log
+.DS_Store
+
+# Worker
+worker/.wrangler/
+worker/.dev.vars
+worker/dist/
+worker/coverage/
+
+# Flutter
+app/.dart_tool/
+app/.flutter-plugins
+app/.flutter-plugins-dependencies
+app/build/
+app/.packages
+app/pubspec.lock.bak
+app/coverage/
+app/**/generated_plugin_registrant.dart
+app/android/.gradle/
+app/android/local.properties
+app/android/key.properties
+app/android/app/*.keystore
+app/android/app/*.jks
+app/ios/Pods/
+app/macos/Pods/
+app/linux/flutter/ephemeral/
+app/windows/flutter/ephemeral/
+app/.idea/
+app/.vscode/
+
+# Tooling
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+
+# Dart web worker compiler sidecars
+app/web/drift_worker.dart.js.deps
+app/web/drift_worker.dart.js.map
+
+# Earlier planning drafts kept locally
+old-plans/

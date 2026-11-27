@@ -1,0 +1,489 @@
+{
+  "@@locale": "en",
+  "appName": "Cartwise",
+  "welcomeTitle": "Your shopping list, sorted.",
+  "welcomeBody": "Type anything. Cartwise finds the aisle, the photo, the price and what matters most.",
+  "welcomeBullet1": "Aisles and prices filled in for you",
+  "welcomeBullet2": "Works in the store without signal",
+  "welcomeBullet3": "Your family sees the same list, live",
+  "createAccount": "Create account",
+  "signIn": "Sign in",
+  "signOut": "Sign out",
+  "email": "Email",
+  "password": "Password",
+  "displayName": "Your name",
+  "forgotPassword": "Forgot password?",
+  "noAccount": "New to Cartwise?",
+  "haveAccount": "Already have an account?",
+  "resetPassword": "Reset password",
+  "sendResetLink": "Send reset link",
+  "addAnything": "Add anything…",
+  "runningLow": "Running low?",
+  "estimatedTotal": "Estimated total",
+  "itemsUnpriced": "{count, plural, =0{No items unpriced} =1{1 item unpriced} other{{count} items unpriced}}",
+  "@itemsUnpriced": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "imShopping": "I'm shopping",
+  "byAisle": "By aisle",
+  "byPriority": "By priority",
+  "aToZ": "A–Z",
+  "all": "All",
+  "mustBuy": "Must-buy",
+  "mine": "Mine",
+  "missing": "Missing",
+  "sorting": "Sorting…",
+  "alreadyOnList": "Already on your list — merge?",
+  "merge": "Merge",
+  "undo": "Undo",
+  "delete": "Delete",
+  "itemName": "Name",
+  "quantity": "Quantity",
+  "note": "Note",
+  "aisle": "Aisle",
+  "importance": "Importance",
+  "nice": "Nice",
+  "should": "Should",
+  "must": "Must",
+  "price": "Price",
+  "yourPrice": "Your price",
+  "estimate": "estimate",
+  "yourReceipts": "your receipts",
+  "you": "You",
+  "ai": "AI",
+  "notAvailable": "Not available",
+  "findSubstitute": "Find a substitute",
+  "history": "History",
+  "boughtTimes": "Bought {count}×",
+  "@boughtTimes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tryAlternative": "Try {name} — usually cheaper",
+  "@tryAlternative": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "addDetails": "Add details",
+  "retryAi": "Retry AI",
+  "startShopping": "Start shopping",
+  "store": "Store",
+  "budgetOptional": "Budget (optional)",
+  "start": "Start",
+  "inCart": "In cart",
+  "left": "Left",
+  "finish": "Finish",
+  "fit": "Fit",
+  "notFound": "Not found",
+  "missingTray": "Missing tray",
+  "substitutes": "Substitutes",
+  "whileYoureHere": "While you're here: {name}?",
+  "@whileYoureHere": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "illTakeThis": "I'll take this",
+  "claimedBy": "{name} is on this",
+  "@claimedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tripSummary": "Trip summary",
+  "bought": "Bought",
+  "estimated": "Estimated",
+  "actual": "Actual",
+  "carryMissing": "Carry missing items to the list",
+  "done": "Done",
+  "meals": "Meals",
+  "whatAreYouCooking": "What are you cooking?",
+  "planMeal": "Plan meal",
+  "addItems": "Add {count} items",
+  "@addItems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "alreadyOnYourList": "Already on your list",
+  "insights": "Insights",
+  "spendThisMonth": "Spend this month",
+  "estimateAccuracy": "Estimate accuracy",
+  "offBy": "estimates were {pct}% off on average",
+  "@offBy": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "topItems": "Top items",
+  "aiUsage": "AI usage this month",
+  "house": "House",
+  "settings": "Settings",
+  "members": "Members",
+  "invite": "Invite",
+  "inviteCode": "Invite code",
+  "shareInvite": "Share invite",
+  "regenerate": "Generate a new code",
+  "leaveHouse": "Leave house",
+  "remove": "Remove",
+  "transfer": "Transfer ownership",
+  "stores": "Stores",
+  "lists": "Lists",
+  "diet": "Dietary rules",
+  "household": "Household",
+  "adults": "Adults",
+  "children": "Children",
+  "babies": "Babies",
+  "pets": "Pets",
+  "tripBudget": "Default trip budget",
+  "aiSettings": "AI settings",
+  "aiKey": "OpenRouter key",
+  "aiKeySet": "Key is set",
+  "aiKeyMissing": "No AI key yet",
+  "verify": "Verify",
+  "replace": "Replace",
+  "removeKey": "Remove key",
+  "monthlyBudget": "Monthly budget",
+  "photos": "Item photos",
+  "prices": "Price estimates",
+  "altHints": "Better-value hints",
+  "autocomplete": "AI autocomplete",
+  "spendByFeature": "Spend by feature",
+  "profile": "Profile",
+  "appearance": "Appearance",
+  "theme": "Theme",
+  "system": "System",
+  "light": "Light",
+  "dark": "Dark",
+  "openKeyboard": "Open keyboard on launch",
+  "haptics": "Haptics",
+  "sessions": "Signed-in devices",
+  "changePassword": "Change password",
+  "exportData": "Export my data",
+  "deleteAccount": "Delete account",
+  "privacy": "Privacy",
+  "cancel": "Cancel",
+  "save": "Save",
+  "close": "Close",
+  "ok": "OK",
+  "error": "Something went wrong",
+  "offlineSyncing": "Syncing when online",
+  "noKeyOwner": "Add an AI key to sort items automatically",
+  "noKeyMember": "Ask the owner to add an AI key",
+  "fix": "Fix",
+  "budgetWarning": "80% of the AI budget used",
+  "aiPaused": "AI is paused until the budget resets",
+  "shoppingNow": "{name} is shopping now",
+  "@shoppingNow": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "createHouse": "Create a house",
+  "joinHouse": "Join with a code",
+  "houseName": "House name",
+  "country": "Country",
+  "city": "City",
+  "language": "Language",
+  "continueLabel": "Continue",
+  "skipForNow": "Skip for now",
+  "aiSetupTitle": "Let AI do the sorting",
+  "aiSetupBody": "Cartwise uses AI through OpenRouter. Create a key at openrouter.ai/keys, add a few dollars of credit, and paste it here. Members of your house can't see it.",
+  "pasteKey": "Paste your OpenRouter key",
+  "disclosure": "Item names are sent to OpenRouter and the model providers it routes to.",
+  "joinPreview": "Join {name}, {count} members?",
+  "@joinPreview": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "join": "Join",
+  "invalidCode": "That code is not valid",
+  "welcomeExamples": "Try milk, 2 dozen eggs, diapers size 3",
+  "search": "Search",
+  "add": "Add",
+  "notFoundItem": "Not found",
+  "keepShopping": "Keep shopping",
+  "finishTrip": "Finish trip",
+  "estimatedShort": "est.",
+  "overBudget": "Over budget",
+  "budgetLine": "Budget line",
+  "fitToBudget": "Fit to budget",
+  "deferItems": "Defer {count} items (≈ {amount})",
+  "@deferItems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "apply": "Apply",
+  "unpriced": "unpriced",
+  "per": "per",
+  "illustrative": "illustrative",
+  "noMembers": "Just you so far",
+  "owner": "Owner",
+  "member": "Member",
+  "joinTitle": "Join a house",
+  "enterCode": "Enter the 8-character code",
+  "codeHint": "ABCD-EFGH",
+  "loading": "Loading…",
+  "retry": "Retry",
+  "failed": "Failed",
+  "pending": "Pending",
+  "voice": "Voice",
+  "listName": "List name",
+  "newList": "New list",
+  "renameList": "Rename list",
+  "storeName": "Store name",
+  "newStore": "New store",
+  "reorderSections": "Reorder sections",
+  "thisMonth": "This month",
+  "noInsightsYet": "Finish a trip to see insights.",
+  "selectStore": "Select store",
+  "shelfPrice": "Shelf price",
+  "pricePaid": "Price paid",
+  "savePrice": "Save price",
+  "estToActual": "est. {est} → {actual}",
+  "@estToActual": {
+    "placeholders": {
+      "est": {
+        "type": "String"
+      },
+      "actual": {
+        "type": "String"
+      }
+    }
+  },
+  "navList": "List",
+  "navShop": "Shop",
+  "clear": "Clear",
+  "claimLive": "Other shoppers see this claim live.",
+  "nobodyClaimed": "Nobody has claimed this section",
+  "unclaimedOpen": "Unclaimed sections stay open to everyone.",
+  "releaseSection": "Release section",
+  "noStore": "No store",
+  "cancelTrip": "Cancel trip",
+  "cancelTripQuestion": "Cancel this trip?",
+  "cancelTripBody": "Checked and missing items go back to the list.",
+  "mayConflictDiet": "May conflict with your diet rules",
+  "createListFirst": "Create a list first.",
+  "addedCountTo": "Added {count} to {list}",
+  "@addedCountTo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "servingsLabel": "Servings",
+  "moreServings": "More servings",
+  "fewerServings": "Fewer servings",
+  "emailLabel": "Email",
+  "atLeast10Chars": "At least 10 characters",
+  "focusAddField": "Focus the add field when the app opens",
+  "hapticsDesc": "Small vibrations when checking items",
+  "thisDevice": "This device",
+  "signOutQuestion": "Sign out of Cartwise on this device?",
+  "currencyLabel": "Currency",
+  "exportAs": "Export as {format}",
+  "@exportAs": {
+    "placeholders": {
+      "format": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteHouseQuestion": "Delete {name}?",
+  "@deleteHouseQuestion": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "rejoinLater": "You can rejoin later with a new invite code.",
+  "aiStatusUnavailable": "AI status unavailable",
+  "creditRemaining": "Credit remaining",
+  "illustrativePictures": "Illustrative pictures for new items",
+  "estimatedPrices": "Estimated shelf prices and list totals",
+  "cheaperAlternative": "Suggest a usually cheaper comparable product",
+  "countrySuggestions": "Country-aware suggestions while typing",
+  "noAiSpend": "No AI spending this month yet.",
+  "generateInviteCode": "Generate invite code",
+  "copyCode": "Copy code",
+  "youLabel": "You",
+  "more": "More",
+  "youOnSection": "You're on this section",
+  "auto": "Auto",
+  "scaledByAi": "(scaled by the AI)",
+  "aiNotAvailable": "AI is not available",
+  "aiPausedBudget": "AI is paused because this month's budget is used up.",
+  "aiKeyRejectedOwner": "The AI key was rejected. Replace it in AI settings.",
+  "aiKeyRejectedMember": "Ask the owner to fix the AI key.",
+  "aiKeyMissingMealOwner": "Add an OpenRouter key to plan meals with AI.",
+  "aiKeyMissingMember": "Ask the owner to add an AI key.",
+  "mealPlanningOffline": "Meal planning needs a connection",
+  "offlineAddStillWorks": "You can still add items to your list offline.",
+  "dailyLimitReached": "Daily limit reached",
+  "dailyLimitBody": "Try again tomorrow, or add the ingredients by hand.",
+  "device": "Device",
+  "lastUsedOn": "Last used {date}",
+  "signedIn": "Signed in",
+  "verified": "verified",
+  "notVerified": "not verified",
+  "emailVerifyNote": "You can use every feature without verifying your email. Verification is only needed for password reset.",
+  "@lastUsedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "syncNow": "Sync now",
+  "changeLocation": "Change location",
+  "aiRulesNote": "AI uses these rules for suggestions, prices and substitutes. They never block an item.",
+  "noDefaultBudget": "No default budget",
+  "tripBudgetHint": "Used when starting a shopping trip. You can still change it each trip.",
+  "tripBudgetRemoved": "Default trip budget removed.",
+  "tripBudgetSaved": "Default trip budget saved.",
+  "noListsYet": "No lists yet. Create one to start adding items.",
+  "noStoresYet": "No stores yet. Add the shop you usually visit.",
+  "exportCard": "Export",
+  "exportJsonDesc": "Profile, house, lists, items, trips, history and AI totals",
+  "exportCsvDesc": "Spreadsheet-friendly tables of items and purchases",
+  "dangerZone": "Danger zone",
+  "deleteHouse": "Delete house",
+  "deleteHouseDesc": "Removes the house, its lists, items, history and photos for every member.",
+  "transferFirst": "Transfer ownership before leaving the house.",
+  "deleteHouseBody": "This permanently deletes the house, its lists, items, trips and photos for every member. This cannot be undone.",
+  "typeNameToConfirm": "Type {name} to confirm",
+  "houseUnavailable": "House details are not available on this device yet.",
+  "countryLabel": "Country",
+  "cityLabel": "City",
+  "citySearchOffline": "City search needs a connection.",
+  "refresh": "Refresh",
+  "aiDisclosure": "Item names, the house country and city, and diet or household chips are sent to OpenRouter and the model providers it routes to. Key material is encrypted at rest and is never shown again.",
+  "aiManagedByOwner": "AI is managed by the owner",
+  "aiOwnerOnlyBody": "Only the house owner can add or replace the AI key, change the budget or switch AI features. You can use every AI feature; it runs on the owner’s key.",
+  "aiStatusUnavailableShort": "AI status is unavailable right now.",
+  "aiKeyProblem": "AI key problem",
+  "aiKeyProblemBody": "OpenRouter rejected the house key. Replace or re-verify it, or AI pauses for everyone.",
+  "aiBudgetPausedBody": "Items still add instantly with the on-device catalog. Raise the budget or wait for next month.",
+  "aiNoKeyBody": "Paste an OpenRouter key below. Until then, Cartwise works as a plain shopping list.",
+  "aiNearlyUsed": "AI budget nearly used",
+  "aiNearlyUsedBody": "Photos, better-value hints and AI autocomplete are paused. Item sorting and prices continue.",
+  "aiLimitsBody": "AI still works. At 90 % photos, hints and autocomplete pause; at 100 % all paid AI pauses.",
+  "aiIsOn": "AI is on",
+  "aiIsOnBody": "Items are sorted, priced and photographed automatically within the monthly budget.",
+  "offlineKeyRefresh": "You are offline. Key status and spend refresh when you reconnect.",
+  "notReportedByOpenRouter": "Not reported by OpenRouter",
+  "keyLow": "Key credit is low ({credit}). Add credit on OpenRouter to keep AI working.",
+  "pasteReplacementKey": "Paste the replacement key",
+  "keyStoredNote": "Cartwise stores the key encrypted and never returns it in any response or log.",
+  "openRouterHelp": "Create a key at openrouter.ai/keys and add credit there. Management and provisioning keys are rejected.",
+  "pauseAtCap": "When the cap is reached, all paid AI pauses until next month.",
+  "featuresOffNote": "Turning off a feature stops its spend immediately. Budget limits still apply.",
+  "feature": "Feature",
+  "calls": "Calls",
+  "cost": "Cost",
+  "@typeNameToConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@keyLow": {
+    "placeholders": {
+      "credit": {
+        "type": "String"
+      }
+    }
+  },
+  "ownerLeaveNote": "You are the owner. Make another member the owner from their menu before leaving the house.",
+  "inviteCodeBody": "Create a code, then share it with the people in your household. Codes expire after 7 days and work up to 10 times.",
+  "expiresOn": "Expires {date}",
+  "codeAnyone": "Anyone with this code can join the house.",
+  "@expiresOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "pharmacistNote": "Ask a pharmacist or check the package — we do not suggest different formula or medicine.",
+  "less": "Less",
+  "dietHalal": "Halal",
+  "dietKosher": "Kosher",
+  "dietVegetarian": "Vegetarian",
+  "dietVegan": "Vegan",
+  "dietGlutenFree": "Gluten free",
+  "dietLactoseFree": "Lactose free",
+  "dietNutFree": "Nut free",
+  "nothingMissing": "Nothing missing — every item was found.",
+  "restoreToList": "Restore to list",
+  "enterValidAmount": "Enter a valid amount",
+  "everythingFitsBudget": "Everything already fits the budget.",
+  "nothingToDefer": "There is nothing left to defer.",
+  "deferredNextTrip": "Deferred items stay on your list for the next trip.",
+  "essentialsOverBudget": "Even your essentials are ≈ ",
+  "perSection": "Per section",
+  "substitutesOffline": "Substitutes need a connection. Try again when you are online.",
+  "noSubstitutes": "No substitutes suggested for this item.",
+  "noItemsLeft": "No items left to shop",
+  "missingTrayHint": "Anything you could not find is in the Missing tray.",
+  "sectionDone": "Everything in this section is done.",
+  "noListsTitle": "Your house has no lists yet",
+  "createListBeforeTrip": "Create a list first, then come back to start a shopping trip.",
+  "essentialsOverBudgetAmount": "Even your essentials are ≈ {amount} over the budget.",
+  "@essentialsOverBudgetAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "startItemsSummary": "{count, plural, =1 {1 item} other {{count} items}} · {total} estimated",
+  "@startItemsSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  }
+}

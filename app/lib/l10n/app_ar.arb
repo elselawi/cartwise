@@ -1,0 +1,444 @@
+{
+  "@@locale": "ar",
+  "appName": "كارتوايز",
+  "welcomeTitle": "قائمة تسوقك، مرتبة.",
+  "welcomeBody": "اكتب أي شيء. يجد كارتوايز القسم والصورة والسعر والأهم.",
+  "welcomeBullet1": "أقسام وأسعار تُملأ تلقائيًا",
+  "welcomeBullet2": "يعمل داخل المتجر بدون إنترنت",
+  "welcomeBullet3": "عائلتك ترى القائمة نفسها مباشرة",
+  "createAccount": "إنشاء حساب",
+  "signIn": "تسجيل الدخول",
+  "signOut": "تسجيل الخروج",
+  "email": "البريد الإلكتروني",
+  "password": "كلمة المرور",
+  "displayName": "اسمك",
+  "forgotPassword": "نسيت كلمة المرور؟",
+  "noAccount": "جديد في كارتوايز؟",
+  "haveAccount": "لديك حساب؟",
+  "resetPassword": "إعادة تعيين كلمة المرور",
+  "sendResetLink": "أرسل رابط الإعادة",
+  "addAnything": "أضف أي شيء…",
+  "runningLow": "قارب على النفاد؟",
+  "estimatedTotal": "الإجمالي التقديري",
+  "itemsUnpriced": "{count, plural, =0{لا عناصر بدون سعر} =1{عنصر واحد بدون سعر} other{{count} عناصر بدون سعر}}",
+  "@itemsUnpriced": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "imShopping": "أنا أتسوق",
+  "byAisle": "حسب القسم",
+  "byPriority": "حسب الأولوية",
+  "aToZ": "أ–ي",
+  "all": "الكل",
+  "mustBuy": "ضروري",
+  "mine": "لي",
+  "missing": "غير موجود",
+  "sorting": "جارٍ الترتيب…",
+  "alreadyOnList": "موجود في قائمتك — دمج؟",
+  "merge": "دمج",
+  "undo": "تراجع",
+  "delete": "حذف",
+  "itemName": "الاسم",
+  "quantity": "الكمية",
+  "note": "ملاحظة",
+  "aisle": "القسم",
+  "importance": "الأهمية",
+  "nice": "لطيف",
+  "should": "يُفضّل",
+  "must": "ضروري",
+  "price": "السعر",
+  "yourPrice": "سعرك",
+  "estimate": "تقدير",
+  "yourReceipts": "فواتيرك",
+  "you": "أنت",
+  "ai": "ذكاء اصطناعي",
+  "notAvailable": "غير متوفر",
+  "findSubstitute": "ابحث عن بديل",
+  "history": "السجل",
+  "boughtTimes": "اشتُري {count}×",
+  "@boughtTimes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tryAlternative": "جرّب {name} — عادةً أرخص",
+  "@tryAlternative": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "addDetails": "أضف تفاصيل",
+  "retryAi": "أعد المحاولة",
+  "startShopping": "ابدأ التسوق",
+  "store": "المتجر",
+  "budgetOptional": "الميزانية (اختياري)",
+  "start": "ابدأ",
+  "inCart": "في السلة",
+  "left": "المتبقي",
+  "finish": "إنهاء",
+  "fit": "ملاءمة",
+  "notFound": "غير موجود",
+  "missingTray": "سلة المفقودات",
+  "substitutes": "البدائل",
+  "whileYoureHere": "بينما أنت هنا: {name}؟",
+  "@whileYoureHere": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "illTakeThis": "سأتولى هذا",
+  "claimedBy": "{name} يتولى هذا",
+  "@claimedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tripSummary": "ملخص الرحلة",
+  "bought": "تم شراؤه",
+  "estimated": "التقديري",
+  "actual": "الفعلي",
+  "carryMissing": "انقل العناصر المفقودة إلى القائمة",
+  "done": "تم",
+  "meals": "الوجبات",
+  "whatAreYouCooking": "ماذا تطبخ؟",
+  "planMeal": "خطّط للوجبة",
+  "addItems": "أضف {count} عناصر",
+  "@addItems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "alreadyOnYourList": "موجود في قائمتك",
+  "insights": "الرؤى",
+  "spendThisMonth": "مصروف هذا الشهر",
+  "estimateAccuracy": "دقة التقدير",
+  "offBy": "التقديرات كانت بعيدة بنسبة {pct}% في المتوسط",
+  "@offBy": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "topItems": "أكثر العناصر",
+  "aiUsage": "استخدام الذكاء الاصطناعي هذا الشهر",
+  "house": "المنزل",
+  "settings": "الإعدادات",
+  "members": "الأعضاء",
+  "invite": "دعوة",
+  "inviteCode": "رمز الدعوة",
+  "shareInvite": "شارك الدعوة",
+  "regenerate": "أنشئ رمزًا جديدًا",
+  "leaveHouse": "مغادرة المنزل",
+  "remove": "إزالة",
+  "transfer": "نقل الملكية",
+  "stores": "المتاجر",
+  "lists": "القوائم",
+  "diet": "قواعد الغذاء",
+  "household": "الأسرة",
+  "adults": "بالغون",
+  "children": "أطفال",
+  "babies": "رضّع",
+  "pets": "حيوانات",
+  "tripBudget": "ميزانية الرحلة الافتراضية",
+  "aiSettings": "إعدادات الذكاء الاصطناعي",
+  "aiKey": "مفتاح OpenRouter",
+  "aiKeySet": "المفتاح مضبوط",
+  "aiKeyMissing": "لا يوجد مفتاح بعد",
+  "verify": "تحقق",
+  "replace": "استبدال",
+  "removeKey": "إزالة المفتاح",
+  "monthlyBudget": "الميزانية الشهرية",
+  "photos": "صور العناصر",
+  "prices": "تقديرات الأسعار",
+  "altHints": "اقتراحات أفضل قيمة",
+  "autocomplete": "إكمال تلقائي بالذكاء الاصطناعي",
+  "spendByFeature": "المصروف حسب الميزة",
+  "profile": "الملف",
+  "appearance": "المظهر",
+  "theme": "السمة",
+  "system": "النظام",
+  "light": "فاتح",
+  "dark": "داكن",
+  "openKeyboard": "افتح لوحة المفاتيح عند البدء",
+  "haptics": "الاهتزاز",
+  "sessions": "الأجهزة المسجّلة",
+  "changePassword": "تغيير كلمة المرور",
+  "exportData": "تصدير بياناتي",
+  "deleteAccount": "حذف الحساب",
+  "privacy": "الخصوصية",
+  "cancel": "إلغاء",
+  "save": "حفظ",
+  "close": "إغلاق",
+  "ok": "حسنًا",
+  "error": "حدث خطأ ما",
+  "offlineSyncing": "ستتم المزامنة عند الاتصال",
+  "noKeyOwner": "أضف مفتاح ذكاء اصطناعي لترتيب العناصر تلقائيًا",
+  "noKeyMember": "اطلب من المالك إضافة مفتاح ذكاء اصطناعي",
+  "fix": "إصلاح",
+  "budgetWarning": "تم استخدام 80% من ميزانية الذكاء الاصطناعي",
+  "aiPaused": "الذكاء الاصطناعي متوقف حتى تتجدد الميزانية",
+  "shoppingNow": "{name} يتسوق الآن",
+  "@shoppingNow": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "createHouse": "أنشئ منزلًا",
+  "joinHouse": "انضم برمز",
+  "houseName": "اسم المنزل",
+  "country": "الدولة",
+  "city": "المدينة",
+  "language": "اللغة",
+  "continueLabel": "متابعة",
+  "skipForNow": "تخطَّ الآن",
+  "aiSetupTitle": "دع الذكاء الاصطناعي يرتب",
+  "aiSetupBody": "يستخدم كارتوايز الذكاء الاصطناعي عبر OpenRouter. أنشئ مفتاحًا على openrouter.ai/keys، أضف بعض الرصيد، والصقه هنا. لا يمكن لأعضاء منزلك رؤيته.",
+  "pasteKey": "الصق مفتاح OpenRouter",
+  "disclosure": "تُرسل أسماء العناصر إلى OpenRouter ومزودي النماذج الذين يوجّه إليهم.",
+  "joinPreview": "الانضمام إلى {name}، {count} أعضاء؟",
+  "@joinPreview": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "join": "انضم",
+  "invalidCode": "هذا الرمز غير صالح",
+  "welcomeExamples": "جرّب حليب، 24 بيضة، حفاضات مقاس 3",
+  "search": "بحث",
+  "add": "إضافة",
+  "notFoundItem": "غير موجود",
+  "keepShopping": "متابعة التسوق",
+  "finishTrip": "إنهاء الرحلة",
+  "estimatedShort": "تقديري",
+  "overBudget": "فوق الميزانية",
+  "budgetLine": "خط الميزانية",
+  "fitToBudget": "طابق الميزانية",
+  "deferItems": "أجّل {count} عناصر (≈ {amount})",
+  "@deferItems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "apply": "تطبيق",
+  "unpriced": "بدون سعر",
+  "per": "لكل",
+  "illustrative": "توضيحية",
+  "noMembers": "أنت وحدك حتى الآن",
+  "owner": "المالك",
+  "member": "عضو",
+  "joinTitle": "الانضمام إلى منزل",
+  "enterCode": "أدخل الرمز المكوّن من 8 أحرف",
+  "codeHint": "ABCD-EFGH",
+  "loading": "جارٍ التحميل…",
+  "retry": "إعادة",
+  "failed": "فشل",
+  "pending": "قيد الانتظار",
+  "voice": "صوت",
+  "listName": "اسم القائمة",
+  "newList": "قائمة جديدة",
+  "renameList": "إعادة تسمية القائمة",
+  "storeName": "اسم المتجر",
+  "newStore": "متجر جديد",
+  "reorderSections": "أعد ترتيب الأقسام",
+  "thisMonth": "هذا الشهر",
+  "noInsightsYet": "أنهِ رحلة لرؤية الرؤى.",
+  "selectStore": "اختر متجرًا",
+  "shelfPrice": "سعر الرف",
+  "pricePaid": "السعر المدفوع",
+  "savePrice": "حفظ السعر",
+  "estToActual": "تقديري {est} ← {actual}",
+  "@estToActual": {
+    "placeholders": {
+      "est": {
+        "type": "String"
+      },
+      "actual": {
+        "type": "String"
+      }
+    }
+  },
+  "navList": "القائمة",
+  "navShop": "التسوق",
+  "clear": "مسح",
+  "claimLive": "يشاهد المتسوقون الآخرون هذا الادعاء مباشرة.",
+  "nobodyClaimed": "لم يطالب أحد بهذا القسم",
+  "unclaimedOpen": "الأقسام غير المطالب بها متاحة للجميع.",
+  "releaseSection": "تحرير القسم",
+  "noStore": "بدون متجر",
+  "cancelTrip": "إلغاء الرحلة",
+  "cancelTripQuestion": "إلغاء هذه الرحلة؟",
+  "cancelTripBody": "ستعود العناصر المحددة والمفقودة إلى القائمة.",
+  "mayConflictDiet": "قد يتعارض مع قواعد نظامك الغذائي",
+  "createListFirst": "أنشئ قائمة أولاً.",
+  "addedCountTo": "تمت إضافة {count} إلى {list}",
+  "@addedCountTo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "servingsLabel": "الحصص",
+  "moreServings": "حصص أكثر",
+  "fewerServings": "حصص أقل",
+  "emailLabel": "البريد الإلكتروني",
+  "atLeast10Chars": "10 أحرف على الأقل",
+  "focusAddField": "ركّز على حقل الإضافة عند فتح التطبيق",
+  "hapticsDesc": "اهتزازات خفيفة عند تحديد العناصر",
+  "thisDevice": "هذا الجهاز",
+  "signOutQuestion": "تسجيل الخروج من Cartwise على هذا الجهاز؟",
+  "currencyLabel": "العملة",
+  "exportAs": "تصدير بصيغة {format}",
+  "@exportAs": {
+    "placeholders": {
+      "format": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteHouseQuestion": "حذف {name}؟",
+  "@deleteHouseQuestion": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "rejoinLater": "يمكنك الانضمام مجدداً لاحقاً برمز دعوة جديد.",
+  "aiStatusUnavailable": "حالة الذكاء الاصطناعي غير متاحة",
+  "creditRemaining": "الرصيد المتبقي",
+  "illustrativePictures": "صور توضيحية للعناصر الجديدة",
+  "estimatedPrices": "أسعار رف تقديرية وإجماليات القائمة",
+  "cheaperAlternative": "اقتراح منتج مماثل أرخص عادةً",
+  "countrySuggestions": "اقتراحات حسب البلد أثناء الكتابة",
+  "noAiSpend": "لا يوجد استخدام للذكاء الاصطناعي هذا الشهر بعد.",
+  "generateInviteCode": "إنشاء رمز دعوة",
+  "copyCode": "نسخ الرمز",
+  "youLabel": "أنت",
+  "more": "المزيد",
+  "youOnSection": "أنت على هذا القسم",
+  "auto": "تلقائي",
+  "scaledByAi": "(يحسبها الذكاء الاصطناعي)",
+  "aiNotAvailable": "الذكاء الاصطناعي غير متاح",
+  "aiPausedBudget": "تم إيقاف الذكاء الاصطناعي مؤقتاً لأن ميزانية هذا الشهر استُهلكت.",
+  "aiKeyRejectedOwner": "تم رفض مفتاح الذكاء الاصطناعي. استبدله من إعدادات الذكاء الاصطناعي.",
+  "aiKeyRejectedMember": "اطلب من المالك إصلاح مفتاح الذكاء الاصطناعي.",
+  "aiKeyMissingMealOwner": "أضف مفتاح OpenRouter لتخطيط الوجبات بالذكاء الاصطناعي.",
+  "aiKeyMissingMember": "اطلب من المالك إضافة مفتاح ذكاء اصطناعي.",
+  "mealPlanningOffline": "تخطيط الوجبات يحتاج إلى اتصال",
+  "offlineAddStillWorks": "يمكنك إضافة العناصر إلى قائمتك دون اتصال.",
+  "dailyLimitReached": "تم بلوغ الحد اليومي",
+  "dailyLimitBody": "حاول غداً، أو أضف المكونات يدوياً.",
+  "device": "الجهاز",
+  "lastUsedOn": "آخر استخدام {date}",
+  "signedIn": "مسجل الدخول",
+  "verified": "موثّق",
+  "notVerified": "غير موثّق",
+  "emailVerifyNote": "يمكنك استخدام كل الميزات دون توثيق بريدك الإلكتروني. التوثيق مطلوب فقط لإعادة تعيين كلمة المرور.",
+  "syncNow": "مزامنة الآن",
+  "changeLocation": "تغيير الموقع",
+  "aiRulesNote": "يستخدم الذكاء الاصطناعي هذه القواعد للاقتراحات والأسعار والبدائل. وهي لا تمنع أي عنصر.",
+  "noDefaultBudget": "لا توجد ميزانية افتراضية",
+  "tripBudgetHint": "تُستخدم عند بدء رحلة تسوق. يمكنك تغييرها في كل رحلة.",
+  "tripBudgetRemoved": "تمت إزالة ميزانية الرحلة الافتراضية.",
+  "tripBudgetSaved": "تم حفظ ميزانية الرحلة الافتراضية.",
+  "noListsYet": "لا توجد قوائم بعد. أنشئ قائمة لبدء إضافة العناصر.",
+  "noStoresYet": "لا توجد متاجر بعد. أضف المتجر الذي تتسوق منه عادة.",
+  "exportCard": "تصدير",
+  "exportJsonDesc": "الملف الشخصي والمنزل والقوائم والعناصر والرحلات والسجل وإجماليات الذكاء الاصطناعي",
+  "exportCsvDesc": "جداول مناسبة لجداول البيانات للعناصر والمشتريات",
+  "dangerZone": "منطقة الخطر",
+  "deleteHouse": "حذف المنزل",
+  "deleteHouseDesc": "يحذف المنزل وقوائمه وعناصره وسجله وصوره لكل الأعضاء.",
+  "transferFirst": "انقل الملكية قبل مغادرة المنزل.",
+  "deleteHouseBody": "سيؤدي هذا إلى حذف المنزل وقوائمه وعناصره ورحلاته وصوره نهائياً لكل الأعضاء. لا يمكن التراجع.",
+  "typeNameToConfirm": "اكتب {name} للتأكيد",
+  "houseUnavailable": "تفاصيل المنزل غير متاحة على هذا الجهاز بعد.",
+  "countryLabel": "البلد",
+  "cityLabel": "المدينة",
+  "citySearchOffline": "البحث عن مدينة يحتاج إلى اتصال.",
+  "refresh": "تحديث",
+  "aiDisclosure": "تُرسل أسماء العناصر وبلد المنزل ومدينته وقواعد النظام الغذائي أو بيانات الأسرة إلى OpenRouter ومزودي النماذج الذين يوجه إليهم الطلبات. مادة المفتاح مشفرة ولا تُعرض مجدداً.",
+  "aiManagedByOwner": "الذكاء الاصطناعي يديره المالك",
+  "aiOwnerOnlyBody": "يمكن لمالك المنزل فقط إضافة مفتاح الذكاء الاصطناعي أو استبداله، أو تغيير الميزانية أو تبديل ميزاته. يمكنك استخدام كل ميزات الذكاء الاصطناعي؛ فهي تعمل على مفتاح المالك.",
+  "aiStatusUnavailableShort": "حالة الذكاء الاصطناعي غير متاحة الآن.",
+  "aiKeyProblem": "مشكلة في مفتاح الذكاء الاصطناعي",
+  "aiKeyProblemBody": "رفض OpenRouter مفتاح المنزل. استبدله أو أعد التحقق منه، وإلا سيتوقف الذكاء الاصطناعي للجميع.",
+  "aiBudgetPausedBody": "تظل العناصر تُضاف فوراً باستخدام الكتالوج المحلي. ارفع الميزانية أو انتظر الشهر القادم.",
+  "aiNoKeyBody": "ألصق مفتاح OpenRouter أدناه. حتى ذلك الحين يعمل Cartwise كقائمة تسوق عادية.",
+  "aiNearlyUsed": "اقتربت ميزانية الذكاء الاصطناعي من النفاد",
+  "aiNearlyUsedBody": "تم إيقاف الصور واقتراحات القيمة الأفضل والإكمال التلقائي مؤقتاً. يستمر ترتيب العناصر والأسعار.",
+  "aiLimitsBody": "لا يزال الذكاء الاصطناعي يعمل. عند 90% تتوقف الصور والاقتراحات والإكمال التلقائي؛ وعند 100% يتوقف كل الذكاء الاصطناعي المدفوع.",
+  "aiIsOn": "الذكاء الاصطناعي مفعّل",
+  "aiIsOnBody": "تُرتّب العناصر وتُسعّر وتُصوّر تلقائياً ضمن الميزانية الشهرية.",
+  "offlineKeyRefresh": "أنت دون اتصال. ستُحدّث حالة المفتاح والإنفاق عند إعادة الاتصال.",
+  "notReportedByOpenRouter": "غير معلن من OpenRouter",
+  "keyLow": "رصيد المفتاح منخفض ({credit}). أضف رصيداً على OpenRouter ليبقى الذكاء الاصطناعي يعمل.",
+  "pasteReplacementKey": "ألصق المفتاح البديل",
+  "keyStoredNote": "يخزن Cartwise المفتاح مشفراً ولا يعيده في أي استجابة أو سجل.",
+  "openRouterHelp": "أنشئ مفتاحاً على openrouter.ai/keys وأضف رصيداً هناك. تُرفض مفاتيح الإدارة والتجهيز.",
+  "pauseAtCap": "عند بلوغ الحد، يتوقف كل الذكاء الاصطناعي المدفوع حتى الشهر القادم.",
+  "featuresOffNote": "إيقاف ميزة يوقف إنفاقها فوراً. تبقى حدود الميزانية سارية.",
+  "feature": "الميزة",
+  "calls": "الاستدعاءات",
+  "cost": "التكلفة",
+  "ownerLeaveNote": "أنت المالك. اجعل عضواً آخر مالكاً من قائمته قبل مغادرة المنزل.",
+  "inviteCodeBody": "أنشئ رمزاً ثم شاركه مع أفراد منزلك. تنتهي صلاحية الرموز بعد 7 أيام وتعمل حتى 10 مرات.",
+  "expiresOn": "تنتهي في {date}",
+  "codeAnyone": "يمكن لأي شخص لديه هذا الرمز الانضمام إلى المنزل.",
+  "pharmacistNote": "اسأل الصيدلي أو راجع العبوة — نحن لا نقترح تركيبة أو دواءً مختلفاً.",
+  "less": "أقل",
+  "dietHalal": "حلال",
+  "dietKosher": "كوشير",
+  "dietVegetarian": "نباتي",
+  "dietVegan": "نباتي صرف",
+  "dietGlutenFree": "خالٍ من الغلوتين",
+  "dietLactoseFree": "خالٍ من اللاكتوز",
+  "dietNutFree": "خالٍ من المكسرات",
+  "nothingMissing": "لا شيء مفقود — تم العثور على كل عنصر.",
+  "restoreToList": "إعادة إلى القائمة",
+  "enterValidAmount": "أدخل مبلغاً صالحاً",
+  "everythingFitsBudget": "كل شيء ضمن الميزانية بالفعل.",
+  "nothingToDefer": "لا يوجد ما يمكن تأجيله.",
+  "deferredNextTrip": "تبقى العناصر المؤجلة في قائمتك للرحلة القادمة.",
+  "essentialsOverBudget": "حتى أساسياتك ≈ ",
+  "perSection": "حسب القسم",
+  "substitutesOffline": "اقتراح البدائل يحتاج إلى اتصال. حاول مجدداً عند الاتصال.",
+  "noSubstitutes": "لا توجد بدائل مقترحة لهذا العنصر.",
+  "noItemsLeft": "لا توجد عناصر متبقية للتسوق",
+  "missingTrayHint": "كل ما لم تجده موجود في صينية المفقودات.",
+  "sectionDone": "كل شيء في هذا القسم مكتمل.",
+  "noListsTitle": "لا توجد قوائم في منزلك بعد",
+  "createListBeforeTrip": "أنشئ قائمة أولاً، ثم عد لبدء رحلة تسوق.",
+  "essentialsOverBudgetAmount": "حتى أساسياتك تتجاوز الميزانية بـ ≈ {amount}.",
+  "startItemsSummary": "{count, plural, =0 {لا عناصر} =1 {عنصر واحد} =2 {عنصران} few {{count} عناصر} many {{count} عنصراً} other {{count} عنصر}} · {total} تقديري"
+}

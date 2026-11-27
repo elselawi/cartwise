@@ -1,0 +1,6 @@
+# Local-only secrets. Copy to .dev.vars (gitignored). Never use these in production.
+KEY_ENC_SECRET=bG9jYWwtZGV2LWtleS1lbmMtMzItYnl0ZXMtbG9uZy0hIQ==
+JOIN_PEPPER=bG9jYWwtZGV2LWpvaW4tcGVwcGVyLTMyLWJ5dGVzLSEh
+MAILER=log
+ENVIRONMENT=development
+PUBLIC_ORIGIN=http://localhost:8787

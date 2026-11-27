@@ -1,0 +1,100 @@
+{"original":"tomato","alternative":"cucumber","substitutable":true,"diet":[]}
+{"original":"onion","alternative":"garlic","substitutable":true,"diet":[]}
+{"original":"potato","alternative":"carrot","substitutable":true,"diet":[]}
+{"original":"lettuce","alternative":"spinach","substitutable":true,"diet":[]}
+{"original":"cabbage","alternative":"broccoli","substitutable":true,"diet":[]}
+{"original":"cauliflower","alternative":"bell pepper","substitutable":true,"diet":[]}
+{"original":"chili pepper","alternative":"zucchini","substitutable":true,"diet":[]}
+{"original":"eggplant","alternative":"mushroom","substitutable":true,"diet":[]}
+{"original":"banana","alternative":"apple","substitutable":true,"diet":[]}
+{"original":"orange","alternative":"lemon","substitutable":true,"diet":[]}
+{"original":"lime","alternative":"strawberry","substitutable":true,"diet":[]}
+{"original":"grape","alternative":"watermelon","substitutable":true,"diet":[]}
+{"original":"mango","alternative":"date","substitutable":true,"diet":[]}
+{"original":"avocado","alternative":"pear","substitutable":true,"diet":[]}
+{"original":"peach","alternative":"pomegranate","substitutable":true,"diet":[]}
+{"original":"parsley","alternative":"coriander","substitutable":true,"diet":[]}
+{"original":"mint","alternative":"basil","substitutable":true,"diet":[]}
+{"original":"ginger","alternative":"green onion","substitutable":true,"diet":[]}
+{"original":"radish","alternative":"beetroot","substitutable":true,"diet":[]}
+{"original":"sweet potato","alternative":"corn","substitutable":true,"diet":[]}
+{"original":"white bread","alternative":"whole wheat bread","substitutable":true,"diet":[]}
+{"original":"sourdough bread","alternative":"baguette","substitutable":true,"diet":[]}
+{"original":"pita bread","alternative":"tortilla","substitutable":true,"diet":[]}
+{"original":"burger bun","alternative":"hot dog bun","substitutable":true,"diet":[]}
+{"original":"croissant","alternative":"bagel","substitutable":true,"diet":[]}
+{"original":"doughnut","alternative":"muffin","substitutable":true,"diet":[]}
+{"original":"cake","alternative":"pie","substitutable":true,"diet":[]}
+{"original":"cookies","alternative":"bread rolls","substitutable":true,"diet":[]}
+{"original":"flatbread","alternative":"rye bread","substitutable":true,"diet":[]}
+{"original":"brioche","alternative":"naan","substitutable":true,"diet":[]}
+{"original":"sliced turkey","alternative":"sliced ham","substitutable":true,"diet":[]}
+{"original":"salami","alternative":"chorizo","substitutable":true,"diet":[]}
+{"original":"prosciutto","alternative":"mortadella","substitutable":true,"diet":[]}
+{"original":"feta cheese","alternative":"cheddar cheese","substitutable":true,"diet":[]}
+{"original":"mozzarella","alternative":"parmesan","substitutable":true,"diet":[]}
+{"original":"cream cheese","alternative":"halloumi","substitutable":true,"diet":[]}
+{"original":"brie","alternative":"camembert","substitutable":true,"diet":[]}
+{"original":"olives","alternative":"hummus","substitutable":true,"diet":[]}
+{"original":"tzatziki","alternative":"coleslaw","substitutable":true,"diet":[]}
+{"original":"potato salad","alternative":"stuffed grape leaves","substitutable":true,"diet":[]}
+{"original":"chicken breast","alternative":"chicken thigh","substitutable":true,"diet":[]}
+{"original":"whole chicken","alternative":"ground beef","substitutable":true,"diet":[]}
+{"original":"beef steak","alternative":"beef brisket","substitutable":true,"diet":[]}
+{"original":"lamb chops","alternative":"lamb mince","substitutable":true,"diet":[]}
+{"original":"pork chops","alternative":"pork belly","substitutable":true,"diet":[]}
+{"original":"sausage","alternative":"beef sausage","substitutable":true,"diet":[]}
+{"original":"turkey breast","alternative":"duck","substitutable":true,"diet":[]}
+{"original":"veal","alternative":"liver","substitutable":true,"diet":[]}
+{"original":"kidney","alternative":"meatballs","substitutable":true,"diet":[]}
+{"original":"burger patty","alternative":"bacon","substitutable":true,"diet":[]}
+{"original":"salmon fillet","alternative":"tuna steak","substitutable":true,"diet":[]}
+{"original":"cod fillet","alternative":"tilapia","substitutable":true,"diet":[]}
+{"original":"sea bass","alternative":"shrimp","substitutable":true,"diet":[]}
+{"original":"prawns","alternative":"crab","substitutable":true,"diet":[]}
+{"original":"lobster","alternative":"mussels","substitutable":true,"diet":[]}
+{"original":"clams","alternative":"oysters","substitutable":true,"diet":[]}
+{"original":"squid","alternative":"octopus","substitutable":true,"diet":[]}
+{"original":"smoked salmon","alternative":"canned tuna","substitutable":true,"diet":[]}
+{"original":"canned sardines","alternative":"fish fingers","substitutable":true,"diet":[]}
+{"original":"surimi","alternative":"anchovies","substitutable":true,"diet":[]}
+{"original":"white rice","alternative":"brown rice","substitutable":true,"diet":[]}
+{"original":"basmati rice","alternative":"jasmine rice","substitutable":true,"diet":[]}
+{"original":"spaghetti","alternative":"penne","substitutable":true,"diet":[]}
+{"original":"macaroni","alternative":"noodles","substitutable":true,"diet":[]}
+{"original":"instant noodles","alternative":"flour","substitutable":true,"diet":[]}
+{"original":"semolina","alternative":"bulgur","substitutable":true,"diet":[]}
+{"original":"couscous","alternative":"quinoa","substitutable":true,"diet":[]}
+{"original":"oats","alternative":"lentils","substitutable":true,"diet":[]}
+{"original":"chickpeas","alternative":"black beans","substitutable":true,"diet":[]}
+{"original":"kidney beans","alternative":"white beans","substitutable":true,"diet":[]}
+{"original":"tomato","alternative":"shoe polish","substitutable":false,"diet":[]}
+{"original":"cucumber","alternative":"umbrella stand","substitutable":false,"diet":[]}
+{"original":"onion","alternative":"bird feeder","substitutable":false,"diet":[]}
+{"original":"garlic","alternative":"seeds","substitutable":false,"diet":[]}
+{"original":"potato","alternative":"soil","substitutable":false,"diet":[]}
+{"original":"carrot","alternative":"plant pot","substitutable":false,"diet":[]}
+{"original":"lettuce","alternative":"vase","substitutable":false,"diet":[]}
+{"original":"spinach","alternative":"picture frame","substitutable":false,"diet":[]}
+{"original":"cabbage","alternative":"stamps","substitutable":false,"diet":[]}
+{"original":"broccoli","alternative":"gift card","substitutable":false,"diet":[]}
+{"original":"cauliflower","alternative":"phone credit","substitutable":false,"diet":[]}
+{"original":"bell pepper","alternative":"hand warmers","substitutable":false,"diet":[]}
+{"original":"chili pepper","alternative":"face masks","substitutable":false,"diet":[]}
+{"original":"zucchini","alternative":"earplugs","substitutable":false,"diet":[]}
+{"original":"eggplant","alternative":"sunglasses","substitutable":false,"diet":[]}
+{"original":"mushroom","alternative":"umbrella","substitutable":false,"diet":[]}
+{"original":"banana","alternative":"newspaper","substitutable":false,"diet":[]}
+{"original":"apple","alternative":"charcoal","substitutable":false,"diet":[]}
+{"original":"orange","alternative":"firewood","substitutable":false,"diet":[]}
+{"original":"lemon","alternative":"ice","substitutable":false,"diet":[]}
+{"original":"lime","alternative":"buttermilk","substitutable":false,"diet":[]}
+{"original":"strawberry","alternative":"kefir","substitutable":false,"diet":[]}
+{"original":"grape","alternative":"whipping cream","substitutable":false,"diet":[]}
+{"original":"watermelon","alternative":"evaporated milk","substitutable":false,"diet":[]}
+{"original":"mango","alternative":"condensed milk","substitutable":false,"diet":[]}
+{"original":"date","alternative":"cottage cheese","substitutable":false,"diet":[]}
+{"original":"avocado","alternative":"cream cheese spread","substitutable":false,"diet":[]}
+{"original":"pear","alternative":"eggs","substitutable":false,"diet":[]}
+{"original":"peach","alternative":"labneh","substitutable":false,"diet":[]}
+{"original":"pomegranate","alternative":"greek yogurt","substitutable":false,"diet":[]}

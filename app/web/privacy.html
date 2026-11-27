@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cartwise privacy</title>
+  <style>
+    body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #17221b; }
+    h1, h2 { line-height: 1.25; }
+    code { background: #eef3ef; padding: 2px 4px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>Cartwise privacy policy</h1>
+  <p>Last updated: 27 November 2026.</p>
+  <p>Cartwise is a household shopping list. This policy explains what we store and what we send to AI providers.</p>
+  <h2>What we store</h2>
+  <ul>
+    <li>Your account: email address, display name, password hash and locale.</li>
+    <li>Your houses: name, country, city, language, household profile and dietary rules you choose.</li>
+    <li>Your lists, items, trips, purchase history and AI usage totals.</li>
+    <li>Photos you upload and photos generated for catalog items.</li>
+  </ul>
+  <h2>Where it is stored</h2>
+  <p>Data is processed and stored with Cloudflare (Workers, D1, KV, R2, Queues, Durable Objects). Payment for AI usage goes directly to OpenRouter using the house owner's own key.</p>
+  <h2>What is sent to AI providers</h2>
+  <p>When AI features run, we send item text, your house country/city/language, dietary rules and household profile to OpenRouter and the model providers it routes to. If you use photo features in a future version, the photo is sent too. We never send your email address, your name, your password or another house's key.</p>
+  <h2>Your rights</h2>
+  <p>You can export your data and delete your account inside the app (Me → Export / Delete account). Deleting a sole-member house removes its data and images. Contact <a href="mailto:privacy@cartwise.app">privacy@cartwise.app</a> for any request.</p>
+  <h2>Sub-processors</h2>
+  <p>Cloudflare (hosting and storage) and OpenRouter (AI routing) plus the model families configured by the operator (DeepSeek, Google, Recraft, Black Forest Labs, ByteDance).</p>
+  <h2>Tracking</h2>
+  <p>Cartwise does not use advertising or tracking SDKs. Client error reports contain no personal data and can be disabled in Settings.</p>
+</body>
+</html>

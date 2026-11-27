@@ -1,0 +1,98 @@
+{"a":"bell pepper","b":"pepper","same":true}
+{"a":"chili pepper","b":"pepper","same":true}
+{"a":"green onion","b":"onion","same":true}
+{"a":"sweet potato","b":"potato","same":true}
+{"a":"white bread","b":"bread","same":true}
+{"a":"whole wheat bread","b":"bread","same":true}
+{"a":"sourdough bread","b":"bread","same":true}
+{"a":"pita bread","b":"bread","same":true}
+{"a":"burger bun","b":"bun","same":true}
+{"a":"hot dog bun","b":"bun","same":true}
+{"a":"bread rolls","b":"rolls","same":true}
+{"a":"rye bread","b":"bread","same":true}
+{"a":"sliced turkey","b":"turkey","same":true}
+{"a":"sliced ham","b":"ham","same":true}
+{"a":"feta cheese","b":"cheese","same":true}
+{"a":"cheddar cheese","b":"cheese","same":true}
+{"a":"cream cheese","b":"cheese","same":true}
+{"a":"potato salad","b":"salad","same":true}
+{"a":"stuffed grape leaves","b":"leaves","same":true}
+{"a":"chicken breast","b":"breast","same":true}
+{"a":"chicken thigh","b":"thigh","same":true}
+{"a":"whole chicken","b":"chicken","same":true}
+{"a":"ground beef","b":"beef","same":true}
+{"a":"beef steak","b":"steak","same":true}
+{"a":"beef brisket","b":"brisket","same":true}
+{"a":"lamb chops","b":"chops","same":true}
+{"a":"lamb mince","b":"mince","same":true}
+{"a":"pork chops","b":"chops","same":true}
+{"a":"pork belly","b":"belly","same":true}
+{"a":"beef sausage","b":"sausage","same":true}
+{"a":"turkey breast","b":"breast","same":true}
+{"a":"burger patty","b":"patty","same":true}
+{"a":"salmon fillet","b":"fillet","same":true}
+{"a":"tuna steak","b":"steak","same":true}
+{"a":"cod fillet","b":"fillet","same":true}
+{"a":"sea bass","b":"bass","same":true}
+{"a":"smoked salmon","b":"salmon","same":true}
+{"a":"canned tuna","b":"tuna","same":true}
+{"a":"canned sardines","b":"sardines","same":true}
+{"a":"fish fingers","b":"fingers","same":true}
+{"a":"white rice","b":"rice","same":true}
+{"a":"brown rice","b":"rice","same":true}
+{"a":"basmati rice","b":"rice","same":true}
+{"a":"jasmine rice","b":"rice","same":true}
+{"a":"instant noodles","b":"noodles","same":true}
+{"a":"black beans","b":"beans","same":true}
+{"a":"kidney beans","b":"beans","same":true}
+{"a":"white beans","b":"beans","same":true}
+{"a":"canned tomatoes","b":"tomatoes","same":true}
+{"a":"tomato paste","b":"paste","same":true}
+{"a":"canned corn","b":"corn","same":true}
+{"a":"canned peas","b":"peas","same":true}
+{"a":"olive oil","b":"oil","same":true}
+{"a":"sunflower oil","b":"oil","same":true}
+{"a":"vegetable oil","b":"oil","same":true}
+{"a":"coconut milk","b":"milk","same":true}
+{"a":"peanut butter","b":"butter","same":true}
+{"a":"corn flakes","b":"flakes","same":true}
+{"a":"bran cereal","b":"cereal","same":true}
+{"a":"strawberry jam","b":"jam","same":true}
+{"a":"tomato","b":"cucumber","same":false}
+{"a":"garlic","b":"potato","same":false}
+{"a":"lettuce","b":"spinach","same":false}
+{"a":"broccoli","b":"cauliflower","same":false}
+{"a":"chili pepper","b":"zucchini","same":false}
+{"a":"mushroom","b":"banana","same":false}
+{"a":"orange","b":"lemon","same":false}
+{"a":"strawberry","b":"grape","same":false}
+{"a":"mango","b":"date","same":false}
+{"a":"pear","b":"peach","same":false}
+{"a":"parsley","b":"coriander","same":false}
+{"a":"basil","b":"ginger","same":false}
+{"a":"radish","b":"beetroot","same":false}
+{"a":"sourdough bread","b":"baguette","same":false}
+{"a":"tortilla","b":"burger bun","same":false}
+{"a":"croissant","b":"bagel","same":false}
+{"a":"muffin","b":"cake","same":false}
+{"a":"cookies","b":"bread rolls","same":false}
+{"a":"rye bread","b":"brioche","same":false}
+{"a":"sliced turkey","b":"sliced ham","same":false}
+{"a":"chorizo","b":"prosciutto","same":false}
+{"a":"feta cheese","b":"cheddar cheese","same":false}
+{"a":"parmesan","b":"cream cheese","same":false}
+{"a":"brie","b":"camembert","same":false}
+{"a":"hummus","b":"tzatziki","same":false}
+{"a":"potato salad","b":"stuffed grape leaves","same":false}
+{"a":"chicken thigh","b":"whole chicken","same":false}
+{"a":"beef steak","b":"beef brisket","same":false}
+{"a":"lamb mince","b":"pork chops","same":false}
+{"a":"sausage","b":"beef sausage","same":false}
+{"a":"duck","b":"veal","same":false}
+{"a":"kidney","b":"meatballs","same":false}
+{"a":"cod fillet","b":"tilapia","same":false}
+{"a":"shrimp","b":"prawns","same":false}
+{"a":"lobster","b":"mussels","same":false}
+{"a":"oysters","b":"squid","same":false}
+{"a":"smoked salmon","b":"canned tuna","same":false}
+{"a":"fish fingers","b":"surimi","same":false}

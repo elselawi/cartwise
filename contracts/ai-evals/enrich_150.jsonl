@@ -1,0 +1,150 @@
+{"raw_text":"tomato","context":{"country":"DE","city":"Berlin","currency":"EUR","language":"de"},"expect_name_en":"tomato","expect_aisle":"produce"}
+{"raw_text":"2 kg spinach","context":{"country":"AE","city":"Dubai","currency":"AED","language":"ar"},"expect_name_en":"spinach","expect_aisle":"produce"}
+{"raw_text":"3x eggplant","context":{"country":"US","city":"New York","currency":"USD","language":"en"},"expect_name_en":"eggplant","expect_aisle":"produce"}
+{"raw_text":"1 l strawberry","context":{"country":"DE","city":"Berlin","currency":"EUR","language":"de"},"expect_name_en":"strawberry","expect_aisle":"produce"}
+{"raw_text":"500 g peach","context":{"country":"AE","city":"Dubai","currency":"AED","language":"ar"},"expect_name_en":"peach","expect_aisle":"produce"}
+{"raw_text":"½ dozen green onion","context":{"country":"US","city":"New York","currency":"USD","language":"en"},"expect_name_en":"green onion","expect_aisle":"produce"}
+{"raw_text":"6 sourdough bread","context":{"country":"DE","city":"Berlin","currency":"EUR","language":"de"},"expect_name_en":"sourdough bread","expect_aisle":"bakery"}
+{"raw_text":"1 pack bagel","context":{"country":"AE","city":"Dubai","currency":"AED","language":"ar"},"expect_name_en":"bagel","expect_aisle":"bakery"}
+{"raw_text":"x2 flatbread","context":{"country":"US","city":"New York","currency":"USD","language":"en"},"expect_name_en":"flatbread","expect_aisle":"bakery"}
+{"raw_text":"2,5 kg chorizo","context":{"country":"DE","city":"Berlin","currency":"EUR","language":"de"},"expect_name_en":"chorizo","expect_aisle":"deli_cheese"}
+{"raw_text":"cream cheese","context":{"country":"AE","city":"Dubai","currency":"AED","language":"ar"},"expect_name_en":"cream cheese","expect_aisle":"deli_cheese"}
+{"raw_text":"2 kg coleslaw","context":{"country":"US","city":"New York","currency":"USD","language":"en"},"expect_name_en":"coleslaw","expect_aisle":"deli_cheese"}
+{"raw_text":"3x beef steak","context":{"country":"DE","city":"Berlin","currency":"EUR","language":"de"},"expect_name_en":"beef steak","expect_aisle":"meat_poultry"}
+{"raw_text":"1 l beef sausage","context":{"country":"AE","city":"Dubai","currency":"AED","language":"ar"},"expect_name_en":"beef sausage","expect_aisle":"meat_poultry"}
+{"raw_text":"500 g burger patty","context":{"country":"US","city":"New York","currency":"USD","language":"en"},"expect_name_en":"burger patty","expect_aisle":"meat_poultry"}
+{"raw_text":"½ dozen shrimp","context":{"country":"DE","city":"Berlin","currency":"EUR","language":"de"},"expect_name_en":"shrimp","expect_aisle":"seafood"}
+{"raw_text":"6 squid","context":{"country":"AE","city":"Dubai","currency":"AED","language":"ar"},"expect_name_en":"squid","expect_aisle":"seafood"}
+{"raw_text":"1 pack anchovies","context":{"country":"US","city":"New York","currency":"USD","language":"en"},"expect_name_en":"anchovies","expect_aisle":"seafood"}
+{"raw_text":"x2 macaroni","context":{"country":"DE","city":"Berlin","currency":"EUR","language":"de"},"expect_name_en":"macaroni","expect_aisle":"pantry"}
+{"raw_text":"2,5 kg quinoa","context":{"country":"AE","city":"Dubai","currency":"AED","language":"ar"},"expect_name_en":"quinoa","expect_aisle":"pantry"}
+{"raw_text":"canned tomatoes","context":{"country":"US","city":"New York","currency":"USD","language":"en"},"expect_name_en":"canned tomatoes","expect_aisle":"pantry"}
+{"raw_text":"2 kg coconut milk","context":{"country":"DE","city":"Berlin","currency":"EUR","language":"de"},"expect_name_en":"coconut milk","expect_aisle":"pantry"}
+{"raw_text":"3x honey","context":{"country":"AE","city":"Dubai","currency":"AED","language":"ar"},"expect_name_en":"honey","expect_aisle":"breakfast"}
+{"raw_text":"1 l porridge oats","context":{"country":"US","city":"New York","currency":"USD","language":"en"},"expect_name_en":"porridge oats","expect_aisle":"breakfast"}
+{"raw_text":"500 g cereal bars","context":{"country":"DE","city":"Berlin","currency":"EUR","language":"de"},"expect_name_en":"cereal bars","expect_aisle":"breakfast"}
+{"raw_text":"½ dozen powdered sugar","context":{"country":"AE","city":"Dubai","currency":"AED","language":"ar"},"expect_name_en":"powdered sugar","expect_aisle":"baking"}
+{"raw_text":"6 food colouring","context":{"country":"US","city":"New York","currency":"USD","language":"en"},"expect_name_en":"food colouring","expect_aisle":"baking"}
+{"raw_text":"1 pack marzipan","context":{"country":"DE","city":"Berlin","currency":"EUR","language":"de"},"expect_name_en":"marzipan","expect_aisle":"baking"}
+{"raw_text":"x2 balsamic vinegar","context":{"country":"AE","city":"Dubai","currency":"AED","language":"ar"},"expect_name_en":"balsamic vinegar","expect_aisle":"condiments_spices"}
+{"raw_text":"2,5 kg cinnamon","context":{"country":"US","city":"New York","currency":"USD","language":"en"},"expect_name_en":"cinnamon","expect_aisle":"condiments_spices"}
+{"raw_text":"pickles","context":{"country":"DE","city":"Berlin","currency":"EUR","language":"de"},"expect_name_en":"pickles","expect_aisle":"condiments_spices"}
+{"raw_text":"2 kg cardamom","context":{"country":"AE","city":"Dubai","currency":"AED","language":"ar"},"expect_name_en":"cardamom","expect_aisle":"condiments_spices"}
+{"raw_text":"3x coconut cream","context":{"country":"US","city":"New York","currency":"USD","language":"en"},"expect_name_en":"coconut cream","expect_aisle":"international"}
+{"raw_text":"1 l kimchi","context":{"country":"DE","city":"Berlin","currency":"EUR","language":"de"},"expect_name_en":"kimchi","expect_aisle":"international"}
+{"raw_text":"500 g polenta","context":{"country":"AE","city":"Dubai","currency":"AED","language":"ar"},"expect_name_en":"polenta","expect_aisle":"international"}
+{"raw_text":"½ dozen cashews","context":{"country":"US","city":"New York","currency":"USD","language":"en"},"expect_name_en":"cashews","expect_aisle":"snacks_sweets"}
+{"raw_text":"6 gummy bears","context":{"country":"DE","city":"Berlin","currency":"EUR","language":"de"},"expect_name_en":"gummy bears","expect_aisle":"snacks_sweets"}
+{"raw_text":"1 pack dates","context":{"country":"AE","city":"Dubai","currency":"AED","language":"ar"},"expect_name_en":"dates","expect_aisle":"snacks_sweets"}
+{"raw_text":"x2 orange juice","context":{"country":"US","city":"New York","currency":"USD","language":"en"},"expect_name_en":"orange juice","expect_aisle":"beverages"}
+{"raw_text":"2,5 kg coffee beans","context":{"country":"DE","city":"Berlin","currency":"EUR","language":"de"},"expect_name_en":"coffee beans","expect_aisle":"beverages"}
+{"raw_text":"drink mix","context":{"country":"AE","city":"Dubai","currency":"AED","language":"ar"},"expect_name_en":"drink mix","expect_aisle":"beverages"}
+{"raw_text":"2 kg fabric softener","context":{"country":"US","city":"New York","currency":"USD","language":"en"},"expect_name_en":"fabric softener","expect_aisle":"household_cleaning"}
+{"raw_text":"3x floor cleaner","context":{"country":"DE","city":"Berlin","currency":"EUR","language":"de"},"expect_name_en":"floor cleaner","expect_aisle":"household_cleaning"}
+{"raw_text":"1 l broom","context":{"country":"AE","city":"Dubai","currency":"AED","language":"ar"},"expect_name_en":"broom","expect_aisle":"household_cleaning"}
+{"raw_text":"500 g tissues","context":{"country":"US","city":"New York","currency":"USD","language":"en"},"expect_name_en":"tissues","expect_aisle":"paper_goods"}
+{"raw_text":"½ dozen sandwich bags","context":{"country":"DE","city":"Berlin","currency":"EUR","language":"de"},"expect_name_en":"sandwich bags","expect_aisle":"paper_goods"}
+{"raw_text":"6 wet wipes","context":{"country":"AE","city":"Dubai","currency":"AED","language":"ar"},"expect_name_en":"wet wipes","expect_aisle":"paper_goods"}
+{"raw_text":"1 pack bar soap","context":{"country":"US","city":"New York","currency":"USD","language":"en"},"expect_name_en":"bar soap","expect_aisle":"personal_care"}
+{"raw_text":"x2 razor","context":{"country":"DE","city":"Berlin","currency":"EUR","language":"de"},"expect_name_en":"razor","expect_aisle":"personal_care"}
+{"raw_text":"2,5 kg hair gel","context":{"country":"AE","city":"Dubai","currency":"AED","language":"ar"},"expect_name_en":"hair gel","expect_aisle":"personal_care"}
+{"raw_text":"ibuprofen","context":{"country":"US","city":"New York","currency":"USD","language":"en"},"expect_name_en":"ibuprofen","expect_aisle":"health_pharmacy"}
+{"raw_text":"2 kg multivitamin","context":{"country":"DE","city":"Berlin","currency":"EUR","language":"de"},"expect_name_en":"multivitamin","expect_aisle":"health_pharmacy"}
+{"raw_text":"3x hand sanitiser","context":{"country":"AE","city":"Dubai","currency":"AED","language":"ar"},"expect_name_en":"hand sanitiser","expect_aisle":"health_pharmacy"}
+{"raw_text":"1 l diapers size 2","context":{"country":"US","city":"New York","currency":"USD","language":"en"},"expect_name_en":"diapers size 2","expect_aisle":"baby"}
+{"raw_text":"500 g baby cereal","context":{"country":"DE","city":"Berlin","currency":"EUR","language":"de"},"expect_name_en":"baby cereal","expect_aisle":"baby"}
+{"raw_text":"½ dozen baby oil","context":{"country":"AE","city":"Dubai","currency":"AED","language":"ar"},"expect_name_en":"baby oil","expect_aisle":"baby"}
+{"raw_text":"6 dog treats","context":{"country":"US","city":"New York","currency":"USD","language":"en"},"expect_name_en":"dog treats","expect_aisle":"pet"}
+{"raw_text":"1 pack bird seed","context":{"country":"DE","city":"Berlin","currency":"EUR","language":"de"},"expect_name_en":"bird seed","expect_aisle":"pet"}
+{"raw_text":"x2 cat scratching post","context":{"country":"AE","city":"Dubai","currency":"AED","language":"ar"},"expect_name_en":"cat scratching post","expect_aisle":"pet"}
+{"raw_text":"2,5 kg batteries","context":{"country":"US","city":"New York","currency":"USD","language":"en"},"expect_name_en":"batteries","expect_aisle":"kitchen_home"}
+{"raw_text":"saucepan","context":{"country":"DE","city":"Berlin","currency":"EUR","language":"de"},"expect_name_en":"saucepan","expect_aisle":"kitchen_home"}
+{"raw_text":"2 kg kitchen scale","context":{"country":"AE","city":"Dubai","currency":"AED","language":"ar"},"expect_name_en":"kitchen scale","expect_aisle":"kitchen_home"}
+{"raw_text":"3x aaa batteries","context":{"country":"US","city":"New York","currency":"USD","language":"en"},"expect_name_en":"aaa batteries","expect_aisle":"electronics"}
+{"raw_text":"1 l usb stick","context":{"country":"DE","city":"Berlin","currency":"EUR","language":"de"},"expect_name_en":"usb stick","expect_aisle":"electronics"}
+{"raw_text":"500 g keyboard","context":{"country":"AE","city":"Dubai","currency":"AED","language":"ar"},"expect_name_en":"keyboard","expect_aisle":"electronics"}
+{"raw_text":"½ dozen eraser","context":{"country":"US","city":"New York","currency":"USD","language":"en"},"expect_name_en":"eraser","expect_aisle":"school_office"}
+{"raw_text":"6 stapler","context":{"country":"DE","city":"Berlin","currency":"EUR","language":"de"},"expect_name_en":"stapler","expect_aisle":"school_office"}
+{"raw_text":"1 pack envelope","context":{"country":"AE","city":"Dubai","currency":"AED","language":"ar"},"expect_name_en":"envelope","expect_aisle":"school_office"}
+{"raw_text":"x2 frozen corn","context":{"country":"US","city":"New York","currency":"USD","language":"en"},"expect_name_en":"frozen corn","expect_aisle":"frozen"}
+{"raw_text":"2,5 kg frozen chicken nuggets","context":{"country":"DE","city":"Berlin","currency":"EUR","language":"de"},"expect_name_en":"frozen chicken nuggets","expect_aisle":"frozen"}
+{"raw_text":"frozen dough","context":{"country":"AE","city":"Dubai","currency":"AED","language":"ar"},"expect_name_en":"frozen dough","expect_aisle":"frozen"}
+{"raw_text":"2 kg semi-skimmed milk","context":{"country":"US","city":"New York","currency":"USD","language":"en"},"expect_name_en":"semi-skimmed milk","expect_aisle":"dairy_eggs"}
+{"raw_text":"3x sour cream","context":{"country":"DE","city":"Berlin","currency":"EUR","language":"de"},"expect_name_en":"sour cream","expect_aisle":"dairy_eggs"}
+{"raw_text":"1 l condensed milk","context":{"country":"AE","city":"Dubai","currency":"AED","language":"ar"},"expect_name_en":"condensed milk","expect_aisle":"dairy_eggs"}
+{"raw_text":"500 g charcoal","context":{"country":"US","city":"New York","currency":"USD","language":"en"},"expect_name_en":"charcoal","expect_aisle":"other"}
+{"raw_text":"½ dozen phone credit","context":{"country":"DE","city":"Berlin","currency":"EUR","language":"de"},"expect_name_en":"phone credit","expect_aisle":"other"}
+{"raw_text":"6 seeds","context":{"country":"AE","city":"Dubai","currency":"AED","language":"ar"},"expect_name_en":"seeds","expect_aisle":"other"}
+{"raw_text":"1 pack garlic","context":{"country":"US","city":"New York","currency":"USD","language":"en"},"expect_name_en":"garlic","expect_aisle":"produce"}
+{"raw_text":"x2 cauliflower","context":{"country":"DE","city":"Berlin","currency":"EUR","language":"de"},"expect_name_en":"cauliflower","expect_aisle":"produce"}
+{"raw_text":"2,5 kg apple","context":{"country":"AE","city":"Dubai","currency":"AED","language":"ar"},"expect_name_en":"apple","expect_aisle":"produce"}
+{"raw_text":"mango","context":{"country":"US","city":"New York","currency":"USD","language":"en"},"expect_name_en":"mango","expect_aisle":"produce"}
+{"raw_text":"2 kg coriander","context":{"country":"DE","city":"Berlin","currency":"EUR","language":"de"},"expect_name_en":"coriander","expect_aisle":"produce"}
+{"raw_text":"3x sweet potato","context":{"country":"AE","city":"Dubai","currency":"AED","language":"ar"},"expect_name_en":"sweet potato","expect_aisle":"produce"}
+{"raw_text":"1 l tortilla","context":{"country":"US","city":"New York","currency":"USD","language":"en"},"expect_name_en":"tortilla","expect_aisle":"bakery"}
+{"raw_text":"500 g cake","context":{"country":"DE","city":"Berlin","currency":"EUR","language":"de"},"expect_name_en":"cake","expect_aisle":"bakery"}
+{"raw_text":"½ dozen naan","context":{"country":"AE","city":"Dubai","currency":"AED","language":"ar"},"expect_name_en":"naan","expect_aisle":"bakery"}
+{"raw_text":"6 feta cheese","context":{"country":"US","city":"New York","currency":"USD","language":"en"},"expect_name_en":"feta cheese","expect_aisle":"deli_cheese"}
+{"raw_text":"1 pack camembert","context":{"country":"DE","city":"Berlin","currency":"EUR","language":"de"},"expect_name_en":"camembert","expect_aisle":"deli_cheese"}
+{"raw_text":"x2 chicken breast","context":{"country":"AE","city":"Dubai","currency":"AED","language":"ar"},"expect_name_en":"chicken breast","expect_aisle":"meat_poultry"}
+{"raw_text":"2,5 kg lamb mince","context":{"country":"US","city":"New York","currency":"USD","language":"en"},"expect_name_en":"lamb mince","expect_aisle":"meat_poultry"}
+{"raw_text":"veal","context":{"country":"DE","city":"Berlin","currency":"EUR","language":"de"},"expect_name_en":"veal","expect_aisle":"meat_poultry"}
+{"raw_text":"2 kg tuna steak","context":{"country":"AE","city":"Dubai","currency":"AED","language":"ar"},"expect_name_en":"tuna steak","expect_aisle":"seafood"}
+{"raw_text":"3x lobster","context":{"country":"US","city":"New York","currency":"USD","language":"en"},"expect_name_en":"lobster","expect_aisle":"seafood"}
+{"raw_text":"1 l canned tuna","context":{"country":"DE","city":"Berlin","currency":"EUR","language":"de"},"expect_name_en":"canned tuna","expect_aisle":"seafood"}
+{"raw_text":"500 g basmati rice","context":{"country":"AE","city":"Dubai","currency":"AED","language":"ar"},"expect_name_en":"basmati rice","expect_aisle":"pantry"}
+{"raw_text":"½ dozen flour","context":{"country":"US","city":"New York","currency":"USD","language":"en"},"expect_name_en":"flour","expect_aisle":"pantry"}
+{"raw_text":"6 chickpeas","context":{"country":"DE","city":"Berlin","currency":"EUR","language":"de"},"expect_name_en":"chickpeas","expect_aisle":"pantry"}
+{"raw_text":"1 pack canned peas","context":{"country":"AE","city":"Dubai","currency":"AED","language":"ar"},"expect_name_en":"canned peas","expect_aisle":"pantry"}
+{"raw_text":"x2 corn flakes","context":{"country":"US","city":"New York","currency":"USD","language":"en"},"expect_name_en":"corn flakes","expect_aisle":"breakfast"}
+{"raw_text":"2,5 kg marmalade","context":{"country":"DE","city":"Berlin","currency":"EUR","language":"de"},"expect_name_en":"marmalade","expect_aisle":"breakfast"}
+{"raw_text":"date syrup","context":{"country":"AE","city":"Dubai","currency":"AED","language":"ar"},"expect_name_en":"date syrup","expect_aisle":"breakfast"}
+{"raw_text":"2 kg baking soda","context":{"country":"US","city":"New York","currency":"USD","language":"en"},"expect_name_en":"baking soda","expect_aisle":"baking"}
+{"raw_text":"3x chocolate chips","context":{"country":"DE","city":"Berlin","currency":"EUR","language":"de"},"expect_name_en":"chocolate chips","expect_aisle":"baking"}
+{"raw_text":"1 l almond flour","context":{"country":"AE","city":"Dubai","currency":"AED","language":"ar"},"expect_name_en":"almond flour","expect_aisle":"baking"}
+{"raw_text":"500 g mustard","context":{"country":"US","city":"New York","currency":"USD","language":"en"},"expect_name_en":"mustard","expect_aisle":"condiments_spices"}
+{"raw_text":"½ dozen paprika","context":{"country":"DE","city":"Berlin","currency":"EUR","language":"de"},"expect_name_en":"paprika","expect_aisle":"condiments_spices"}
+{"raw_text":"6 oregano","context":{"country":"AE","city":"Dubai","currency":"AED","language":"ar"},"expect_name_en":"oregano","expect_aisle":"condiments_spices"}
+{"raw_text":"1 pack sriracha","context":{"country":"US","city":"New York","currency":"USD","language":"en"},"expect_name_en":"sriracha","expect_aisle":"condiments_spices"}
+{"raw_text":"x2 sushi nori","context":{"country":"DE","city":"Berlin","currency":"EUR","language":"de"},"expect_name_en":"sushi nori","expect_aisle":"international"}
+{"raw_text":"2,5 kg salsa","context":{"country":"AE","city":"Dubai","currency":"AED","language":"ar"},"expect_name_en":"salsa","expect_aisle":"international"}
+{"raw_text":"oyster sauce","context":{"country":"US","city":"New York","currency":"USD","language":"en"},"expect_name_en":"oyster sauce","expect_aisle":"international"}
+{"raw_text":"2 kg popcorn","context":{"country":"DE","city":"Berlin","currency":"EUR","language":"de"},"expect_name_en":"popcorn","expect_aisle":"snacks_sweets"}
+{"raw_text":"3x chocolate bar","context":{"country":"AE","city":"Dubai","currency":"AED","language":"ar"},"expect_name_en":"chocolate bar","expect_aisle":"snacks_sweets"}
+{"raw_text":"1 l rice cakes","context":{"country":"US","city":"New York","currency":"USD","language":"en"},"expect_name_en":"rice cakes","expect_aisle":"snacks_sweets"}
+{"raw_text":"500 g lollipop","context":{"country":"DE","city":"Berlin","currency":"EUR","language":"de"},"expect_name_en":"lollipop","expect_aisle":"snacks_sweets"}
+{"raw_text":"½ dozen cola","context":{"country":"AE","city":"Dubai","currency":"AED","language":"ar"},"expect_name_en":"cola","expect_aisle":"beverages"}
+{"raw_text":"6 black tea","context":{"country":"US","city":"New York","currency":"USD","language":"en"},"expect_name_en":"black tea","expect_aisle":"beverages"}
+{"raw_text":"1 pack iced tea","context":{"country":"DE","city":"Berlin","currency":"EUR","language":"de"},"expect_name_en":"iced tea","expect_aisle":"beverages"}
+{"raw_text":"x2 surface cleaner","context":{"country":"AE","city":"Dubai","currency":"AED","language":"ar"},"expect_name_en":"surface cleaner","expect_aisle":"household_cleaning"}
+{"raw_text":"2,5 kg sponges","context":{"country":"US","city":"New York","currency":"USD","language":"en"},"expect_name_en":"sponges","expect_aisle":"household_cleaning"}
+{"raw_text":"air freshener","context":{"country":"DE","city":"Berlin","currency":"EUR","language":"de"},"expect_name_en":"air freshener","expect_aisle":"household_cleaning"}
+{"raw_text":"2 kg aluminium foil","context":{"country":"AE","city":"Dubai","currency":"AED","language":"ar"},"expect_name_en":"aluminium foil","expect_aisle":"paper_goods"}
+{"raw_text":"3x disposable cutlery","context":{"country":"US","city":"New York","currency":"USD","language":"en"},"expect_name_en":"disposable cutlery","expect_aisle":"paper_goods"}
+{"raw_text":"1 l gift wrap","context":{"country":"DE","city":"Berlin","currency":"EUR","language":"de"},"expect_name_en":"gift wrap","expect_aisle":"paper_goods"}
+{"raw_text":"500 g toothbrush","context":{"country":"AE","city":"Dubai","currency":"AED","language":"ar"},"expect_name_en":"toothbrush","expect_aisle":"personal_care"}
+{"raw_text":"½ dozen face wash","context":{"country":"US","city":"New York","currency":"USD","language":"en"},"expect_name_en":"face wash","expect_aisle":"personal_care"}
+{"raw_text":"6 tampons","context":{"country":"DE","city":"Berlin","currency":"EUR","language":"de"},"expect_name_en":"tampons","expect_aisle":"personal_care"}
+{"raw_text":"1 pack cough syrup","context":{"country":"AE","city":"Dubai","currency":"AED","language":"ar"},"expect_name_en":"cough syrup","expect_aisle":"health_pharmacy"}
+{"raw_text":"x2 plasters","context":{"country":"US","city":"New York","currency":"USD","language":"en"},"expect_name_en":"plasters","expect_aisle":"health_pharmacy"}
+{"raw_text":"2,5 kg pain relief gel","context":{"country":"DE","city":"Berlin","currency":"EUR","language":"de"},"expect_name_en":"pain relief gel","expect_aisle":"health_pharmacy"}
+{"raw_text":"diapers size 5","context":{"country":"AE","city":"Dubai","currency":"AED","language":"ar"},"expect_name_en":"diapers size 5","expect_aisle":"baby"}
+{"raw_text":"2 kg pacifier","context":{"country":"US","city":"New York","currency":"USD","language":"en"},"expect_name_en":"pacifier","expect_aisle":"baby"}
+{"raw_text":"3x baby bib","context":{"country":"DE","city":"Berlin","currency":"EUR","language":"de"},"expect_name_en":"baby bib","expect_aisle":"baby"}
+{"raw_text":"1 l wet cat food","context":{"country":"AE","city":"Dubai","currency":"AED","language":"ar"},"expect_name_en":"wet cat food","expect_aisle":"pet"}
+{"raw_text":"500 g pet shampoo","context":{"country":"US","city":"New York","currency":"USD","language":"en"},"expect_name_en":"pet shampoo","expect_aisle":"pet"}
+{"raw_text":"½ dozen pet bowl","context":{"country":"DE","city":"Berlin","currency":"EUR","language":"de"},"expect_name_en":"pet bowl","expect_aisle":"pet"}
+{"raw_text":"6 lighter","context":{"country":"AE","city":"Dubai","currency":"AED","language":"ar"},"expect_name_en":"lighter","expect_aisle":"kitchen_home"}
+{"raw_text":"1 pack whisk","context":{"country":"US","city":"New York","currency":"USD","language":"en"},"expect_name_en":"whisk","expect_aisle":"kitchen_home"}
+{"raw_text":"x2 laundry basket","context":{"country":"DE","city":"Berlin","currency":"EUR","language":"de"},"expect_name_en":"laundry basket","expect_aisle":"kitchen_home"}
+{"raw_text":"2,5 kg power bank","context":{"country":"AE","city":"Dubai","currency":"AED","language":"ar"},"expect_name_en":"power bank","expect_aisle":"electronics"}
+{"raw_text":"hdmi cable","context":{"country":"US","city":"New York","currency":"USD","language":"en"},"expect_name_en":"hdmi cable","expect_aisle":"electronics"}
+{"raw_text":"2 kg screen protector","context":{"country":"DE","city":"Berlin","currency":"EUR","language":"de"},"expect_name_en":"screen protector","expect_aisle":"electronics"}
+{"raw_text":"3x notebook","context":{"country":"AE","city":"Dubai","currency":"AED","language":"ar"},"expect_name_en":"notebook","expect_aisle":"school_office"}
+{"raw_text":"1 l glue stick","context":{"country":"US","city":"New York","currency":"USD","language":"en"},"expect_name_en":"glue stick","expect_aisle":"school_office"}
+{"raw_text":"500 g pencil case","context":{"country":"DE","city":"Berlin","currency":"EUR","language":"de"},"expect_name_en":"pencil case","expect_aisle":"school_office"}
+{"raw_text":"½ dozen frozen broccoli","context":{"country":"AE","city":"Dubai","currency":"AED","language":"ar"},"expect_name_en":"frozen broccoli","expect_aisle":"frozen"}
+{"raw_text":"6 frozen yogurt","context":{"country":"US","city":"New York","currency":"USD","language":"en"},"expect_name_en":"frozen yogurt","expect_aisle":"frozen"}
+{"raw_text":"1 pack frozen waffles","context":{"country":"DE","city":"Berlin","currency":"EUR","language":"de"},"expect_name_en":"frozen waffles","expect_aisle":"frozen"}
+{"raw_text":"x2 soy milk","context":{"country":"AE","city":"Dubai","currency":"AED","language":"ar"},"expect_name_en":"soy milk","expect_aisle":"dairy_eggs"}
+{"raw_text":"2,5 kg labneh","context":{"country":"US","city":"New York","currency":"USD","language":"en"},"expect_name_en":"labneh","expect_aisle":"dairy_eggs"}

@@ -1,0 +1,42 @@
+name: deploy-web
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Build
+        working-directory: app
+        run: |
+          flutter pub get
+          flutter gen-l10n
+          flutter build web --wasm --no-web-resources-cdn --release
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.9.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Deploy assets with the Worker
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: worker
+          command: deploy
+      - name: Verify shell headers and a deep link
+        run: |
+          curl --fail --silent --head "${{ vars.PUBLIC_ORIGIN }}/" | grep -i 'cross-origin-embedder-policy: require-corp'
+          curl --fail --silent --head "${{ vars.PUBLIC_ORIGIN }}/join/ABCDEFGH" | grep -i 'cross-origin-opener-policy'
+          curl --fail --silent --head "${{ vars.PUBLIC_ORIGIN }}/sqlite3.wasm" | grep -i 'content-type: application/wasm'

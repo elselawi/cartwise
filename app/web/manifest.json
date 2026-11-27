@@ -1,0 +1,35 @@
+{
+    "name": "Cartwise — AI shopping list",
+    "short_name": "Cartwise",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#2E7D5B",
+    "theme_color": "#2E7D5B",
+    "description": "A household shopping list where AI sorts the aisle, estimates the price and helps you shop.",
+    "orientation": "any",
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "icons/Icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-maskable-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icons/Icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}

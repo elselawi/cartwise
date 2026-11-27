@@ -1,0 +1,200 @@
+{"item":"tomato","aisle":"produce"}
+{"item":"white bread","aisle":"bakery"}
+{"item":"sliced turkey","aisle":"deli_cheese"}
+{"item":"chicken breast","aisle":"meat_poultry"}
+{"item":"salmon fillet","aisle":"seafood"}
+{"item":"white rice","aisle":"pantry"}
+{"item":"corn flakes","aisle":"breakfast"}
+{"item":"baking powder","aisle":"baking"}
+{"item":"ketchup","aisle":"condiments_spices"}
+{"item":"sushi nori","aisle":"international"}
+{"item":"potato chips","aisle":"snacks_sweets"}
+{"item":"water","aisle":"beverages"}
+{"item":"laundry detergent","aisle":"household_cleaning"}
+{"item":"toilet paper","aisle":"paper_goods"}
+{"item":"shampoo","aisle":"personal_care"}
+{"item":"paracetamol","aisle":"health_pharmacy"}
+{"item":"diapers size 1","aisle":"baby"}
+{"item":"dry dog food","aisle":"pet"}
+{"item":"storage container","aisle":"kitchen_home"}
+{"item":"aa batteries","aisle":"electronics"}
+{"item":"ballpoint pen","aisle":"school_office"}
+{"item":"frozen peas","aisle":"frozen"}
+{"item":"whole milk","aisle":"dairy_eggs"}
+{"item":"ice","aisle":"other"}
+{"item":"cucumber","aisle":"produce"}
+{"item":"whole wheat bread","aisle":"bakery"}
+{"item":"sliced ham","aisle":"deli_cheese"}
+{"item":"chicken thigh","aisle":"meat_poultry"}
+{"item":"tuna steak","aisle":"seafood"}
+{"item":"brown rice","aisle":"pantry"}
+{"item":"granola","aisle":"breakfast"}
+{"item":"baking soda","aisle":"baking"}
+{"item":"mayonnaise","aisle":"condiments_spices"}
+{"item":"miso paste","aisle":"international"}
+{"item":"popcorn","aisle":"snacks_sweets"}
+{"item":"sparkling water","aisle":"beverages"}
+{"item":"fabric softener","aisle":"household_cleaning"}
+{"item":"kitchen roll","aisle":"paper_goods"}
+{"item":"conditioner","aisle":"personal_care"}
+{"item":"ibuprofen","aisle":"health_pharmacy"}
+{"item":"diapers size 2","aisle":"baby"}
+{"item":"wet dog food","aisle":"pet"}
+{"item":"food wrap","aisle":"kitchen_home"}
+{"item":"aaa batteries","aisle":"electronics"}
+{"item":"pencil","aisle":"school_office"}
+{"item":"frozen corn","aisle":"frozen"}
+{"item":"skim milk","aisle":"dairy_eggs"}
+{"item":"firewood","aisle":"other"}
+{"item":"onion","aisle":"produce"}
+{"item":"sourdough bread","aisle":"bakery"}
+{"item":"salami","aisle":"deli_cheese"}
+{"item":"whole chicken","aisle":"meat_poultry"}
+{"item":"cod fillet","aisle":"seafood"}
+{"item":"basmati rice","aisle":"pantry"}
+{"item":"muesli","aisle":"breakfast"}
+{"item":"yeast","aisle":"baking"}
+{"item":"mustard","aisle":"condiments_spices"}
+{"item":"wasabi","aisle":"international"}
+{"item":"pretzels","aisle":"snacks_sweets"}
+{"item":"orange juice","aisle":"beverages"}
+{"item":"dish soap","aisle":"household_cleaning"}
+{"item":"tissues","aisle":"paper_goods"}
+{"item":"body wash","aisle":"personal_care"}
+{"item":"aspirin","aisle":"health_pharmacy"}
+{"item":"diapers size 3","aisle":"baby"}
+{"item":"dog treats","aisle":"pet"}
+{"item":"light bulb","aisle":"kitchen_home"}
+{"item":"phone charger","aisle":"electronics"}
+{"item":"eraser","aisle":"school_office"}
+{"item":"frozen mixed vegetables","aisle":"frozen"}
+{"item":"semi-skimmed milk","aisle":"dairy_eggs"}
+{"item":"charcoal","aisle":"other"}
+{"item":"garlic","aisle":"produce"}
+{"item":"baguette","aisle":"bakery"}
+{"item":"chorizo","aisle":"deli_cheese"}
+{"item":"ground beef","aisle":"meat_poultry"}
+{"item":"tilapia","aisle":"seafood"}
+{"item":"jasmine rice","aisle":"pantry"}
+{"item":"bran cereal","aisle":"breakfast"}
+{"item":"white sugar","aisle":"baking"}
+{"item":"hot sauce","aisle":"condiments_spices"}
+{"item":"rice vinegar","aisle":"international"}
+{"item":"peanuts","aisle":"snacks_sweets"}
+{"item":"apple juice","aisle":"beverages"}
+{"item":"dishwasher tablets","aisle":"household_cleaning"}
+{"item":"paper towels","aisle":"paper_goods"}
+{"item":"bar soap","aisle":"personal_care"}
+{"item":"antacid","aisle":"health_pharmacy"}
+{"item":"diapers size 4","aisle":"baby"}
+{"item":"dog leash","aisle":"pet"}
+{"item":"batteries","aisle":"kitchen_home"}
+{"item":"usb cable","aisle":"electronics"}
+{"item":"sharpener","aisle":"school_office"}
+{"item":"frozen spinach","aisle":"frozen"}
+{"item":"oat milk","aisle":"dairy_eggs"}
+{"item":"newspaper","aisle":"other"}
+{"item":"potato","aisle":"produce"}
+{"item":"pita bread","aisle":"bakery"}
+{"item":"prosciutto","aisle":"deli_cheese"}
+{"item":"beef steak","aisle":"meat_poultry"}
+{"item":"sea bass","aisle":"seafood"}
+{"item":"spaghetti","aisle":"pantry"}
+{"item":"honey","aisle":"breakfast"}
+{"item":"brown sugar","aisle":"baking"}
+{"item":"soy sauce","aisle":"condiments_spices"}
+{"item":"coconut cream","aisle":"international"}
+{"item":"almonds","aisle":"snacks_sweets"}
+{"item":"mango juice","aisle":"beverages"}
+{"item":"surface cleaner","aisle":"household_cleaning"}
+{"item":"napkins","aisle":"paper_goods"}
+{"item":"hand soap","aisle":"personal_care"}
+{"item":"cough syrup","aisle":"health_pharmacy"}
+{"item":"diapers size 5","aisle":"baby"}
+{"item":"cat food","aisle":"pet"}
+{"item":"candles","aisle":"kitchen_home"}
+{"item":"power bank","aisle":"electronics"}
+{"item":"ruler","aisle":"school_office"}
+{"item":"frozen broccoli","aisle":"frozen"}
+{"item":"almond milk","aisle":"dairy_eggs"}
+{"item":"umbrella","aisle":"other"}
+{"item":"carrot","aisle":"produce"}
+{"item":"tortilla","aisle":"bakery"}
+{"item":"mortadella","aisle":"deli_cheese"}
+{"item":"beef brisket","aisle":"meat_poultry"}
+{"item":"shrimp","aisle":"seafood"}
+{"item":"penne","aisle":"pantry"}
+{"item":"jam","aisle":"breakfast"}
+{"item":"powdered sugar","aisle":"baking"}
+{"item":"vinegar","aisle":"condiments_spices"}
+{"item":"curry paste","aisle":"international"}
+{"item":"cashews","aisle":"snacks_sweets"}
+{"item":"cola","aisle":"beverages"}
+{"item":"glass cleaner","aisle":"household_cleaning"}
+{"item":"aluminium foil","aisle":"paper_goods"}
+{"item":"toothpaste","aisle":"personal_care"}
+{"item":"throat lozenges","aisle":"health_pharmacy"}
+{"item":"baby wipes","aisle":"baby"}
+{"item":"wet cat food","aisle":"pet"}
+{"item":"matches","aisle":"kitchen_home"}
+{"item":"headphones","aisle":"electronics"}
+{"item":"notebook","aisle":"school_office"}
+{"item":"frozen french fries","aisle":"frozen"}
+{"item":"soy milk","aisle":"dairy_eggs"}
+{"item":"sunglasses","aisle":"other"}
+{"item":"lettuce","aisle":"produce"}
+{"item":"burger bun","aisle":"bakery"}
+{"item":"feta cheese","aisle":"deli_cheese"}
+{"item":"lamb chops","aisle":"meat_poultry"}
+{"item":"prawns","aisle":"seafood"}
+{"item":"macaroni","aisle":"pantry"}
+{"item":"strawberry jam","aisle":"breakfast"}
+{"item":"vanilla extract","aisle":"baking"}
+{"item":"balsamic vinegar","aisle":"condiments_spices"}
+{"item":"taco shells","aisle":"international"}
+{"item":"pistachios","aisle":"snacks_sweets"}
+{"item":"lemonade","aisle":"beverages"}
+{"item":"bathroom cleaner","aisle":"household_cleaning"}
+{"item":"cling film","aisle":"paper_goods"}
+{"item":"toothbrush","aisle":"personal_care"}
+{"item":"vitamin c","aisle":"health_pharmacy"}
+{"item":"infant formula","aisle":"baby"}
+{"item":"cat treats","aisle":"pet"}
+{"item":"lighter","aisle":"kitchen_home"}
+{"item":"earbuds","aisle":"electronics"}
+{"item":"sticky notes","aisle":"school_office"}
+{"item":"frozen pizza","aisle":"frozen"}
+{"item":"butter","aisle":"dairy_eggs"}
+{"item":"earplugs","aisle":"other"}
+{"item":"spinach","aisle":"produce"}
+{"item":"hot dog bun","aisle":"bakery"}
+{"item":"cheddar cheese","aisle":"deli_cheese"}
+{"item":"lamb mince","aisle":"meat_poultry"}
+{"item":"crab","aisle":"seafood"}
+{"item":"noodles","aisle":"pantry"}
+{"item":"marmalade","aisle":"breakfast"}
+{"item":"cocoa powder","aisle":"baking"}
+{"item":"salt","aisle":"condiments_spices"}
+{"item":"salsa","aisle":"international"}
+{"item":"walnuts","aisle":"snacks_sweets"}
+{"item":"energy drink","aisle":"beverages"}
+{"item":"bleach","aisle":"household_cleaning"}
+{"item":"baking paper","aisle":"paper_goods"}
+{"item":"mouthwash","aisle":"personal_care"}
+{"item":"vitamin d","aisle":"health_pharmacy"}
+{"item":"follow-on formula","aisle":"baby"}
+{"item":"cat litter","aisle":"pet"}
+{"item":"kitchen sponge","aisle":"kitchen_home"}
+{"item":"bluetooth speaker","aisle":"electronics"}
+{"item":"printer paper","aisle":"school_office"}
+{"item":"frozen lasagna","aisle":"frozen"}
+{"item":"margarine","aisle":"dairy_eggs"}
+{"item":"face masks","aisle":"other"}
+{"item":"cabbage","aisle":"produce"}
+{"item":"croissant","aisle":"bakery"}
+{"item":"mozzarella","aisle":"deli_cheese"}
+{"item":"pork chops","aisle":"meat_poultry"}
+{"item":"lobster","aisle":"seafood"}
+{"item":"instant noodles","aisle":"pantry"}
+{"item":"chocolate spread","aisle":"breakfast"}
+{"item":"chocolate chips","aisle":"baking"}

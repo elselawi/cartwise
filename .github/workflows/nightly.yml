@@ -1,0 +1,55 @@
+name: nightly
+
+on:
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.9.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: AI evals (staging key)
+        env:
+          SERVICE_OPENROUTER_KEY: ${{ secrets.STAGING_OPENROUTER_KEY }}
+        run: |
+          if [ -n "$SERVICE_OPENROUTER_KEY" ]; then
+            pnpm --filter worker calibrate --limit=200
+          else
+            echo "No staging key; skipping AI evals."
+          fi
+      - name: Dependency audit
+        run: pnpm audit --audit-level high || true
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.9.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: D1 export to R2
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+        run: |
+          cd worker
+          npx wrangler d1 export DB --remote --output backfill.sql
+          gzip backfill.sql
+          aws s3 cp backfill.sql.gz "s3://cartwise-media/backups/d1/$(date -u +%F).sql.gz" --endpoint-url "$R2_ENDPOINT"

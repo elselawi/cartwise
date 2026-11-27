@@ -1,0 +1,584 @@
+produce	طماطم
+produce	خيار
+produce	بصل
+produce	ثوم
+produce	بطاطس
+produce	جزر
+produce	خس
+produce	سبانخ
+produce	ملفوف
+produce	بروكلي
+produce	قرنبيط
+produce	فلفل رومي
+produce	فلفل حار
+produce	كوسا
+produce	باذنجان
+produce	مشروم
+produce	موز
+produce	تفاح
+produce	برتقال
+produce	ليمون
+produce	ليمون أخضر
+produce	فراولة
+produce	عنب
+produce	بطيخ
+produce	مانجو
+produce	تمر
+produce	أفوكادو
+produce	كمثرى
+produce	خوخ
+produce	رمان
+produce	بقدونس
+produce	كزبرة
+produce	نعناع
+produce	ريحان
+produce	زنجبيل
+produce	بصل أخضر
+produce	فجل
+produce	شمندر
+produce	بطاطا حلوة
+produce	ذرة
+produce	توت
+bakery	خبز
+bakery	توست
+bakery	رغيف
+bakery	بقسماط
+bakery	خبز أبيض
+bakery	خبز أسمر
+bakery	خبز صمولي
+bakery	باغيت
+bakery	خبز عربي
+bakery	تورتيلا
+bakery	خبز برجر
+bakery	خبز هوت دوغ
+bakery	كرواسون
+bakery	بيغل
+bakery	دونات
+bakery	مافن
+bakery	كيك
+bakery	فطيرة
+bakery	بسكويت
+bakery	خبز صغير
+bakery	خبز مسطح
+bakery	خبز جاودار
+bakery	بريوش
+bakery	نان
+bakery	خبز محمص
+deli_cheese	تركيا مدخن
+deli_cheese	لحم مدخن
+deli_cheese	سلامي
+deli_cheese	تشوريزو
+deli_cheese	بروشوتو
+deli_cheese	مرتديلا
+deli_cheese	جبن فيتا
+deli_cheese	جبن شيدر
+deli_cheese	موزاريلا
+deli_cheese	بارميزان
+deli_cheese	جبن كريمي
+deli_cheese	حلوم
+deli_cheese	بري
+deli_cheese	كامامبير
+deli_cheese	زيتون
+deli_cheese	حمص
+deli_cheese	تزاتزيكي
+deli_cheese	سلطة ملفوف
+deli_cheese	سلطة بطاطس
+deli_cheese	ورق عنب
+deli_cheese	جبن
+deli_cheese	لانشون
+deli_cheese	ديك رومي شرائح
+deli_cheese	هام
+meat_poultry	صدر دجاج
+meat_poultry	فخذ دجاج
+meat_poultry	دجاج كامل
+meat_poultry	لحم بقري مفروم
+meat_poultry	ستيك لحم
+meat_poultry	لحم بقري
+meat_poultry	لحم غنم
+meat_poultry	كستليتة غنم
+meat_poultry	لحم غنم مفروم
+meat_poultry	كستليتة خنزير
+meat_poultry	بطن خنزير
+meat_poultry	نقانق
+meat_poultry	سجق
+meat_poultry	صدر ديك رومي
+meat_poultry	بطة
+meat_poultry	لحم عجل
+meat_poultry	كبد
+meat_poultry	كلاوي
+meat_poultry	كرات لحم
+meat_poultry	قرص برجر
+meat_poultry	لحم مقدد
+meat_poultry	دجاج
+meat_poultry	لحم
+seafood	فيليه سلمون
+seafood	ستيك تونة
+seafood	فيليه سمك القد
+seafood	بلطي
+seafood	قاروص
+seafood	روبيان
+seafood	جمبري
+seafood	كابوريا
+seafood	لوبستر
+seafood	بلح البحر
+seafood	محار
+seafood	كاليماري
+seafood	أخطبوط
+seafood	سلمون مدخن
+seafood	تونة معلبة
+seafood	سردين معلبة
+seafood	أصابع سمك
+seafood	سوريمي
+seafood	أنشوجة
+seafood	سمك
+pantry	أرز أبيض
+pantry	أرز بني
+pantry	أرز بسمتي
+pantry	أرز ياسمين
+pantry	سباغيتي
+pantry	بيني
+pantry	مكرونة
+pantry	نودلز
+pantry	نودلز سريعة
+pantry	طحين
+pantry	سميد
+pantry	برغل
+pantry	كسكس
+pantry	كينوا
+pantry	شوفان
+pantry	عدس
+pantry	حمص حبوب
+pantry	فاصوليا سوداء
+pantry	فاصوليا حمراء
+pantry	فاصوليا بيضاء
+pantry	طماطم معلبة
+pantry	معجون طماطم
+pantry	ذرة معلبة
+pantry	بازلاء معلبة
+pantry	زيت زيتون
+pantry	زيت عباد الشمس
+pantry	زيت نباتي
+pantry	حليب جوز الهند
+pantry	زبدة فول سوداني
+pantry	طحينة
+pantry	أرز
+pantry	معكرونة
+pantry	زيت
+pantry	فول
+pantry	فاصوليا
+breakfast	رقائق ذرة
+breakfast	جرانولا
+breakfast	موزلي
+breakfast	رقائق نخالة
+breakfast	عسل
+breakfast	مربى
+breakfast	مربى فراولة
+breakfast	مارميلاد
+breakfast	شوكولاتة قابلة للدهن
+breakfast	شراب القيقب
+breakfast	بار فطور
+breakfast	شوفان سريع
+breakfast	خليط بان كيك
+breakfast	شراب تمر
+breakfast	حلاوة
+breakfast	مربى فواكه
+breakfast	زبدة مكسرات
+breakfast	ألواح حبوب
+breakfast	شوفان فوري
+breakfast	كورن فليكس
+baking	بيكنج باودر
+baking	صودا الخبز
+baking	خميرة
+baking	سكر أبيض
+baking	سكر بني
+baking	سكر بودرة
+baking	فانيليا
+baking	كاكاو
+baking	رقائق شوكولاتة
+baking	خليط كيك
+baking	خليط براوني
+baking	سكر آيسينغ
+baking	ملون طعام
+baking	جيلاتين
+baking	نشا ذرة
+baking	طحين لوز
+baking	جوز هند مبشور
+baking	رشات
+baking	مسحوق كاسترد
+baking	مرزيبان
+baking	سكر
+baking	ملح
+baking	خميرة فورية
+condiments_spices	كاتشب
+condiments_spices	مايونيز
+condiments_spices	خردل
+condiments_spices	صوص حار
+condiments_spices	صويا صوص
+condiments_spices	خل
+condiments_spices	خل بلسمي
+condiments_spices	فلفل أسود
+condiments_spices	بابريكا
+condiments_spices	كمون
+condiments_spices	كزبرة مطحونة
+condiments_spices	كركم
+condiments_spices	قرفة
+condiments_spices	مسحوق كاري
+condiments_spices	مسحوق شطة
+condiments_spices	أوريجانو
+condiments_spices	زعتر
+condiments_spices	ورق غار
+condiments_spices	مكعبات مرق
+condiments_spices	مخلل
+condiments_spices	صوص باربكيو
+condiments_spices	تتبيلة سلطة
+condiments_spices	سيراتشا
+condiments_spices	هريسة
+condiments_spices	سماق
+condiments_spices	هيل
+condiments_spices	جوزة الطيب
+condiments_spices	قرنفل
+condiments_spices	فلفل
+condiments_spices	بهارات
+condiments_spices	صوص
+condiments_spices	مستردة
+international	نوري سوشي
+international	ميسو
+international	واسابي
+international	خل أرز
+international	كريمة جوز الهند
+international	معجون كاري
+international	أصداف تاكو
+international	سالسا
+international	فاصوليا مقلية
+international	رقائق تورتيلا
+international	رامن
+international	كيمتشي
+international	غوتشوجانغ
+international	صوص سمك
+international	صوص محار
+international	صوص هويسن
+international	بيستو
+international	نيوكي
+international	بولنتا
+international	كسكس جاهز
+snacks_sweets	شيبس
+snacks_sweets	فشار
+snacks_sweets	بريتزل
+snacks_sweets	فول سوداني
+snacks_sweets	لوز
+snacks_sweets	كاجو
+snacks_sweets	فستق
+snacks_sweets	جوز
+snacks_sweets	شوكولاتة
+snacks_sweets	شوكولاتة بالحليب
+snacks_sweets	شوكولاتة داكنة
+snacks_sweets	حلويات
+snacks_sweets	دببة جيلي
+snacks_sweets	ويفر
+snacks_sweets	كعك أرز
+snacks_sweets	مزيج مكسرات
+snacks_sweets	فواكه مجففة
+snacks_sweets	زبيب
+snacks_sweets	مخروط آيس كريم
+snacks_sweets	مصاصة
+snacks_sweets	مارشميلو
+snacks_sweets	مكسرات
+beverages	ماء
+beverages	ماء فوار
+beverages	عصير برتقال
+beverages	عصير تفاح
+beverages	عصير مانجو
+beverages	كولا
+beverages	ليمونادة
+beverages	مشروب طاقة
+beverages	مشروب رياضي
+beverages	حبوب قهوة
+beverages	قهوة مطحونة
+beverages	قهوة سريعة
+beverages	شاي أسود
+beverages	شاي أخضر
+beverages	شاي أعشاب
+beverages	شوكولاتة ساخنة
+beverages	مسحوق مشروب
+beverages	ماء جوز الهند
+beverages	عصير طماطم
+beverages	شاي مثلج
+beverages	جينجر أيل
+beverages	ماء تونيك
+beverages	عصير
+beverages	شاي
+beverages	قهوة
+beverages	مياه معدنية
+household_cleaning	منظف غسيل
+household_cleaning	منعم أقمشة
+household_cleaning	صابون أطباق
+household_cleaning	أقراص غسالة أطباق
+household_cleaning	منظف أسطح
+household_cleaning	منظف زجاج
+household_cleaning	منظف حمام
+household_cleaning	كلور
+household_cleaning	منظف أرضيات
+household_cleaning	منظف مرحاض
+household_cleaning	أكياس قمامة
+household_cleaning	إسفنج
+household_cleaning	ألياف تنظيف
+household_cleaning	قفازات مطاطية
+household_cleaning	ممسحة
+household_cleaning	مكنسة
+household_cleaning	كبسولات غسيل
+household_cleaning	مزيل بقع
+household_cleaning	معطر جو
+household_cleaning	منظف فرن
+household_cleaning	منظف
+household_cleaning	صابون غسيل
+paper_goods	ورق تواليت
+paper_goods	مناديل مطبخ
+paper_goods	مناديل
+paper_goods	مناديل ورقية
+paper_goods	مناديل سفرة
+paper_goods	ورق ألومنيوم
+paper_goods	بلاستيك تغليف
+paper_goods	ورق خبز
+paper_goods	أكياس فريزر
+paper_goods	أكياس ساندويتش
+paper_goods	أطباق ورقية
+paper_goods	أكواب ورقية
+paper_goods	أدوات مائدة ورقية
+paper_goods	شفاطات ورقية
+paper_goods	فلاتر قهوة
+paper_goods	مناديل مبللة
+paper_goods	أقراص قطن
+paper_goods	أعواد قطن
+paper_goods	ورق هدايا
+paper_goods	محارم
+personal_care	شامبو
+personal_care	بلسم
+personal_care	غسول جسم
+personal_care	صابون
+personal_care	صابون يدين
+personal_care	معجون أسنان
+personal_care	فرشاة أسنان
+personal_care	غسول فم
+personal_care	خيط أسنان
+personal_care	مزيل عرق
+personal_care	ماكينة حلاقة
+personal_care	كريم حلاقة
+personal_care	لوشن جسم
+personal_care	غسول وجه
+personal_care	واقي شمس
+personal_care	مرطب شفاه
+personal_care	جل شعر
+personal_care	مشط
+personal_care	فوط صحية
+personal_care	سدادات قطنية
+personal_care	مزيل مكياج
+personal_care	عطر
+personal_care	فرشاة شعر
+health_pharmacy	باراسيتامول
+health_pharmacy	إيبوبروفين
+health_pharmacy	أسبرين
+health_pharmacy	مضاد حموضة
+health_pharmacy	شراب سعال
+health_pharmacy	أقراص حلق
+health_pharmacy	فيتامين سي
+health_pharmacy	فيتامين د
+health_pharmacy	متعدد الفيتامينات
+health_pharmacy	مكمل حديد
+health_pharmacy	ضمادات
+health_pharmacy	لاصقات
+health_pharmacy	كريم مطهر
+health_pharmacy	ترمومتر
+health_pharmacy	كمامة
+health_pharmacy	معقم يدين
+health_pharmacy	بخاخ أنف
+health_pharmacy	قطرة عين
+health_pharmacy	جل مسكن
+health_pharmacy	أقراص حساسية
+health_pharmacy	أملاح جفاف
+health_pharmacy	دواء
+health_pharmacy	مسكن
+health_pharmacy	ضمادة
+baby	حفاضات مقاس 1
+baby	حفاضات مقاس 2
+baby	حفاضات مقاس 3
+baby	حفاضات مقاس 4
+baby	حفاضات مقاس 5
+baby	مناديل أطفال
+baby	حليب أطفال
+baby	حليب متابعة
+baby	حبوب أطفال
+baby	برطمان طعام أطفال
+baby	زجاجة رضاعة
+baby	شامبو أطفال
+baby	لوشن أطفال
+baby	كريم حفاضات
+baby	زيت أطفال
+baby	جل تسنين
+baby	كوب تدريب
+baby	مريلة أطفال
+baby	قطن
+baby	حفاضات
+baby	حفاض
+pet	طعام كلاب جاف
+pet	طعام كلاب رطب
+pet	مكافآت كلاب
+pet	مقود كلاب
+pet	طعام قطط
+pet	طعام قطط رطب
+pet	مكافآت قطط
+pet	رمل قطط
+pet	صندوق رمل
+pet	طعام طيور
+pet	طعام سمك
+pet	طعام هامستر
+pet	شامبو حيوانات
+pet	علاج براغيث
+pet	ألعاب حيوانات
+pet	أكياس فضلات
+pet	عمود خربشة قطط
+pet	طوق كلاب
+pet	طعام أرانب
+pet	وعاء حيوانات
+pet	طعام كلاب
+kitchen_home	علبة تخزين
+kitchen_home	تغليف طعام
+kitchen_home	لمبة
+kitchen_home	بطاريات
+kitchen_home	شموع
+kitchen_home	أعواد ثقاب
+kitchen_home	ولاعة
+kitchen_home	إسفنج مطبخ
+kitchen_home	لوح تقطيع
+kitchen_home	مقلاة
+kitchen_home	قدر
+kitchen_home	صينية خبز
+kitchen_home	كوب قياس
+kitchen_home	مضرب
+kitchen_home	ملعقة تحريك
+kitchen_home	فتاحة علب
+kitchen_home	فتاحة زجاجات
+kitchen_home	ميزان مطبخ
+kitchen_home	مقياس حرارة طعام
+kitchen_home	قالب ثلج
+kitchen_home	سلة غسيل
+kitchen_home	علاقات ملابس
+kitchen_home	عدة خياطة
+kitchen_home	وعاء تخزين
+kitchen_home	بطارية
+kitchen_home	شمعة
+electronics	بطاريات AA
+electronics	بطاريات AAA
+electronics	شاحن هاتف
+electronics	كابل USB
+electronics	بنك طاقة
+electronics	سماعات
+electronics	سماعات أذن
+electronics	مكبر صوت بلوتوث
+electronics	فلاش USB
+electronics	بطاقة ذاكرة
+electronics	سلك تمديد
+electronics	كابل HDMI
+electronics	لمبة ذكية
+electronics	كاميرا ويب
+electronics	ماوس
+electronics	لوحة مفاتيح
+electronics	حامل لابتوب
+electronics	غطاء هاتف
+electronics	واقي شاشة
+electronics	منظم كابلات
+electronics	شاحن
+electronics	سماعة
+school_office	قلم حبر
+school_office	قلم رصاص
+school_office	ممحاة
+school_office	مبراة
+school_office	مسطرة
+school_office	دفتر
+school_office	أوراق لاصقة
+school_office	ورق طابعة
+school_office	خرطوشة حبر
+school_office	دباسة
+school_office	مشابك ورق
+school_office	مقص
+school_office	غراء
+school_office	قلم تظليل
+school_office	قلم ماركر
+school_office	ملف
+school_office	مظروف
+school_office	آلة حاسبة
+school_office	حقيبة ظهر
+school_office	مقلمة
+school_office	كيس هدايا
+school_office	شريط لاصق
+school_office	قلم
+school_office	دفتر ملاحظات
+frozen	بازلاء مجمدة
+frozen	ذرة مجمدة
+frozen	خضار مشكلة مجمدة
+frozen	سبانخ مجمدة
+frozen	بروكلي مجمد
+frozen	بطاطس مقلية مجمدة
+frozen	بيتزا مجمدة
+frozen	لازانيا مجمدة
+frozen	ناجتس دجاج مجمد
+frozen	أصابع سمك مجمدة
+frozen	آيس كريم
+frozen	زبادي مجمد
+frozen	توت مجمد
+frozen	مانجو مجمد
+frozen	عجين مجمد
+frozen	عجينة مجمدة
+frozen	روبيان مجمد
+frozen	دمبلنغ مجمد
+frozen	وافل مجمد
+frozen	مكعبات ثلج
+frozen	خضار مجمدة
+frozen	فواكه مجمدة
+frozen	بطاطس مجمدة
+dairy_eggs	حليب
+dairy_eggs	قشطة
+dairy_eggs	بيض
+dairy_eggs	زبادي
+dairy_eggs	زبدة
+dairy_eggs	حليب كامل
+dairy_eggs	حليب خالي الدسم
+dairy_eggs	حليب نصف دسم
+dairy_eggs	حليب شوفان
+dairy_eggs	حليب لوز
+dairy_eggs	حليب صويا
+dairy_eggs	مارجرين
+dairy_eggs	كريمة ثقيلة
+dairy_eggs	كريمة حامضة
+dairy_eggs	زبادي يوناني
+dairy_eggs	لبنة
+dairy_eggs	جبن قريش
+dairy_eggs	حليب مكثف
+dairy_eggs	حليب مبخر
+dairy_eggs	كريمة خفق
+dairy_eggs	كفير
+dairy_eggs	لبن
+dairy_eggs	بيضة
+dairy_eggs	جبنة
+dairy_eggs	زبدة حيوانية
+other	ثلج
+other	حطب
+other	فحم
+other	صحيفة
+other	مظلة
+other	نظارات شمسية
+other	سدادات أذن
+other	كمامات
+other	رصيد هاتف
+other	بطاقة هدايا
+other	طوابع
+other	إطار صورة
+other	مزهرية
+other	أصيص نبات
+other	تربة
+other	بذور
+other	مغذي طيور
+other	حامل مظلة
+other	ملمع أحذية
+other	أكياس بلاستيك
+other	شمع
+other	ورق جرائد

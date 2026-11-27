@@ -1,0 +1,24 @@
+{
+  "name": "cartwise",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@11.9.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "gen": "node tool/gen_aisles.ts && node tool/gen_countries.ts",
+    "gen:check": "node tool/gen_aisles.ts --check && node tool/gen_countries.ts --check",
+    "gen:seed": "node tool/gen_seed_catalog.ts && node tool/gen_seed_sql.ts",
+    "worker": "pnpm --filter worker",
+    "test:worker": "pnpm --filter worker test",
+    "lint": "pnpm --filter worker lint",
+    "typecheck": "pnpm --filter worker typecheck",
+    "format": "pnpm --filter worker format"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "yaml": "^2.8.1"
+  },
+  "type": "module"
+}

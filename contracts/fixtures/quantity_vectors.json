@@ -1,0 +1,116 @@
+[
+  {
+    "input": "2 kg tomatoes",
+    "quantity": 2,
+    "unit": "kg",
+    "text": "tomatoes"
+  },
+  {
+    "input": "1.5 l milk",
+    "quantity": 1.5,
+    "unit": "l",
+    "text": "milk"
+  },
+  {
+    "input": "1,5 l milk",
+    "quantity": 1.5,
+    "unit": "l",
+    "text": "milk"
+  },
+  {
+    "input": "½ dozen eggs",
+    "quantity": 0.5,
+    "unit": "dozen",
+    "text": "eggs"
+  },
+  {
+    "input": "1/2 kg rice",
+    "quantity": 0.5,
+    "unit": "kg",
+    "text": "rice"
+  },
+  {
+    "input": "3x yogurt",
+    "quantity": 3,
+    "unit": "pcs",
+    "text": "yogurt"
+  },
+  {
+    "input": "3 × yogurt",
+    "quantity": 3,
+    "unit": "pcs",
+    "text": "yogurt"
+  },
+  {
+    "input": "x3 yogurt",
+    "quantity": 3,
+    "unit": "pcs",
+    "text": "yogurt"
+  },
+  {
+    "input": "7up",
+    "quantity": null,
+    "unit": null,
+    "text": "7up"
+  },
+  {
+    "input": "2kg tomatos",
+    "quantity": 2,
+    "unit": "kg",
+    "text": "tomatos"
+  },
+  {
+    "input": "2 dozen eggs",
+    "quantity": 2,
+    "unit": "dozen",
+    "text": "eggs"
+  },
+  {
+    "input": "milk",
+    "quantity": null,
+    "unit": null,
+    "text": "milk"
+  },
+  {
+    "input": "3 tomatoes",
+    "quantity": 3,
+    "unit": null,
+    "text": "tomatoes"
+  },
+  {
+    "input": "yogurt x3",
+    "quantity": 3,
+    "unit": "pcs",
+    "text": "yogurt"
+  },
+  {
+    "input": "2 kg of tomatoes",
+    "quantity": 2,
+    "unit": "kg",
+    "text": "tomatoes"
+  },
+  {
+    "input": "٢ كغ طماطم",
+    "quantity": 2,
+    "unit": "kg",
+    "text": "طماطم"
+  },
+  {
+    "input": "٣x زبادي",
+    "quantity": 3,
+    "unit": "pcs",
+    "text": "زبادي"
+  },
+  {
+    "input": "١٫٥ ل حليب",
+    "quantity": 1.5,
+    "unit": "l",
+    "text": "حليب"
+  },
+  {
+    "input": "٤ علب تونة",
+    "quantity": 4,
+    "unit": "pack",
+    "text": "تونة"
+  }
+]

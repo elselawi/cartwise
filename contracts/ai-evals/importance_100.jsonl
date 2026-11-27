@@ -1,0 +1,100 @@
+{"item":"tomato","household":{"adults":2,"children":1,"babies":1,"pets":0,"diet":[]},"note":"urgent, we ran out","level":"must"}
+{"item":"cucumber","household":{"adults":2,"children":2,"babies":0,"pets":1,"diet":["halal"]},"note":null,"level":"should"}
+{"item":"onion","household":{"adults":1,"children":0,"babies":0,"pets":0,"diet":["vegetarian"]},"note":null,"level":"should"}
+{"item":"garlic","household":{"adults":4,"children":0,"babies":0,"pets":2,"diet":[]},"note":null,"level":"should"}
+{"item":"potato","household":{"adults":2,"children":1,"babies":1,"pets":0,"diet":[]},"note":null,"level":"should"}
+{"item":"carrot","household":{"adults":2,"children":2,"babies":0,"pets":1,"diet":["halal"]},"note":null,"level":"must"}
+{"item":"lettuce","household":{"adults":1,"children":0,"babies":0,"pets":0,"diet":["vegetarian"]},"note":null,"level":"should"}
+{"item":"spinach","household":{"adults":4,"children":0,"babies":0,"pets":2,"diet":[]},"note":"urgent, we ran out","level":"should"}
+{"item":"cabbage","household":{"adults":2,"children":1,"babies":1,"pets":0,"diet":[]},"note":null,"level":"should"}
+{"item":"broccoli","household":{"adults":2,"children":2,"babies":0,"pets":1,"diet":["halal"]},"note":null,"level":"should"}
+{"item":"cauliflower","household":{"adults":1,"children":0,"babies":0,"pets":0,"diet":["vegetarian"]},"note":null,"level":"must"}
+{"item":"bell pepper","household":{"adults":4,"children":0,"babies":0,"pets":2,"diet":[]},"note":"for the weekend","level":"should"}
+{"item":"chili pepper","household":{"adults":2,"children":1,"babies":1,"pets":0,"diet":[]},"note":null,"level":"should"}
+{"item":"zucchini","household":{"adults":2,"children":2,"babies":0,"pets":1,"diet":["halal"]},"note":null,"level":"should"}
+{"item":"eggplant","household":{"adults":1,"children":0,"babies":0,"pets":0,"diet":["vegetarian"]},"note":"urgent, we ran out","level":"should"}
+{"item":"mushroom","household":{"adults":4,"children":0,"babies":0,"pets":2,"diet":[]},"note":null,"level":"must"}
+{"item":"banana","household":{"adults":2,"children":1,"babies":1,"pets":0,"diet":[]},"note":null,"level":"should"}
+{"item":"apple","household":{"adults":2,"children":2,"babies":0,"pets":1,"diet":["halal"]},"note":null,"level":"should"}
+{"item":"orange","household":{"adults":1,"children":0,"babies":0,"pets":0,"diet":["vegetarian"]},"note":null,"level":"should"}
+{"item":"lemon","household":{"adults":4,"children":0,"babies":0,"pets":2,"diet":[]},"note":null,"level":"should"}
+{"item":"lime","household":{"adults":2,"children":1,"babies":1,"pets":0,"diet":[]},"note":null,"level":"must"}
+{"item":"strawberry","household":{"adults":2,"children":2,"babies":0,"pets":1,"diet":["halal"]},"note":"urgent, we ran out","level":"should"}
+{"item":"grape","household":{"adults":1,"children":0,"babies":0,"pets":0,"diet":["vegetarian"]},"note":"for the weekend","level":"should"}
+{"item":"watermelon","household":{"adults":4,"children":0,"babies":0,"pets":2,"diet":[]},"note":null,"level":"should"}
+{"item":"mango","household":{"adults":2,"children":1,"babies":1,"pets":0,"diet":[]},"note":null,"level":"should"}
+{"item":"date","household":{"adults":2,"children":2,"babies":0,"pets":1,"diet":["halal"]},"note":null,"level":"must"}
+{"item":"avocado","household":{"adults":1,"children":0,"babies":0,"pets":0,"diet":["vegetarian"]},"note":null,"level":"should"}
+{"item":"pear","household":{"adults":4,"children":0,"babies":0,"pets":2,"diet":[]},"note":null,"level":"should"}
+{"item":"peach","household":{"adults":2,"children":1,"babies":1,"pets":0,"diet":[]},"note":"urgent, we ran out","level":"should"}
+{"item":"pomegranate","household":{"adults":2,"children":2,"babies":0,"pets":1,"diet":["halal"]},"note":null,"level":"should"}
+{"item":"parsley","household":{"adults":1,"children":0,"babies":0,"pets":0,"diet":["vegetarian"]},"note":null,"level":"must"}
+{"item":"coriander","household":{"adults":4,"children":0,"babies":0,"pets":2,"diet":[]},"note":null,"level":"should"}
+{"item":"mint","household":{"adults":2,"children":1,"babies":1,"pets":0,"diet":[]},"note":null,"level":"should"}
+{"item":"basil","household":{"adults":2,"children":2,"babies":0,"pets":1,"diet":["halal"]},"note":"for the weekend","level":"should"}
+{"item":"ginger","household":{"adults":1,"children":0,"babies":0,"pets":0,"diet":["vegetarian"]},"note":null,"level":"should"}
+{"item":"green onion","household":{"adults":4,"children":0,"babies":0,"pets":2,"diet":[]},"note":"urgent, we ran out","level":"must"}
+{"item":"radish","household":{"adults":2,"children":1,"babies":1,"pets":0,"diet":[]},"note":null,"level":"should"}
+{"item":"beetroot","household":{"adults":2,"children":2,"babies":0,"pets":1,"diet":["halal"]},"note":null,"level":"should"}
+{"item":"sweet potato","household":{"adults":1,"children":0,"babies":0,"pets":0,"diet":["vegetarian"]},"note":null,"level":"should"}
+{"item":"corn","household":{"adults":4,"children":0,"babies":0,"pets":2,"diet":[]},"note":null,"level":"should"}
+{"item":"white bread","household":{"adults":2,"children":1,"babies":1,"pets":0,"diet":[]},"note":null,"level":"must"}
+{"item":"whole wheat bread","household":{"adults":2,"children":2,"babies":0,"pets":1,"diet":["halal"]},"note":null,"level":"should"}
+{"item":"sourdough bread","household":{"adults":1,"children":0,"babies":0,"pets":0,"diet":["vegetarian"]},"note":"urgent, we ran out","level":"should"}
+{"item":"baguette","household":{"adults":4,"children":0,"babies":0,"pets":2,"diet":[]},"note":null,"level":"should"}
+{"item":"pita bread","household":{"adults":2,"children":1,"babies":1,"pets":0,"diet":[]},"note":"for the weekend","level":"should"}
+{"item":"tortilla","household":{"adults":2,"children":2,"babies":0,"pets":1,"diet":["halal"]},"note":null,"level":"must"}
+{"item":"burger bun","household":{"adults":1,"children":0,"babies":0,"pets":0,"diet":["vegetarian"]},"note":null,"level":"should"}
+{"item":"hot dog bun","household":{"adults":4,"children":0,"babies":0,"pets":2,"diet":[]},"note":null,"level":"should"}
+{"item":"croissant","household":{"adults":2,"children":1,"babies":1,"pets":0,"diet":[]},"note":null,"level":"should"}
+{"item":"bagel","household":{"adults":2,"children":2,"babies":0,"pets":1,"diet":["halal"]},"note":"urgent, we ran out","level":"should"}
+{"item":"doughnut","household":{"adults":1,"children":0,"babies":0,"pets":0,"diet":["vegetarian"]},"note":null,"level":"must"}
+{"item":"muffin","household":{"adults":4,"children":0,"babies":0,"pets":2,"diet":[]},"note":null,"level":"should"}
+{"item":"cake","household":{"adults":2,"children":1,"babies":1,"pets":0,"diet":[]},"note":null,"level":"should"}
+{"item":"pie","household":{"adults":2,"children":2,"babies":0,"pets":1,"diet":["halal"]},"note":null,"level":"should"}
+{"item":"cookies","household":{"adults":1,"children":0,"babies":0,"pets":0,"diet":["vegetarian"]},"note":null,"level":"should"}
+{"item":"bread rolls","household":{"adults":4,"children":0,"babies":0,"pets":2,"diet":[]},"note":"for the weekend","level":"must"}
+{"item":"flatbread","household":{"adults":2,"children":1,"babies":1,"pets":0,"diet":[]},"note":"urgent, we ran out","level":"should"}
+{"item":"rye bread","household":{"adults":2,"children":2,"babies":0,"pets":1,"diet":["halal"]},"note":null,"level":"should"}
+{"item":"brioche","household":{"adults":1,"children":0,"babies":0,"pets":0,"diet":["vegetarian"]},"note":null,"level":"should"}
+{"item":"naan","household":{"adults":4,"children":0,"babies":0,"pets":2,"diet":[]},"note":null,"level":"should"}
+{"item":"sliced turkey","household":{"adults":2,"children":1,"babies":1,"pets":0,"diet":[]},"note":null,"level":"should"}
+{"item":"sliced ham","household":{"adults":2,"children":2,"babies":0,"pets":1,"diet":["halal"]},"note":null,"level":"nice"}
+{"item":"salami","household":{"adults":1,"children":0,"babies":0,"pets":0,"diet":["vegetarian"]},"note":null,"level":"nice"}
+{"item":"chorizo","household":{"adults":4,"children":0,"babies":0,"pets":2,"diet":[]},"note":"urgent, we ran out","level":"nice"}
+{"item":"prosciutto","household":{"adults":2,"children":1,"babies":1,"pets":0,"diet":[]},"note":null,"level":"should"}
+{"item":"mortadella","household":{"adults":2,"children":2,"babies":0,"pets":1,"diet":["halal"]},"note":null,"level":"nice"}
+{"item":"feta cheese","household":{"adults":1,"children":0,"babies":0,"pets":0,"diet":["vegetarian"]},"note":"for the weekend","level":"nice"}
+{"item":"cheddar cheese","household":{"adults":4,"children":0,"babies":0,"pets":2,"diet":[]},"note":null,"level":"nice"}
+{"item":"mozzarella","household":{"adults":2,"children":1,"babies":1,"pets":0,"diet":[]},"note":null,"level":"should"}
+{"item":"parmesan","household":{"adults":2,"children":2,"babies":0,"pets":1,"diet":["halal"]},"note":null,"level":"nice"}
+{"item":"cream cheese","household":{"adults":1,"children":0,"babies":0,"pets":0,"diet":["vegetarian"]},"note":"urgent, we ran out","level":"nice"}
+{"item":"halloumi","household":{"adults":4,"children":0,"babies":0,"pets":2,"diet":[]},"note":null,"level":"nice"}
+{"item":"brie","household":{"adults":2,"children":1,"babies":1,"pets":0,"diet":[]},"note":null,"level":"should"}
+{"item":"camembert","household":{"adults":2,"children":2,"babies":0,"pets":1,"diet":["halal"]},"note":null,"level":"nice"}
+{"item":"olives","household":{"adults":1,"children":0,"babies":0,"pets":0,"diet":["vegetarian"]},"note":null,"level":"nice"}
+{"item":"hummus","household":{"adults":4,"children":0,"babies":0,"pets":2,"diet":[]},"note":null,"level":"nice"}
+{"item":"tzatziki","household":{"adults":2,"children":1,"babies":1,"pets":0,"diet":[]},"note":null,"level":"should"}
+{"item":"coleslaw","household":{"adults":2,"children":2,"babies":0,"pets":1,"diet":["halal"]},"note":"urgent, we ran out","level":"nice"}
+{"item":"potato salad","household":{"adults":1,"children":0,"babies":0,"pets":0,"diet":["vegetarian"]},"note":null,"level":"nice"}
+{"item":"stuffed grape leaves","household":{"adults":4,"children":0,"babies":0,"pets":2,"diet":[]},"note":null,"level":"nice"}
+{"item":"chicken breast","household":{"adults":2,"children":1,"babies":1,"pets":0,"diet":[]},"note":null,"level":"should"}
+{"item":"chicken thigh","household":{"adults":2,"children":2,"babies":0,"pets":1,"diet":["halal"]},"note":null,"level":"nice"}
+{"item":"whole chicken","household":{"adults":1,"children":0,"babies":0,"pets":0,"diet":["vegetarian"]},"note":null,"level":"nice"}
+{"item":"ground beef","household":{"adults":4,"children":0,"babies":0,"pets":2,"diet":[]},"note":null,"level":"nice"}
+{"item":"beef steak","household":{"adults":2,"children":1,"babies":1,"pets":0,"diet":[]},"note":"urgent, we ran out","level":"should"}
+{"item":"beef brisket","household":{"adults":2,"children":2,"babies":0,"pets":1,"diet":["halal"]},"note":null,"level":"nice"}
+{"item":"lamb chops","household":{"adults":1,"children":0,"babies":0,"pets":0,"diet":["vegetarian"]},"note":null,"level":"nice"}
+{"item":"lamb mince","household":{"adults":4,"children":0,"babies":0,"pets":2,"diet":[]},"note":null,"level":"nice"}
+{"item":"pork chops","household":{"adults":2,"children":1,"babies":1,"pets":0,"diet":[]},"note":"for the weekend","level":"should"}
+{"item":"pork belly","household":{"adults":2,"children":2,"babies":0,"pets":1,"diet":["halal"]},"note":null,"level":"nice"}
+{"item":"sausage","household":{"adults":1,"children":0,"babies":0,"pets":0,"diet":["vegetarian"]},"note":null,"level":"nice"}
+{"item":"beef sausage","household":{"adults":4,"children":0,"babies":0,"pets":2,"diet":[]},"note":"urgent, we ran out","level":"nice"}
+{"item":"turkey breast","household":{"adults":2,"children":1,"babies":1,"pets":0,"diet":[]},"note":null,"level":"should"}
+{"item":"duck","household":{"adults":2,"children":2,"babies":0,"pets":1,"diet":["halal"]},"note":null,"level":"nice"}
+{"item":"veal","household":{"adults":1,"children":0,"babies":0,"pets":0,"diet":["vegetarian"]},"note":null,"level":"nice"}
+{"item":"liver","household":{"adults":4,"children":0,"babies":0,"pets":2,"diet":[]},"note":null,"level":"nice"}
+{"item":"kidney","household":{"adults":2,"children":1,"babies":1,"pets":0,"diet":[]},"note":null,"level":"should"}
+{"item":"meatballs","household":{"adults":2,"children":2,"babies":0,"pets":1,"diet":["halal"]},"note":null,"level":"nice"}
+{"item":"burger patty","household":{"adults":1,"children":0,"babies":0,"pets":0,"diet":["vegetarian"]},"note":"urgent, we ran out","level":"nice"}
+{"item":"bacon","household":{"adults":4,"children":0,"babies":0,"pets":2,"diet":[]},"note":"for the weekend","level":"nice"}
