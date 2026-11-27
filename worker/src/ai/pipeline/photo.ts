@@ -15,6 +15,7 @@ import { loadHouse } from './common';
 export async function processPhoto(env: Env, canonicalKey: string, houseId?: string): Promise<void> {
   const catalog = await first<{
     canonical_key: string;
+    name_en: string;
     photo_status: string;
     photo_subject: string | null;
     photo_attempts: number;
@@ -38,7 +39,8 @@ export async function processPhoto(env: Env, canonicalKey: string, houseId?: str
     }
     throw e;
   }
-  if (!catalog.photo_subject) {
+  const photoSubject = catalog.photo_subject?.trim() || catalog.name_en.trim();
+  if (!photoSubject) {
     await run(env.DB, `UPDATE catalog_items SET photo_status='none' WHERE canonical_key=?`, canonicalKey);
     return;
   }
@@ -48,7 +50,7 @@ export async function processPhoto(env: Env, canonicalKey: string, houseId?: str
     const result = await image(
       env,
       { houseId: house.id, feature: 'photo', apiKey },
-      { prompt: imagePrompt(catalog.photo_subject) },
+      { prompt: imagePrompt(photoSubject) },
       config,
     );
     const bytes = await resizeToWebp(env, result.bytes, config.image.size);

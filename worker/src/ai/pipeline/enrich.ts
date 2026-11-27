@@ -3,6 +3,7 @@ import { all, first, parseJson, run } from '../../lib/db';
 import { logger } from '../../lib/logger';
 import { nowMs } from '../../lib/time';
 import { isAisleId } from '../../domain/aisles.g';
+import { parseQuantityPrefix } from '../../domain/quantity';
 import { canonicalKeyFor, sanitizeRawText } from '../../domain/normalize';
 import { normalizePaidToBasis, saneMarket, marketToMinor } from '../../domain/price';
 import { median } from '../../lib/money';
@@ -124,7 +125,14 @@ export async function enrichItem(env: Env, houseId: string, itemId: string): Pro
             photoStatus: entry.photo_safe ? 'none' : 'blocked_safe',
             photoSubject: entry.photo_subject,
           });
-          await upsertAlias(env, rawText, house.language, key, entry.display_name, entry.photo_safe);
+          await upsertAlias(
+            env,
+            parseQuantityPrefix(rawText).text || rawText,
+            house.language,
+            key,
+            entry.display_name,
+            entry.photo_safe,
+          );
         } else if (!duplicateCandidates.has(key)) {
           duplicateCandidates.add(key);
           await upsertCatalogItem(env, {
@@ -187,7 +195,9 @@ export async function enrichItem(env: Env, houseId: string, itemId: string): Pro
       aisleSource = decision.backend === 'jev' ? 'jev' : 'llm';
       aisleConf = decision.aisle.confidence;
     }
-    const needsClarification = decision.vague >= config.jev.thresholds.vague;
+    const needsClarification =
+      decision.vague >= config.jev.thresholds.vague &&
+      (catalogAisleConf == null || catalogAisleConf < config.jev.thresholds.aisleAccept);
     if (needsClarification) aisleId = 'other';
 
     if (catalogRecurring == null && decision.recurring != null) {
@@ -216,8 +226,7 @@ export async function enrichItem(env: Env, houseId: string, itemId: string): Pro
       settings.altHints &&
       canonicalKey &&
       !isSafetyCriticalAisle(aisleId) &&
-      decision.dietConflict !== undefined &&
-      decision.dietConflict < config.jev.thresholds.dietConflict &&
+      (decision.dietConflict ?? 0) < config.jev.thresholds.dietConflict &&
       !(await altSuppressed(env, houseId, canonicalKey, house.country_code))
     ) {
       try {

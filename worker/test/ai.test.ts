@@ -10,6 +10,7 @@ import {
 import { DEFAULT_AI_CONFIG } from '../src/ai/config';
 import { CreditsError, KeyError } from '../src/ai/errors';
 import { decideItem } from '../src/ai/jev';
+import { aliasLookup } from '../src/ai/pipeline/catalog';
 import { AutocompleteOut, EnrichOut } from '../src/ai/schemas';
 import { z } from 'zod';
 
@@ -31,6 +32,14 @@ function stubFetch(handler: (url: string, init?: RequestInit) => Promise<Respons
     return handler(url, init);
   }));
 }
+
+describe('catalog lookup', () => {
+  it('matches a plural product after stripping its quantity prefix', async () => {
+    const snapshot = await aliasLookup(bindings, '2 kg tomatoes', 'en');
+    expect(snapshot?.nameEn).toBe('tomato');
+    expect(snapshot?.aisleId).toBe('produce');
+  });
+});
 
 describe('provider schema', () => {
   it('strips unsupported keywords and makes every property required', () => {

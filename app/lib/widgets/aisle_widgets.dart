@@ -113,7 +113,9 @@ class AisleSectionHeader extends StatelessWidget {
             ),
             if (count != null)
               Text(
-                locale == 'ar' ? '$count عناصر' : '$count items',
+                locale == 'ar'
+                    ? '$count عناصر'
+                    : '$count ${count == 1 ? 'item' : 'items'}',
                 style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant),
               ),
             if (total != null && total!.isNotEmpty) ...[

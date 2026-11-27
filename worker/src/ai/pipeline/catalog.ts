@@ -1,7 +1,7 @@
 import type { Env } from '../../env';
 import { all, first, parseJson, run } from '../../lib/db';
 import { ulid } from '../../lib/ids';
-import { canonicalKeyFor, aliasKeyFor } from '../../domain/normalize';
+import { canonicalKeyFor, aliasKeyFor, normalizeText } from '../../domain/normalize';
 import { parseQuantityPrefix } from '../../domain/quantity';
 import { isSafetyCriticalAisle } from './common';
 import { itemLineTyp } from './line';
@@ -20,6 +20,27 @@ export interface CatalogSnapshot {
   photoSafe: boolean;
 }
 
+interface CatalogLookupRow {
+  canonical_key: string;
+  display_name: string;
+  name_en: string;
+  aisle_id: string;
+  aisle_conf: number | null;
+  aisle_source: string;
+  recurring: number | null;
+  photo_status: CatalogSnapshot['photoStatus'];
+  photo_subject: string | null;
+  photo_safe: number;
+}
+
+function singularCandidates(text: string): string[] {
+  if (text.endsWith('ies') && text.length > 3) return [`${text.slice(0, -3)}y`];
+  if (text.endsWith('oes') && text.length > 3) return [text.slice(0, -2)];
+  if (/(?:ses|xes|zes|ches|shes)$/.test(text) && text.length > 2) return [text.slice(0, -2)];
+  if (text.endsWith('s') && !text.endsWith('ss') && text.length > 1) return [text.slice(0, -1)];
+  return [];
+}
+
 export async function aliasLookup(
   env: Env,
   rawText: string,
@@ -27,18 +48,7 @@ export async function aliasLookup(
 ): Promise<CatalogSnapshot | null> {
   const text = parseQuantityPrefix(rawText).text;
   const aliasKey = aliasKeyFor(text, language);
-  const row = await first<{
-    canonical_key: string;
-    display_name: string;
-    name_en: string;
-    aisle_id: string;
-    aisle_conf: number | null;
-    aisle_source: string;
-    recurring: number | null;
-    photo_status: CatalogSnapshot['photoStatus'];
-    photo_subject: string | null;
-    photo_safe: number;
-  }>(
+  let row = await first<CatalogLookupRow>(
     env.DB,
     `SELECT a.canonical_key, a.display_name, a.photo_safe, c.name_en, c.aisle_id, c.aisle_conf, c.aisle_source,
             c.recurring, c.photo_status, c.photo_subject
@@ -46,6 +56,20 @@ export async function aliasLookup(
      WHERE a.alias_key=?`,
     aliasKey,
   );
+  if (!row) {
+    const names = [normalizeText(text), ...singularCandidates(normalizeText(text))];
+    for (const name of names) {
+      if (!name) continue;
+      row = await first<CatalogLookupRow>(
+        env.DB,
+        `SELECT canonical_key, name_en AS display_name, 1 AS photo_safe, name_en, aisle_id, aisle_conf,
+                aisle_source, recurring, photo_status, photo_subject
+         FROM catalog_items WHERE name_en=? COLLATE NOCASE`,
+        name,
+      );
+      if (row) break;
+    }
+  }
   if (!row) return null;
   return {
     canonicalKey: row.canonical_key,

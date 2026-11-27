@@ -60,7 +60,7 @@ class _ItemSheetState extends ConsumerState<ItemSheet> {
     _initialized = true;
     _name.text = item.name;
     _note.text = item.note ?? '';
-    if (item.priceTypMinor != null) {
+    if (item.priceSource == 'user' && item.priceTypMinor != null) {
       _price.text = fromMinor(
         item.priceTypMinor!,
         house.currencyExp,
@@ -138,13 +138,14 @@ class _ItemSheetState extends ConsumerState<ItemSheet> {
 
   Future<void> _showSubstitutes(Item item) async {
     final l10n = AppLocalizations.of(context);
+    final future = ref
+        .read(apiClientProvider)
+        .substitutes(widget.houseId, widget.itemId);
     await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
       builder: (context) => FutureBuilder<Map<String, dynamic>>(
-        future: ref
-            .read(apiClientProvider)
-            .substitutes(widget.houseId, widget.itemId),
+        future: future,
         builder: (context, snapshot) {
           if (snapshot.connectionState != ConnectionState.done) {
             return const Padding(
