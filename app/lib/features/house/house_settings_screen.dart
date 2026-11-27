@@ -56,6 +56,7 @@ class _HouseSettingsScreenState extends ConsumerState<HouseSettingsScreen> {
 
     if (house == null) {
       return Scaffold(
+        backgroundColor: Colors.transparent,
         appBar: AppBar(leading: _backButton(l10n), title: Text(l10n.settings)),
         body: houseAsync.hasError
             ? _errorState(
@@ -80,6 +81,7 @@ class _HouseSettingsScreenState extends ConsumerState<HouseSettingsScreen> {
     }
 
     return Scaffold(
+      backgroundColor: Colors.transparent,
       appBar: AppBar(
         leading: _backButton(l10n),
         title: Text(house.name),
@@ -154,7 +156,12 @@ class _HouseSettingsScreenState extends ConsumerState<HouseSettingsScreen> {
             style: const TextStyle(fontSize: 22),
           ),
           title: Text(l10n.country),
-          subtitle: Text(country?.name ?? house.countryCode),
+          subtitle: Text(
+            country?.displayName(
+                  Localizations.localeOf(context).languageCode,
+                ) ??
+                house.countryCode,
+          ),
         ),
         ListTile(
           leading: const Icon(Icons.location_city_outlined),
@@ -221,10 +228,11 @@ class _HouseSettingsScreenState extends ConsumerState<HouseSettingsScreen> {
           name: name,
         );
     engine.schedulePush();
-    if (mounted) _snack('House name updated.');
+    if (mounted) _snack(l10n.houseNameUpdated);
   }
 
   Future<void> _setLanguage(House house, String language) async {
+    final l10n = AppLocalizations.of(context);
     if (language == house.language) return;
     final engine = ref.read(syncEngineProvider);
     await ref
@@ -235,11 +243,12 @@ class _HouseSettingsScreenState extends ConsumerState<HouseSettingsScreen> {
           language: language,
         );
     engine.schedulePush();
-    if (mounted) _snack('Language updated.');
+    if (mounted) _snack(l10n.languageUpdated);
   }
 
   Future<void> _changeLocation(House house) async {
     final l10n = AppLocalizations.of(context);
+    final locale = Localizations.localeOf(context).languageCode;
     final countries = await ref.read(countriesProvider.future);
     if (!mounted) return;
     final country = await showModalBottomSheet<CountryOption>(
@@ -277,16 +286,11 @@ class _HouseSettingsScreenState extends ConsumerState<HouseSettingsScreen> {
         // Queued work will catch up on the next sync.
       }
       if (!mounted) return;
-      _snack(
-        'Location updated to ${city.name}, ${country.name}. Prices will be re-estimated.',
-      );
+      _snack(l10n.locationUpdated(city.name, country.displayName(locale)));
     } on ApiException catch (e) {
       if (!mounted) return;
       if (e.isOffline) {
-        _snack(
-          'Changing the location needs a connection. ${e.message}',
-          error: true,
-        );
+        _snack('${l10n.locationOffline} ${e.message}', error: true);
       } else {
         _snack(e.message, error: true);
       }
@@ -481,7 +485,7 @@ class _HouseSettingsScreenState extends ConsumerState<HouseSettingsScreen> {
         : _majorText(currentMinor, house.currencyExp);
     final text = await _askText(
       title: l10n.tripBudget,
-      label: 'Amount in ${house.currency} (leave empty for none)',
+      label: l10n.budgetAmountLabel(house.currency),
       initial: initial,
       keyboardType: const TextInputType.numberWithOptions(decimal: true),
     );
@@ -491,7 +495,7 @@ class _HouseSettingsScreenState extends ConsumerState<HouseSettingsScreen> {
     if (trimmed.isNotEmpty) {
       minor = parseMoneyToMinor(trimmed, house.currencyExp);
       if (minor == null) {
-        _snack('Enter a valid amount, for example 75.', error: true);
+        _snack(l10n.enterValidAmountExample, error: true);
         return;
       }
     }
@@ -562,7 +566,7 @@ class _HouseSettingsScreenState extends ConsumerState<HouseSettingsScreen> {
   Future<void> _createList(List<ListEntry> lists) async {
     final l10n = AppLocalizations.of(context);
     if (lists.length >= 20) {
-      _snack('A house can have at most 20 lists.', error: true);
+      _snack(l10n.maxLists, error: true);
       return;
     }
     final name = await _askText(
@@ -584,7 +588,7 @@ class _HouseSettingsScreenState extends ConsumerState<HouseSettingsScreen> {
           sort: sort,
         );
     engine.schedulePush();
-    if (mounted) _snack('List created.');
+    if (mounted) _snack(l10n.listCreated);
   }
 
   Future<void> _renameList(ListEntry list) async {
@@ -608,13 +612,13 @@ class _HouseSettingsScreenState extends ConsumerState<HouseSettingsScreen> {
           sort: list.sort,
         );
     engine.schedulePush();
-    if (mounted) _snack('List renamed.');
+    if (mounted) _snack(l10n.listRenamed);
   }
 
   Future<void> _deleteList(ListEntry list, List<ListEntry> lists) async {
     final l10n = AppLocalizations.of(context);
     if (lists.length <= 1) {
-      _snack('Keep at least one list in the house.', error: true);
+      _snack(l10n.keepOneList, error: true);
       return;
     }
     final open = await ref
@@ -622,15 +626,12 @@ class _HouseSettingsScreenState extends ConsumerState<HouseSettingsScreen> {
         .openItems(widget.houseId, list.id);
     if (!mounted) return;
     if (open.isNotEmpty) {
-      _snack(
-        'This list still has ${open.length} open ${open.length == 1 ? 'item' : 'items'}. Move or delete them first.',
-        error: true,
-      );
+      _snack(l10n.listHasOpenItems(open.length), error: true);
       return;
     }
     final confirmed = await _confirm(
-      title: 'Delete “${list.name}”?',
-      message: 'The list and its checked items will be removed.',
+      title: l10n.deleteListQuestion(list.name),
+      message: l10n.deleteListMessage,
       confirmLabel: l10n.delete,
     );
     if (confirmed != true || !mounted) return;
@@ -643,7 +644,7 @@ class _HouseSettingsScreenState extends ConsumerState<HouseSettingsScreen> {
           hlc: engine.nextHlc(),
         );
     engine.schedulePush();
-    if (mounted) _snack('List deleted.');
+    if (mounted) _snack(l10n.listDeleted);
   }
 
   // ───────── stores ─────────
@@ -706,7 +707,7 @@ class _HouseSettingsScreenState extends ConsumerState<HouseSettingsScreen> {
   Future<void> _createStore(List<Store> stores) async {
     final l10n = AppLocalizations.of(context);
     if (stores.length >= 10) {
-      _snack('A house can have at most 10 stores.', error: true);
+      _snack(l10n.maxStores, error: true);
       return;
     }
     final name = await _askText(
@@ -725,7 +726,7 @@ class _HouseSettingsScreenState extends ConsumerState<HouseSettingsScreen> {
           sectionOrder: List<String>.from(kAisleIds),
         );
     engine.schedulePush();
-    if (mounted) _snack('Store added.');
+    if (mounted) _snack(l10n.storeAdded);
   }
 
   Future<void> _renameStore(Store store) async {
@@ -748,14 +749,14 @@ class _HouseSettingsScreenState extends ConsumerState<HouseSettingsScreen> {
           sectionOrder: _normalizeOrder(store.sectionOrderJson),
         );
     engine.schedulePush();
-    if (mounted) _snack('Store renamed.');
+    if (mounted) _snack(l10n.storeRenamed);
   }
 
   Future<void> _deleteStore(Store store) async {
     final l10n = AppLocalizations.of(context);
     final confirmed = await _confirm(
-      title: 'Delete ${store.name}?',
-      message: 'Items stay on your lists. Trips already recorded keep their history.',
+      title: l10n.deleteStoreQuestion(store.name),
+      message: l10n.deleteStoreMessage,
       confirmLabel: l10n.delete,
     );
     if (confirmed != true || !mounted) return;
@@ -768,10 +769,11 @@ class _HouseSettingsScreenState extends ConsumerState<HouseSettingsScreen> {
           hlc: engine.nextHlc(),
         );
     engine.schedulePush();
-    if (mounted) _snack('Store deleted.');
+    if (mounted) _snack(l10n.storeDeleted);
   }
 
   Future<void> _reorderStore(Store store, String locale) async {
+    final l10n = AppLocalizations.of(context);
     final current = _normalizeOrder(store.sectionOrderJson);
     final result = await showModalBottomSheet<List<String>>(
       context: context,
@@ -791,7 +793,7 @@ class _HouseSettingsScreenState extends ConsumerState<HouseSettingsScreen> {
           sectionOrder: result,
         );
     engine.schedulePush();
-    if (mounted) _snack('Section order saved.');
+    if (mounted) _snack(l10n.sectionOrderSaved);
   }
 
   // ───────── links / export / danger ─────────
@@ -818,6 +820,7 @@ class _HouseSettingsScreenState extends ConsumerState<HouseSettingsScreen> {
           title: Text(l10n.aiSettings),
           subtitle: Text(
             aiStateLabel(
+              l10n,
               house.aiState.isEmpty ? 'no_key' : house.aiState,
               isOwner: isOwner,
             ),
@@ -866,7 +869,7 @@ class _HouseSettingsScreenState extends ConsumerState<HouseSettingsScreen> {
           .exportHouse(widget.houseId, format: format);
       if (!mounted) return;
       if (bytes.isEmpty) {
-        _snack('The export came back empty. Try again.', error: true);
+        _snack(l10n.exportEmpty, error: true);
         return;
       }
       final safeName = house.name
@@ -891,7 +894,7 @@ class _HouseSettingsScreenState extends ConsumerState<HouseSettingsScreen> {
     } on ApiException catch (e) {
       if (!mounted) return;
       if (e.isOffline) {
-        _snack('Exporting needs a connection. ${e.message}', error: true);
+        _snack('${l10n.exportOffline} ${e.message}', error: true);
       } else {
         _snack(e.message, error: true);
       }
@@ -990,10 +993,7 @@ class _HouseSettingsScreenState extends ConsumerState<HouseSettingsScreen> {
     } on ApiException catch (e) {
       if (!mounted) return;
       if (e.isOffline) {
-        _snack(
-          'Deleting a house needs a connection. ${e.message}',
-          error: true,
-        );
+        _snack('${l10n.deleteHouseOffline} ${e.message}', error: true);
       } else {
         _snack(e.message, error: true);
       }
@@ -1030,8 +1030,7 @@ class _HouseSettingsScreenState extends ConsumerState<HouseSettingsScreen> {
     final l10n = AppLocalizations.of(context);
     final confirmed = await _confirm(
       title: l10n.leaveHouse,
-      message:
-          'Leave ${house.name}? Your account stays active and you can export your data first.',
+      message: l10n.leaveHouseConfirm(house.name),
       confirmLabel: l10n.leaveHouse,
     );
     if (confirmed != true || !mounted) return;
@@ -1049,7 +1048,7 @@ class _HouseSettingsScreenState extends ConsumerState<HouseSettingsScreen> {
     } on ApiException catch (e) {
       if (!mounted) return;
       if (e.isOffline) {
-        _snack('Leaving a house needs a connection. ${e.message}', error: true);
+        _snack('${l10n.leaveOffline} ${e.message}', error: true);
       } else {
         _snack(e.message, error: true);
       }
@@ -1284,12 +1283,14 @@ class _CountryPickerSheetState extends State<_CountryPickerSheet> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final locale = Localizations.localeOf(context).languageCode;
     final query = _query.trim().toLowerCase();
     final filtered = widget.countries
         .where(
           (c) =>
               query.isEmpty ||
               c.name.toLowerCase().contains(query) ||
+              (c.nameAr?.toLowerCase().contains(query) ?? false) ||
               c.iso2.toLowerCase() == query ||
               c.currency.toLowerCase().contains(query),
         )
@@ -1322,7 +1323,7 @@ class _CountryPickerSheetState extends State<_CountryPickerSheet> {
                     country.flag,
                     style: const TextStyle(fontSize: 22),
                   ),
-                  title: Text(country.name),
+                  title: Text(country.displayName(locale)),
                   subtitle: Text('${country.currency} · ${country.timezone}'),
                   trailing: active ? const Icon(Icons.check) : null,
                   selected: active,

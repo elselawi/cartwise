@@ -215,6 +215,7 @@ class CountryOption {
   const CountryOption({
     required this.iso2,
     required this.name,
+    this.nameAr,
     required this.currency,
     required this.currencyExp,
     required this.languages,
@@ -225,6 +226,7 @@ class CountryOption {
 
   final String iso2;
   final String name;
+  final String? nameAr;
   final String currency;
   final int currencyExp;
   final List<String> languages;
@@ -232,9 +234,15 @@ class CountryOption {
   final String flag;
   final String priceTier;
 
+  String displayName(String locale) =>
+      locale.startsWith('ar') && nameAr != null && nameAr!.isNotEmpty
+      ? nameAr!
+      : name;
+
   factory CountryOption.fromJson(Map<String, dynamic> json) => CountryOption(
     iso2: json['iso2'] as String,
     name: json['name'] as String,
+    nameAr: json['nameAr'] as String?,
     currency: json['currency'] as String,
     currencyExp: (json['currencyExp'] as num?)?.toInt() ?? 2,
     languages: ((json['languages'] as List?) ?? const ['en']).cast<String>(),

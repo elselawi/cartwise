@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart' show HapticFeedback;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
@@ -11,9 +10,12 @@ import '../../core/breakpoints.dart';
 import '../../core/db/database.dart';
 import '../../core/db/database_mutations.dart';
 import '../../core/format.dart';
+import '../../core/haptics.dart';
 import '../../core/pricing.dart';
 import '../../core/providers.dart';
+import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
+import '../../widgets/brand_widgets.dart';
 import '../item/item_sheet.dart';
 import 'shopping_logic.dart';
 import 'shopping_start_view.dart';
@@ -52,9 +54,6 @@ class _ShoppingScreenState extends ConsumerState<ShoppingScreen> {
     unawaited(_setWakelock(false));
     super.dispose();
   }
-
-  bool get _hapticsEnabled =>
-      ref.read(localSettingsProvider).value?.haptics ?? true;
 
   Future<void> _setWakelock(bool enable) async {
     if (_wakelockOn == enable) return;
@@ -193,6 +192,7 @@ class _ShoppingScreenState extends ConsumerState<ShoppingScreen> {
     final wideRows = breakpoint != Breakpoint.compact;
 
     return Scaffold(
+      backgroundColor: Colors.transparent,
       appBar: AppBar(
         leading: IconButton(
           tooltip: l10n.close,
@@ -223,33 +223,64 @@ class _ShoppingScreenState extends ConsumerState<ShoppingScreen> {
           const SizedBox(width: 4),
         ],
         bottom: PreferredSize(
-          preferredSize: const Size.fromHeight(30),
+          preferredSize: const Size.fromHeight(48),
           child: Padding(
-            padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 16, 8),
+            padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 16, 10),
             child: Row(
               children: [
-                Text(
-                  '$checkedCount/${items.length}',
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w700,
-                    fontSize: 12,
+                Container(
+                  width: 40,
+                  height: 40,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: scheme.primaryContainer,
+                    shape: BoxShape.circle,
                   ),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(4),
-                    child: LinearProgressIndicator(
-                      value: progress,
-                      minHeight: 6,
+                  child: Text(
+                    '${(progress * 100).round()}%',
+                    style: TextStyle(
+                      fontWeight: FontWeight.w800,
+                      fontSize: 10,
+                      color: scheme.primary,
                     ),
                   ),
                 ),
-                if (offline)
-                  const Padding(
-                    padding: EdgeInsetsDirectional.only(start: 8),
-                    child: OfflineChip(),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Row(
+                        children: [
+                          Text(
+                            '$checkedCount/${items.length}',
+                            style: const TextStyle(
+                              fontWeight: FontWeight.w800,
+                              fontSize: 11,
+                            ),
+                          ),
+                          const Spacer(),
+                          if (offline) const OfflineChip(),
+                        ],
+                      ),
+                      const SizedBox(height: 4),
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(999),
+                        child: TweenAnimationBuilder<double>(
+                          tween: Tween(begin: 0, end: progress),
+                          duration: const Duration(milliseconds: 550),
+                          curve: Curves.easeOutCubic,
+                          builder: (context, value, _) =>
+                              LinearProgressIndicator(
+                                value: value,
+                                minHeight: 7,
+                              ),
+                        ),
+                      ),
+                    ],
                   ),
+                ),
               ],
             ),
           ),
@@ -295,10 +326,17 @@ class _ShoppingScreenState extends ConsumerState<ShoppingScreen> {
               children: [
                 if (showRail)
                   Container(
-                    width: 232,
-                    color: scheme.surfaceContainerLowest,
+                    width: 244,
+                    decoration: BoxDecoration(
+                      color: scheme.surface.withValues(alpha: 0.55),
+                      border: BorderDirectional(
+                        end: BorderSide(
+                          color: scheme.outlineVariant.withValues(alpha: 0.4),
+                        ),
+                      ),
+                    ),
                     child: ListView(
-                      padding: const EdgeInsets.symmetric(vertical: 8),
+                      padding: const EdgeInsets.symmetric(vertical: 10),
                       children: [
                         SectionRailTile(
                           aisleId: kAllSections,
@@ -439,19 +477,10 @@ class _ShoppingScreenState extends ConsumerState<ShoppingScreen> {
       return Center(
         child: Padding(
           padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Text('🛒', style: TextStyle(fontSize: 44)),
-              const SizedBox(height: 8),
-              Text(
-                l10n.noItemsLeft,
-                style: Theme.of(context).textTheme.titleMedium
-                    ?.copyWith(fontWeight: FontWeight.w700),
-              ),
-              const SizedBox(height: 4),
-              Text(l10n.missingTrayHint, textAlign: TextAlign.center),
-            ],
+          child: BrandEmptyState(
+            emoji: '🧺',
+            title: l10n.noItemsLeft,
+            body: l10n.missingTrayHint,
           ),
         ),
       );
@@ -655,8 +684,15 @@ class _ShoppingScreenState extends ConsumerState<ShoppingScreen> {
   }) {
     final scheme = Theme.of(context).colorScheme;
     return Container(
-      width: 340,
-      color: scheme.surfaceContainerLowest,
+      width: 344,
+      decoration: BoxDecoration(
+        color: scheme.surfaceContainerLow.withValues(alpha: 0.82),
+        border: BorderDirectional(
+          start: BorderSide(
+            color: scheme.outlineVariant.withValues(alpha: 0.4),
+          ),
+        ),
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -739,7 +775,6 @@ class _ShoppingScreenState extends ConsumerState<ShoppingScreen> {
     required bool allActual,
     required List<String> order,
   }) {
-    final scheme = Theme.of(context).colorScheme;
     final budget = trip.budgetMinor;
     final line = <String>[
       '${l10n.inCart} ${moneyText(house, inCart, approximate: !allActual)}',
@@ -755,15 +790,20 @@ class _ShoppingScreenState extends ConsumerState<ShoppingScreen> {
         Text(
           line,
           style: TextStyle(
-            fontWeight: FontWeight.w700,
-            fontSize: 14,
-            color: left != null && left < 0 ? scheme.error : scheme.onSurface,
+            fontWeight: FontWeight.w800,
+            fontSize: 15,
+            color: left != null && left < 0
+                ? const Color(0xFFFFC4B8)
+                : Colors.white,
           ),
         ),
         if (unpriced > 0)
           Text(
             l10n.itemsUnpriced(unpriced),
-            style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant),
+            style: TextStyle(
+              fontSize: 11,
+              color: Colors.white.withValues(alpha: 0.6),
+            ),
           ),
       ],
     );
@@ -772,47 +812,68 @@ class _ShoppingScreenState extends ConsumerState<ShoppingScreen> {
       children: [
         if (budget != null)
           OutlinedButton(
+            style: OutlinedButton.styleFrom(
+              foregroundColor: AppColors.lime,
+              side: BorderSide(color: Colors.white.withValues(alpha: 0.22)),
+              minimumSize: const Size(0, 46),
+            ),
             onPressed: () => _openFit(house, shopItems, budget),
             child: Text(l10n.fit),
           ),
         if (budget != null) const SizedBox(width: 8),
         FilledButton(
-          onPressed: () => _openFinish(house, trip, allItems, order),
+          style: FilledButton.styleFrom(
+            backgroundColor: AppColors.lime,
+            foregroundColor: AppColors.forest,
+            minimumSize: const Size(0, 46),
+            padding: const EdgeInsets.symmetric(horizontal: 17),
+          ),
+          onPressed: () {
+            AppHaptics.tap();
+            _openFinish(house, trip, allItems, order);
+          },
           child: Text(l10n.finish),
         ),
       ],
     );
-    return Material(
-      elevation: 8,
-      color: scheme.surface,
-      child: SafeArea(
-        top: false,
-        child: Padding(
-          padding: const EdgeInsetsDirectional.fromSTEB(16, 10, 16, 10),
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              if (constraints.maxWidth < 420) {
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  mainAxisSize: MainAxisSize.min,
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(24),
+        child: Container(
+          padding: const EdgeInsetsDirectional.fromSTEB(15, 11, 10, 11),
+          decoration: BoxDecoration(
+            gradient: AppGradients.hero,
+            borderRadius: BorderRadius.circular(24),
+            boxShadow: AppShadows.soft(Theme.of(context).brightness),
+          ),
+          child: SafeArea(
+            top: false,
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                if (constraints.maxWidth < 430) {
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      totals,
+                      const SizedBox(height: 8),
+                      Align(
+                        alignment: AlignmentDirectional.centerEnd,
+                        child: actions,
+                      ),
+                    ],
+                  );
+                }
+                return Row(
                   children: [
-                    totals,
-                    const SizedBox(height: 8),
-                    Align(
-                      alignment: AlignmentDirectional.centerEnd,
-                      child: actions,
-                    ),
+                    Expanded(child: totals),
+                    const SizedBox(width: 12),
+                    actions,
                   ],
                 );
-              }
-              return Row(
-                children: [
-                  Expanded(child: totals),
-                  const SizedBox(width: 12),
-                  actions,
-                ],
-              );
-            },
+              },
+            ),
           ),
         ),
       ),
@@ -902,6 +963,7 @@ class _ShoppingScreenState extends ConsumerState<ShoppingScreen> {
   // ─────────────────────────── actions ───────────────────────────
 
   void _select(String aisle) {
+    AppHaptics.select();
     setState(() {
       _activeAisle = aisle;
       _autoSelect = false;
@@ -915,7 +977,7 @@ class _ShoppingScreenState extends ConsumerState<ShoppingScreen> {
     await _setStatus(item, checking ? 'checked' : 'open');
     if (!mounted) return;
     if (!checking) return;
-    if (_hapticsEnabled) HapticFeedback.lightImpact();
+    AppHaptics.success();
     _showSnack(
       '${item.name} · ${l10n.bought}',
       actionLabel: l10n.undo,
@@ -928,7 +990,7 @@ class _ShoppingScreenState extends ConsumerState<ShoppingScreen> {
     final l10n = AppLocalizations.of(context);
     await _setStatus(item, 'not_found');
     if (!mounted) return;
-    if (_hapticsEnabled) HapticFeedback.mediumImpact();
+    AppHaptics.warning();
     _showSnack(
       '${item.name} · ${l10n.notFound}',
       actionLabel: l10n.undo,
@@ -1078,7 +1140,7 @@ class _ShoppingScreenState extends ConsumerState<ShoppingScreen> {
         );
         _showSnack(
           '${l10n.deferItems(plan.deferred.length, moneyText(house, plan.deferredTotalMinor, approximate: true))} — '
-          'they stay on your list.',
+          '${l10n.stayOnList}',
           actionLabel: l10n.undo,
           onAction: () => setState(() => _deferredIds.clear()),
         );
@@ -1179,6 +1241,7 @@ class _ShoppingScreenState extends ConsumerState<ShoppingScreen> {
   }
 
   void _diffNewItems(List<Item> items) {
+    final l10n = AppLocalizations.of(context);
     if (!_knownInitialized) {
       _knownItemIds.addAll(items.map((item) => item.id));
       _knownInitialized = true;
@@ -1208,8 +1271,8 @@ class _ShoppingScreenState extends ConsumerState<ShoppingScreen> {
         SnackBar(
           content: Text(
             fresh.length == 1
-                ? '$names added'
-                : '${fresh.length} items added: $names',
+                ? l10n.itemAdded(names)
+                : l10n.itemsAdded(fresh.length, names),
           ),
           duration: const Duration(seconds: 3),
         ),

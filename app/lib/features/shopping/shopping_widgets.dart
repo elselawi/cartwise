@@ -87,7 +87,11 @@ class ShoppingItemRow extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final scheme = Theme.of(context).colorScheme;
     final checked = item.status == 'checked';
-    final quantity = quantityText(item.quantity, item.unit);
+    final quantity = quantityText(
+      item.quantity,
+      item.unit,
+      locale: localeFor(house),
+    );
     final estimate = item.lineTypMinor;
     final paid = item.pricePaidMinor;
 
@@ -106,7 +110,7 @@ class ShoppingItemRow extends StatelessWidget {
       item.name,
       if (quantity.isNotEmpty) quantity,
       if (item.mustBuy) l10n.mustBuy,
-      checked ? 'checked' : 'not checked',
+      checked ? l10n.checkedLabel : l10n.notChecked,
     ].join(', ');
 
     return Semantics(
@@ -116,20 +120,30 @@ class ShoppingItemRow extends StatelessWidget {
       child: Opacity(
         opacity: checked ? 0.55 : 1,
         child: Material(
-          color: scheme.surfaceContainerLow,
-          borderRadius: BorderRadius.circular(16),
+          color: checked
+              ? scheme.primaryContainer.withValues(alpha: 0.35)
+              : scheme.surfaceContainerLow,
+          borderRadius: BorderRadius.circular(22),
           child: InkWell(
             onTap: onToggle,
             onLongPress: onLongPress,
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(22),
             child: Container(
-              constraints: const BoxConstraints(minHeight: 72),
-              padding: const EdgeInsetsDirectional.fromSTEB(10, 8, 12, 8),
+              constraints: const BoxConstraints(minHeight: 80),
+              padding: const EdgeInsetsDirectional.fromSTEB(10, 8, 10, 8),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(22),
+                border: Border.all(
+                  color: checked
+                      ? scheme.primary.withValues(alpha: 0.25)
+                      : scheme.outlineVariant.withValues(alpha: 0.5),
+                ),
+              ),
               child: Row(
                 children: [
                   AisleAvatar(
                     aisleId: item.aisleId,
-                    size: 50,
+                    size: 58,
                     photoUrl: imageUrlFor(house, item.photoKey, apiOrigin),
                   ),
                   const SizedBox(width: 12),
@@ -146,8 +160,9 @@ class ShoppingItemRow extends StatelessWidget {
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
-                                  fontWeight: FontWeight.w600,
-                                  fontSize: 16,
+                                  fontWeight: FontWeight.w700,
+                                  fontSize: 16.5,
+                                  letterSpacing: -0.2,
                                   decoration: checked
                                       ? TextDecoration.lineThrough
                                       : null,
@@ -278,20 +293,26 @@ class _CheckTarget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    return Container(
-      width: 30,
-      height: 30,
+    return AnimatedContainer(
+      duration: AppMotion.base,
+      curve: AppMotion.spring,
+      width: 38,
+      height: 38,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         color: checked ? scheme.primary : Colors.transparent,
         border: Border.all(
-          color: checked ? scheme.primary : scheme.outline,
-          width: 2,
+          color: checked ? scheme.primary : scheme.outlineVariant,
+          width: 1.8,
         ),
+        boxShadow: checked ? AppShadows.glow(scheme.primary) : null,
       ),
-      child: checked
-          ? Icon(Icons.check, size: 19, color: scheme.onPrimary)
-          : null,
+      child: AnimatedScale(
+        scale: checked ? 1 : 0.4,
+        duration: AppMotion.base,
+        curve: AppMotion.spring,
+        child: Icon(Icons.check_rounded, size: 23, color: scheme.onPrimary),
+      ),
     );
   }
 }
@@ -322,81 +343,131 @@ class SectionChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final l10n = AppLocalizations.of(context);
+    final locale = Localizations.localeOf(context).languageCode == 'ar'
+        ? 'ar'
+        : 'en';
     final finished = remaining == 0 && label == null;
     final background = selected
-        ? scheme.primaryContainer
+        ? AppGradients.hero
         : pulse
-        ? scheme.tertiaryContainer
-        : scheme.surfaceContainerHigh;
+        ? AppGradients.citrusPop
+        : null;
+    final foreground = selected ? Colors.white : scheme.onSurface;
     final text = label ?? (finished ? '✓' : '$remaining');
     final semantics = label != null
-        ? '$label, $remaining'
+        ? '$label, ${l10n.itemsCount(remaining)}'
         : (finished
-              ? '${aisleName(aisleId, 'en')}, ${l10n.done}'
-              : '${aisleName(aisleId, 'en')}, $remaining');
+              ? '${aisleName(aisleId, locale)}, ${l10n.done}'
+              : '${aisleName(aisleId, locale)}, ${l10n.itemsCount(remaining)}');
     return Semantics(
       button: true,
       selected: selected,
       label: semantics,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 250),
-        decoration: BoxDecoration(
-          color: background,
-          borderRadius: BorderRadius.circular(20),
-          border: selected
-              ? Border.all(color: scheme.primary, width: 1.5)
-              : null,
-        ),
-        child: Material(
-          color: Colors.transparent,
-          child: InkWell(
-            borderRadius: BorderRadius.circular(20),
-            onTap: onTap,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    emoji ?? aisleEmoji(aisleId),
-                    style: const TextStyle(fontSize: 17),
-                  ),
-                  const SizedBox(width: 6),
-                  if (label == null && finished)
-                    Text(
-                      text,
-                      style: TextStyle(
-                        fontWeight: FontWeight.w700,
-                        fontSize: 14,
-                        color: scheme.onSurfaceVariant,
+      child: AnimatedScale(
+        scale: selected ? 1.02 : 1,
+        duration: AppMotion.fast,
+        child: AnimatedContainer(
+          duration: AppMotion.base,
+          curve: AppMotion.gentle,
+          decoration: BoxDecoration(
+            gradient: background,
+            color: background == null
+                ? (finished
+                      ? scheme.surfaceContainerLow.withValues(alpha: 0.55)
+                      : scheme.surfaceContainerHigh.withValues(alpha: 0.7))
+                : null,
+            borderRadius: BorderRadius.circular(999),
+            border: Border.all(
+              color: selected
+                  ? Colors.transparent
+                  : scheme.outlineVariant.withValues(alpha: 0.55),
+            ),
+            boxShadow: selected
+                ? AppShadows.soft(Theme.of(context).brightness)
+                : null,
+          ),
+          child: Material(
+            color: Colors.transparent,
+            child: InkWell(
+              borderRadius: BorderRadius.circular(999),
+              onTap: onTap,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 11,
+                  vertical: 7,
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      width: 32,
+                      height: 32,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: selected
+                            ? Colors.white.withValues(alpha: 0.16)
+                            : scheme.surfaceContainerLow,
+                        shape: BoxShape.circle,
                       ),
-                    )
-                  else ...[
-                    if (label != null)
-                      Text(
-                        text,
-                        style: const TextStyle(
-                          fontWeight: FontWeight.w600,
-                          fontSize: 14,
-                        ),
-                      ),
-                    if (label != null) const SizedBox(width: 6),
-                    Text(
-                      '$remaining',
-                      style: TextStyle(
-                        fontWeight: FontWeight.w700,
-                        fontSize: 14,
-                        color: remaining == 0
-                            ? scheme.onSurfaceVariant
-                            : scheme.onSurface,
+                      child: Text(
+                        emoji ?? aisleEmoji(aisleId),
+                        style: const TextStyle(fontSize: 16),
                       ),
                     ),
+                    const SizedBox(width: 7),
+                    if (label == null && finished)
+                      Text(
+                        text,
+                        style: TextStyle(
+                          fontWeight: FontWeight.w800,
+                          fontSize: 13,
+                          color: selected
+                              ? Colors.white
+                              : scheme.onSurfaceVariant,
+                        ),
+                      )
+                    else ...[
+                      if (label != null)
+                        Text(
+                          text,
+                          style: TextStyle(
+                            fontWeight: FontWeight.w600,
+                            fontSize: 13,
+                            color: foreground,
+                          ),
+                        ),
+                      if (label != null) const SizedBox(width: 5),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 7,
+                          vertical: 2,
+                        ),
+                        decoration: BoxDecoration(
+                          color: selected
+                              ? Colors.white.withValues(alpha: 0.18)
+                              : scheme.surfaceContainerLow,
+                          borderRadius: BorderRadius.circular(999),
+                        ),
+                        child: Text(
+                          '$remaining',
+                          style: TextStyle(
+                            fontWeight: FontWeight.w800,
+                            fontSize: 11,
+                            color: selected
+                                ? Colors.white
+                                : (remaining == 0
+                                      ? scheme.onSurfaceVariant
+                                      : scheme.onSurface),
+                          ),
+                        ),
+                      ),
+                    ],
+                    if (claimant != null) ...[
+                      const SizedBox(width: 7),
+                      MemberDot(member: claimant, radius: 10),
+                    ],
                   ],
-                  if (claimant != null) ...[
-                    const SizedBox(width: 8),
-                    MemberDot(member: claimant, radius: 9),
-                  ],
-                ],
+                ),
               ),
             ),
           ),
@@ -517,69 +588,92 @@ class SectionHeaderBar extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final l10n = AppLocalizations.of(context);
     final claim = claimant;
+    final tint = aisleTint(aisleId);
     final subtitle = <String>[
-      remaining == 0
-          ? '✓ ${l10n.done}'
-          : '$remaining ${l10n.left.toLowerCase()}',
+      remaining == 0 ? '✓ ${l10n.done}' : '${l10n.left} $remaining',
       if (totalMinor > 0) moneyText(house, totalMinor, approximate: true),
       if (claim != null)
-        claimedByMe
-            ? "You're on this section"
-            : l10n.claimedBy(claim.displayName),
+        claimedByMe ? l10n.youOnSection : l10n.claimedBy(claim.displayName),
     ].join(' · ');
 
-    return Material(
-      color: scheme.surfaceContainerHigh.withValues(alpha: 0.5),
-      borderRadius: BorderRadius.circular(14),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(14),
-        onTap: onClaim,
-        child: Padding(
-          padding: const EdgeInsetsDirectional.fromSTEB(12, 8, 8, 8),
-          child: Row(
-            children: [
-              Text(aisleEmoji(aisleId), style: const TextStyle(fontSize: 24)),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      aisleName(aisleId, locale),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontWeight: FontWeight.w700,
-                        fontSize: 16,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      subtitle,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: scheme.onSurfaceVariant,
-                      ),
-                    ),
-                  ],
+    return Container(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [tint.withValues(alpha: 0.15), scheme.surfaceContainerLow],
+        ),
+        borderRadius: BorderRadius.circular(AppRadii.lg),
+        border: Border.all(color: tint.withValues(alpha: 0.18)),
+      ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(AppRadii.lg),
+          onTap: onClaim,
+          child: Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(12, 10, 8, 10),
+            child: Row(
+              children: [
+                Container(
+                  width: 46,
+                  height: 46,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: tint.withValues(alpha: 0.22),
+                    borderRadius: BorderRadius.circular(15),
+                  ),
+                  child: Text(
+                    aisleEmoji(aisleId),
+                    style: const TextStyle(fontSize: 23),
+                  ),
                 ),
-              ),
-              const SizedBox(width: 6),
-              if (claim != null) MemberDot(member: claim, radius: 12),
-              IconButton(
-                tooltip: claimedByMe ? l10n.releaseSection : l10n.illTakeThis,
-                onPressed: onClaim,
-                icon: Icon(
-                  claimedByMe
-                      ? Icons.person_remove_outlined
-                      : Icons.person_add_alt_1_outlined,
-                  size: 20,
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        aisleName(aisleId, locale),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        subtitle,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: scheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-            ],
+                if (claim != null) MemberDot(member: claim, radius: 13),
+                IconButton(
+                  tooltip: claimedByMe ? l10n.releaseSection : l10n.illTakeThis,
+                  onPressed: onClaim,
+                  style: IconButton.styleFrom(
+                    backgroundColor: claimedByMe
+                        ? scheme.primary
+                        : Colors.white.withValues(alpha: 0.45),
+                    foregroundColor: claimedByMe
+                        ? scheme.onPrimary
+                        : scheme.onSurface,
+                  ),
+                  icon: Icon(
+                    claimedByMe
+                        ? Icons.person_remove_outlined
+                        : Icons.person_add_alt_1_outlined,
+                    size: 19,
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -649,13 +743,17 @@ class MissingTrayView extends StatelessWidget {
       itemCount: items.length,
       itemBuilder: (context, index) {
         final item = items[index];
-        final quantity = quantityText(item.quantity, item.unit);
+        final quantity = quantityText(
+          item.quantity,
+          item.unit,
+          locale: localeFor(house),
+        );
         return Container(
           margin: const EdgeInsets.only(bottom: 10),
           decoration: BoxDecoration(
-            color: _amber.withValues(alpha: 0.08),
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: _amber.withValues(alpha: 0.3)),
+            gradient: AppGradients.citrusPop,
+            borderRadius: BorderRadius.circular(AppRadii.md),
+            boxShadow: AppShadows.soft(Theme.of(context).brightness),
           ),
           padding: const EdgeInsetsDirectional.fromSTEB(12, 6, 6, 10),
           child: Column(
@@ -723,6 +821,7 @@ Future<void> showShelfPriceSheet(
 }) {
   return showModalBottomSheet<void>(
     context: context,
+    useRootNavigator: true,
     isScrollControlled: true,
     useSafeArea: true,
     constraints: BoxConstraints(
@@ -902,6 +1001,7 @@ Future<void> showClaimSheet(
 }) {
   return showModalBottomSheet<void>(
     context: context,
+    useRootNavigator: true,
     useSafeArea: true,
     constraints: BoxConstraints(
       maxWidth: 520,
@@ -997,6 +1097,7 @@ Future<void> showFitSheet(
 }) {
   return showModalBottomSheet<void>(
     context: context,
+    useRootNavigator: true,
     isScrollControlled: true,
     useSafeArea: true,
     constraints: BoxConstraints(
@@ -1147,6 +1248,7 @@ Future<void> showFinishSheet(
 }) {
   return showModalBottomSheet<void>(
     context: context,
+    useRootNavigator: true,
     isScrollControlled: true,
     useSafeArea: true,
     constraints: BoxConstraints(
@@ -1298,7 +1400,8 @@ class _FinishSheetState extends State<_FinishSheet> {
                 ),
                 for (final aisle in aisles)
                   _SummaryRow(
-                    label: '${aisleEmoji(aisle)} ${aisleName(aisle, 'en')}',
+                    label:
+                        '${aisleEmoji(aisle)} ${aisleName(aisle, widget.house.language == 'ar' ? 'ar' : 'en')}',
                     value: moneyText(widget.house, byAisle[aisle]),
                     dense: true,
                   ),
@@ -1387,6 +1490,7 @@ Future<void> showSubstitutesSheet(
 }) {
   return showModalBottomSheet<void>(
     context: context,
+    useRootNavigator: true,
     isScrollControlled: true,
     useSafeArea: true,
     constraints: BoxConstraints(
@@ -1436,6 +1540,7 @@ class _SubstitutesSheetState extends ConsumerState<_SubstitutesSheet> {
   }
 
   Future<void> _add(Map<String, dynamic> option) async {
+    final l10n = AppLocalizations.of(context);
     if (_adding || widget.listId.isEmpty) return;
     setState(() => _adding = true);
     final name = (option['displayName'] ?? option['nameEn'] ?? '')
@@ -1458,11 +1563,11 @@ class _SubstitutesSheetState extends ConsumerState<_SubstitutesSheet> {
           createdBy: session?.user?.id ?? '',
           hlc: engine.nextHlc(),
           aisleId: widget.item.aisleId,
-          note: 'for ${widget.item.name}',
+          note: l10n.forItem(widget.item.name),
         );
     engine.schedulePush();
     if (mounted) Navigator.of(context).pop();
-    messenger.showSnackBar(SnackBar(content: Text('$name added to the list')));
+    messenger.showSnackBar(SnackBar(content: Text(l10n.addedToList(name))));
   }
 
   @override
@@ -1573,10 +1678,11 @@ class _PriceRelation extends StatelessWidget {
     final value = relation;
     if (value == null || value.isEmpty) return const SizedBox.shrink();
     final scheme = Theme.of(context).colorScheme;
+    final l10n = AppLocalizations.of(context);
     final (label, color) = switch (value) {
-      'cheaper' => ('cheaper', const Color(0xFF2E7D5B)),
-      'pricier' => ('pricier', scheme.error),
-      _ => ('similar', scheme.onSurfaceVariant),
+      'cheaper' => (l10n.cheaper, const Color(0xFF2E7D5B)),
+      'pricier' => (l10n.pricier, scheme.error),
+      _ => (l10n.similar, scheme.onSurfaceVariant),
     };
     return Text(
       label,
@@ -1594,6 +1700,7 @@ Future<void> showMissingTraySheet(
 }) {
   return showModalBottomSheet<void>(
     context: context,
+    useRootNavigator: true,
     isScrollControlled: true,
     useSafeArea: true,
     constraints: BoxConstraints(
@@ -1695,7 +1802,7 @@ class _MissingTraySheet extends ConsumerWidget {
               ),
               const SizedBox(height: 8),
               Text(
-                'Missing items are carried to your next trip unless you turn that off when finishing.',
+                l10n.shoppingMissingNote,
                 style: TextStyle(
                   fontSize: 12,
                   color: Theme.of(context).colorScheme.onSurfaceVariant,

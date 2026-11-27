@@ -8,6 +8,7 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 
 import 'core/db/database.dart';
 import 'core/db/seed_loader.dart';
+import 'core/haptics.dart';
 import 'core/providers.dart';
 import 'core/router.dart';
 import 'core/theme.dart';
@@ -50,11 +51,16 @@ class CartwiseApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final settings = ref.watch(localSettingsProvider).value;
+    AppHaptics.enabled = settings?.haptics ?? true;
     final activeHouse = ref.watch(activeHouseIdProvider).value;
     final house = activeHouse == null
         ? null
         : ref.watch(houseProvider(activeHouse)).value;
-    final arabic = house?.language == 'ar';
+    final arabic =
+        house?.language == 'ar' ||
+        (house == null &&
+            WidgetsBinding.instance.platformDispatcher.locale.languageCode ==
+                'ar');
     final locale = arabic ? const Locale('ar') : const Locale('en');
     final router = ref.watch(routerProvider);
     return MaterialApp.router(

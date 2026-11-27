@@ -10,7 +10,8 @@
     ],
     "timezone": "Europe/Andorra",
     "flag": "🇦🇩",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "أندورا"
   },
   {
     "iso2": "AE",
@@ -23,7 +24,8 @@
     ],
     "timezone": "Asia/Dubai",
     "flag": "🇦🇪",
-    "priceTier": "A"
+    "priceTier": "A",
+    "nameAr": "الإمارات"
   },
   {
     "iso2": "AF",
@@ -36,7 +38,8 @@
     ],
     "timezone": "Asia/Kabul",
     "flag": "🇦🇫",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "أفغانستان"
   },
   {
     "iso2": "AG",
@@ -49,7 +52,8 @@
     ],
     "timezone": "America/Puerto_Rico",
     "flag": "🇦🇬",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "أنتيغوا وباربودا"
   },
   {
     "iso2": "AI",
@@ -62,7 +66,8 @@
     ],
     "timezone": "America/Puerto_Rico",
     "flag": "🇦🇮",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "أنغويلا"
   },
   {
     "iso2": "AL",
@@ -75,7 +80,8 @@
     ],
     "timezone": "Europe/Tirane",
     "flag": "🇦🇱",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "ألبانيا"
   },
   {
     "iso2": "AM",
@@ -88,7 +94,8 @@
     ],
     "timezone": "Asia/Yerevan",
     "flag": "🇦🇲",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "أرمينيا"
   },
   {
     "iso2": "AN",
@@ -114,7 +121,8 @@
     ],
     "timezone": "Africa/Lagos",
     "flag": "🇦🇴",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "جمهورية أنغولا"
   },
   {
     "iso2": "AQ",
@@ -127,7 +135,8 @@
     ],
     "timezone": "UTC",
     "flag": "🇦🇶",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "أنتارتيكا"
   },
   {
     "iso2": "AR",
@@ -140,7 +149,8 @@
     ],
     "timezone": "America/Argentina/Buenos_Aires",
     "flag": "🇦🇷",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "الأرجنتين"
   },
   {
     "iso2": "AS",
@@ -153,7 +163,8 @@
     ],
     "timezone": "Pacific/Pago_Pago",
     "flag": "🇦🇸",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "ساموا الأمريكية"
   },
   {
     "iso2": "AT",
@@ -166,7 +177,8 @@
     ],
     "timezone": "Europe/Vienna",
     "flag": "🇦🇹",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "النمسا"
   },
   {
     "iso2": "AU",
@@ -179,7 +191,8 @@
     ],
     "timezone": "Australia/Sydney",
     "flag": "🇦🇺",
-    "priceTier": "A"
+    "priceTier": "A",
+    "nameAr": "أستراليا"
   },
   {
     "iso2": "AW",
@@ -192,7 +205,8 @@
     ],
     "timezone": "America/Puerto_Rico",
     "flag": "🇦🇼",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "أروبا"
   },
   {
     "iso2": "AX",
@@ -205,7 +219,8 @@
     ],
     "timezone": "Europe/Helsinki",
     "flag": "🇦🇽",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "جزر أولاند"
   },
   {
     "iso2": "AZ",
@@ -218,7 +233,8 @@
     ],
     "timezone": "Asia/Baku",
     "flag": "🇦🇿",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "أذربيجان"
   },
   {
     "iso2": "BA",
@@ -231,7 +247,8 @@
     ],
     "timezone": "Europe/Belgrade",
     "flag": "🇧🇦",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "البوسنة والهرسك"
   },
   {
     "iso2": "BB",
@@ -244,7 +261,8 @@
     ],
     "timezone": "America/Barbados",
     "flag": "🇧🇧",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "باربادوس"
   },
   {
     "iso2": "BD",
@@ -257,7 +275,8 @@
     ],
     "timezone": "Asia/Dhaka",
     "flag": "🇧🇩",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "بنغلاديش"
   },
   {
     "iso2": "BE",
@@ -270,7 +289,8 @@
     ],
     "timezone": "Europe/Brussels",
     "flag": "🇧🇪",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "بلجيكا"
   },
   {
     "iso2": "BF",
@@ -283,7 +303,8 @@
     ],
     "timezone": "Africa/Abidjan",
     "flag": "🇧🇫",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "بوركينا فاسو"
   },
   {
     "iso2": "BG",
@@ -296,7 +317,8 @@
     ],
     "timezone": "Europe/Sofia",
     "flag": "🇧🇬",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "بلغاريا"
   },
   {
     "iso2": "BH",
@@ -309,7 +331,8 @@
     ],
     "timezone": "Asia/Bahrain",
     "flag": "🇧🇭",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "البحرين"
   },
   {
     "iso2": "BI",
@@ -322,7 +345,8 @@
     ],
     "timezone": "Africa/Maputo",
     "flag": "🇧🇮",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "بوروندي"
   },
   {
     "iso2": "BJ",
@@ -335,7 +359,8 @@
     ],
     "timezone": "Africa/Lagos",
     "flag": "🇧🇯",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "بنين"
   },
   {
     "iso2": "BL",
@@ -348,7 +373,8 @@
     ],
     "timezone": "America/Puerto_Rico",
     "flag": "🇧🇱",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "سان بارتليمي"
   },
   {
     "iso2": "BM",
@@ -361,7 +387,8 @@
     ],
     "timezone": "Atlantic/Bermuda",
     "flag": "🇧🇲",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "برمودا"
   },
   {
     "iso2": "BN",
@@ -374,7 +401,8 @@
     ],
     "timezone": "Asia/Kuching",
     "flag": "🇧🇳",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "بروناي"
   },
   {
     "iso2": "BO",
@@ -387,7 +415,8 @@
     ],
     "timezone": "America/La_Paz",
     "flag": "🇧🇴",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "بوليفيا"
   },
   {
     "iso2": "BQ",
@@ -400,7 +429,8 @@
     ],
     "timezone": "America/Puerto_Rico",
     "flag": "🇧🇶",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "الجزر الكاريبية الهولندية"
   },
   {
     "iso2": "BR",
@@ -413,7 +443,8 @@
     ],
     "timezone": "America/Sao_Paulo",
     "flag": "🇧🇷",
-    "priceTier": "A"
+    "priceTier": "A",
+    "nameAr": "البرازيل"
   },
   {
     "iso2": "BS",
@@ -426,7 +457,8 @@
     ],
     "timezone": "America/Toronto",
     "flag": "🇧🇸",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "البهاما"
   },
   {
     "iso2": "BT",
@@ -439,7 +471,8 @@
     ],
     "timezone": "Asia/Thimphu",
     "flag": "🇧🇹",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "بوتان"
   },
   {
     "iso2": "BV",
@@ -452,7 +485,8 @@
     ],
     "timezone": "UTC",
     "flag": "🇧🇻",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "جزر بوفيه"
   },
   {
     "iso2": "BW",
@@ -465,7 +499,8 @@
     ],
     "timezone": "Africa/Maputo",
     "flag": "🇧🇼",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "بوتسوانا"
   },
   {
     "iso2": "BY",
@@ -478,7 +513,8 @@
     ],
     "timezone": "Europe/Minsk",
     "flag": "🇧🇾",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "بيلاروسيا"
   },
   {
     "iso2": "BZ",
@@ -491,7 +527,8 @@
     ],
     "timezone": "America/Belize",
     "flag": "🇧🇿",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "بليز"
   },
   {
     "iso2": "CA",
@@ -504,7 +541,8 @@
     ],
     "timezone": "America/Toronto",
     "flag": "🇨🇦",
-    "priceTier": "A"
+    "priceTier": "A",
+    "nameAr": "كندا"
   },
   {
     "iso2": "CC",
@@ -517,7 +555,8 @@
     ],
     "timezone": "Asia/Yangon",
     "flag": "🇨🇨",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "جزر كوكوس"
   },
   {
     "iso2": "CD",
@@ -530,7 +569,8 @@
     ],
     "timezone": "Africa/Lagos",
     "flag": "🇨🇩",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "الكونغو"
   },
   {
     "iso2": "CF",
@@ -543,7 +583,8 @@
     ],
     "timezone": "Africa/Lagos",
     "flag": "🇨🇫",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "جمهورية أفريقيا الوسطى"
   },
   {
     "iso2": "CG",
@@ -556,7 +597,8 @@
     ],
     "timezone": "Africa/Lagos",
     "flag": "🇨🇬",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "جمهورية الكونغو"
   },
   {
     "iso2": "CH",
@@ -569,7 +611,8 @@
     ],
     "timezone": "Europe/Zurich",
     "flag": "🇨🇭",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "سويسرا"
   },
   {
     "iso2": "CI",
@@ -582,7 +625,8 @@
     ],
     "timezone": "Africa/Abidjan",
     "flag": "🇨🇮",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "ساحل العاج"
   },
   {
     "iso2": "CK",
@@ -595,7 +639,8 @@
     ],
     "timezone": "Pacific/Rarotonga",
     "flag": "🇨🇰",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "جزر كوك"
   },
   {
     "iso2": "CL",
@@ -608,7 +653,8 @@
     ],
     "timezone": "America/Santiago",
     "flag": "🇨🇱",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "تشيلي"
   },
   {
     "iso2": "CM",
@@ -621,7 +667,8 @@
     ],
     "timezone": "Africa/Lagos",
     "flag": "🇨🇲",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "الكاميرون"
   },
   {
     "iso2": "CN",
@@ -634,7 +681,8 @@
     ],
     "timezone": "Asia/Shanghai",
     "flag": "🇨🇳",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "الصين"
   },
   {
     "iso2": "CO",
@@ -647,7 +695,8 @@
     ],
     "timezone": "America/Bogota",
     "flag": "🇨🇴",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "كولومبيا"
   },
   {
     "iso2": "CR",
@@ -660,7 +709,8 @@
     ],
     "timezone": "America/Costa_Rica",
     "flag": "🇨🇷",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "كوستاريكا"
   },
   {
     "iso2": "CS",
@@ -686,7 +736,8 @@
     ],
     "timezone": "America/Havana",
     "flag": "🇨🇺",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "كوبا"
   },
   {
     "iso2": "CV",
@@ -699,7 +750,8 @@
     ],
     "timezone": "Atlantic/Cape_Verde",
     "flag": "🇨🇻",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "كابو فيردي"
   },
   {
     "iso2": "CW",
@@ -712,7 +764,8 @@
     ],
     "timezone": "America/Puerto_Rico",
     "flag": "🇨🇼",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "كوراساو"
   },
   {
     "iso2": "CX",
@@ -725,7 +778,8 @@
     ],
     "timezone": "Asia/Bangkok",
     "flag": "🇨🇽",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "جزيرة كريسماس"
   },
   {
     "iso2": "CY",
@@ -738,7 +792,8 @@
     ],
     "timezone": "Asia/Famagusta",
     "flag": "🇨🇾",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "قبرص"
   },
   {
     "iso2": "CZ",
@@ -751,7 +806,8 @@
     ],
     "timezone": "Europe/Prague",
     "flag": "🇨🇿",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "التشيك"
   },
   {
     "iso2": "DE",
@@ -764,7 +820,8 @@
     ],
     "timezone": "Europe/Berlin",
     "flag": "🇩🇪",
-    "priceTier": "A"
+    "priceTier": "A",
+    "nameAr": "ألمانيا"
   },
   {
     "iso2": "DJ",
@@ -777,7 +834,8 @@
     ],
     "timezone": "Africa/Nairobi",
     "flag": "🇩🇯",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "جيبوتي"
   },
   {
     "iso2": "DK",
@@ -790,7 +848,8 @@
     ],
     "timezone": "Europe/Copenhagen",
     "flag": "🇩🇰",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "الدنمارك"
   },
   {
     "iso2": "DM",
@@ -803,7 +862,8 @@
     ],
     "timezone": "America/Puerto_Rico",
     "flag": "🇩🇲",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "دومينيكا"
   },
   {
     "iso2": "DO",
@@ -816,7 +876,8 @@
     ],
     "timezone": "America/Santo_Domingo",
     "flag": "🇩🇴",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "جمهورية الدومينيكان"
   },
   {
     "iso2": "DZ",
@@ -829,7 +890,8 @@
     ],
     "timezone": "Africa/Algiers",
     "flag": "🇩🇿",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "الجزائر"
   },
   {
     "iso2": "EC",
@@ -842,7 +904,8 @@
     ],
     "timezone": "America/Guayaquil",
     "flag": "🇪🇨",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "الإكوادور"
   },
   {
     "iso2": "EE",
@@ -855,7 +918,8 @@
     ],
     "timezone": "Europe/Tallinn",
     "flag": "🇪🇪",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "إستونيا"
   },
   {
     "iso2": "EG",
@@ -868,7 +932,8 @@
     ],
     "timezone": "Africa/Cairo",
     "flag": "🇪🇬",
-    "priceTier": "A"
+    "priceTier": "A",
+    "nameAr": "مصر"
   },
   {
     "iso2": "EH",
@@ -881,7 +946,8 @@
     ],
     "timezone": "Africa/El_Aaiun",
     "flag": "🇪🇭",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "الصحراء الغربية"
   },
   {
     "iso2": "ER",
@@ -894,7 +960,8 @@
     ],
     "timezone": "Africa/Nairobi",
     "flag": "🇪🇷",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "إريتريا"
   },
   {
     "iso2": "ES",
@@ -907,7 +974,8 @@
     ],
     "timezone": "Europe/Madrid",
     "flag": "🇪🇸",
-    "priceTier": "A"
+    "priceTier": "A",
+    "nameAr": "إسبانيا"
   },
   {
     "iso2": "ET",
@@ -920,7 +988,8 @@
     ],
     "timezone": "Africa/Addis_Ababa",
     "flag": "🇪🇹",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "إثيوبيا"
   },
   {
     "iso2": "FI",
@@ -933,7 +1002,8 @@
     ],
     "timezone": "Europe/Helsinki",
     "flag": "🇫🇮",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "فنلندا"
   },
   {
     "iso2": "FJ",
@@ -946,7 +1016,8 @@
     ],
     "timezone": "Pacific/Fiji",
     "flag": "🇫🇯",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "فيجي"
   },
   {
     "iso2": "FK",
@@ -959,7 +1030,8 @@
     ],
     "timezone": "Atlantic/Stanley",
     "flag": "🇫🇰",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "جزر فوكلاند"
   },
   {
     "iso2": "FM",
@@ -972,7 +1044,8 @@
     ],
     "timezone": "Pacific/Guadalcanal",
     "flag": "🇫🇲",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "ميكرونيسيا"
   },
   {
     "iso2": "FO",
@@ -985,7 +1058,8 @@
     ],
     "timezone": "Atlantic/Faroe",
     "flag": "🇫🇴",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "جزر فارو"
   },
   {
     "iso2": "FR",
@@ -998,7 +1072,8 @@
     ],
     "timezone": "Europe/Paris",
     "flag": "🇫🇷",
-    "priceTier": "A"
+    "priceTier": "A",
+    "nameAr": "فرنسا"
   },
   {
     "iso2": "GA",
@@ -1011,7 +1086,8 @@
     ],
     "timezone": "Africa/Lagos",
     "flag": "🇬🇦",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "الغابون"
   },
   {
     "iso2": "GB",
@@ -1024,7 +1100,8 @@
     ],
     "timezone": "Europe/London",
     "flag": "🇬🇧",
-    "priceTier": "A"
+    "priceTier": "A",
+    "nameAr": "المملكة المتحدة"
   },
   {
     "iso2": "GD",
@@ -1037,7 +1114,8 @@
     ],
     "timezone": "America/Puerto_Rico",
     "flag": "🇬🇩",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "غرينادا"
   },
   {
     "iso2": "GE",
@@ -1050,7 +1128,8 @@
     ],
     "timezone": "Asia/Tbilisi",
     "flag": "🇬🇪",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "جورجيا"
   },
   {
     "iso2": "GF",
@@ -1063,7 +1142,8 @@
     ],
     "timezone": "America/Cayenne",
     "flag": "🇬🇫",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "غويانا"
   },
   {
     "iso2": "GG",
@@ -1076,7 +1156,8 @@
     ],
     "timezone": "Europe/London",
     "flag": "🇬🇬",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "غيرنزي"
   },
   {
     "iso2": "GH",
@@ -1089,7 +1170,8 @@
     ],
     "timezone": "Africa/Accra",
     "flag": "🇬🇭",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "غانا"
   },
   {
     "iso2": "GI",
@@ -1102,7 +1184,8 @@
     ],
     "timezone": "Europe/Gibraltar",
     "flag": "🇬🇮",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "جبل طارق"
   },
   {
     "iso2": "GL",
@@ -1115,7 +1198,8 @@
     ],
     "timezone": "America/Danmarkshavn",
     "flag": "🇬🇱",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "جرينلاند"
   },
   {
     "iso2": "GM",
@@ -1128,7 +1212,8 @@
     ],
     "timezone": "Africa/Abidjan",
     "flag": "🇬🇲",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "غامبيا"
   },
   {
     "iso2": "GN",
@@ -1141,7 +1226,8 @@
     ],
     "timezone": "Africa/Abidjan",
     "flag": "🇬🇳",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "غينيا"
   },
   {
     "iso2": "GP",
@@ -1154,7 +1240,8 @@
     ],
     "timezone": "America/Puerto_Rico",
     "flag": "🇬🇵",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "غوادلوب"
   },
   {
     "iso2": "GQ",
@@ -1167,7 +1254,8 @@
     ],
     "timezone": "Africa/Lagos",
     "flag": "🇬🇶",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "غينيا الاستوائية"
   },
   {
     "iso2": "GR",
@@ -1180,7 +1268,8 @@
     ],
     "timezone": "Europe/Athens",
     "flag": "🇬🇷",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "اليونان"
   },
   {
     "iso2": "GS",
@@ -1193,7 +1282,8 @@
     ],
     "timezone": "Atlantic/South_Georgia",
     "flag": "🇬🇸",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "جورجيا الجنوبية"
   },
   {
     "iso2": "GT",
@@ -1206,7 +1296,8 @@
     ],
     "timezone": "America/Guatemala",
     "flag": "🇬🇹",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "غواتيمالا"
   },
   {
     "iso2": "GU",
@@ -1219,7 +1310,8 @@
     ],
     "timezone": "Pacific/Guam",
     "flag": "🇬🇺",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "غوام"
   },
   {
     "iso2": "GW",
@@ -1232,7 +1324,8 @@
     ],
     "timezone": "Africa/Bissau",
     "flag": "🇬🇼",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "غينيا بيساو"
   },
   {
     "iso2": "GY",
@@ -1245,7 +1338,8 @@
     ],
     "timezone": "America/Guyana",
     "flag": "🇬🇾",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "غيانا"
   },
   {
     "iso2": "HK",
@@ -1258,7 +1352,8 @@
     ],
     "timezone": "Asia/Hong_Kong",
     "flag": "🇭🇰",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "هونغ كونغ"
   },
   {
     "iso2": "HM",
@@ -1271,7 +1366,8 @@
     ],
     "timezone": "UTC",
     "flag": "🇭🇲",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "جزيرة هيرد وجزر ماكدونالد"
   },
   {
     "iso2": "HN",
@@ -1284,7 +1380,8 @@
     ],
     "timezone": "America/Tegucigalpa",
     "flag": "🇭🇳",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "هندوراس"
   },
   {
     "iso2": "HR",
@@ -1297,7 +1394,8 @@
     ],
     "timezone": "Europe/Zagreb",
     "flag": "🇭🇷",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "كرواتيا"
   },
   {
     "iso2": "HT",
@@ -1310,7 +1408,8 @@
     ],
     "timezone": "America/Port-au-Prince",
     "flag": "🇭🇹",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "هايتي"
   },
   {
     "iso2": "HU",
@@ -1323,7 +1422,8 @@
     ],
     "timezone": "Europe/Budapest",
     "flag": "🇭🇺",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "المجر"
   },
   {
     "iso2": "ID",
@@ -1336,7 +1436,8 @@
     ],
     "timezone": "Asia/Jakarta",
     "flag": "🇮🇩",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "إندونيسيا"
   },
   {
     "iso2": "IE",
@@ -1349,7 +1450,8 @@
     ],
     "timezone": "Europe/Dublin",
     "flag": "🇮🇪",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "أيرلندا"
   },
   {
     "iso2": "IL",
@@ -1362,7 +1464,8 @@
     ],
     "timezone": "Asia/Jerusalem",
     "flag": "🇮🇱",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "إسرائيل"
   },
   {
     "iso2": "IM",
@@ -1375,7 +1478,8 @@
     ],
     "timezone": "Europe/London",
     "flag": "🇮🇲",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "جزيرة مان"
   },
   {
     "iso2": "IN",
@@ -1388,7 +1492,8 @@
     ],
     "timezone": "Asia/Kolkata",
     "flag": "🇮🇳",
-    "priceTier": "A"
+    "priceTier": "A",
+    "nameAr": "الهند"
   },
   {
     "iso2": "IO",
@@ -1401,7 +1506,8 @@
     ],
     "timezone": "Indian/Chagos",
     "flag": "🇮🇴",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "إقليم المحيط الهندي البريطاني"
   },
   {
     "iso2": "IQ",
@@ -1414,7 +1520,8 @@
     ],
     "timezone": "Asia/Baghdad",
     "flag": "🇮🇶",
-    "priceTier": "A"
+    "priceTier": "A",
+    "nameAr": "العراق"
   },
   {
     "iso2": "IR",
@@ -1427,7 +1534,8 @@
     ],
     "timezone": "Asia/Tehran",
     "flag": "🇮🇷",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "إيران"
   },
   {
     "iso2": "IS",
@@ -1440,7 +1548,8 @@
     ],
     "timezone": "Africa/Abidjan",
     "flag": "🇮🇸",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "آيسلندا"
   },
   {
     "iso2": "IT",
@@ -1453,7 +1562,8 @@
     ],
     "timezone": "Europe/Rome",
     "flag": "🇮🇹",
-    "priceTier": "A"
+    "priceTier": "A",
+    "nameAr": "إيطاليا"
   },
   {
     "iso2": "JE",
@@ -1466,7 +1576,8 @@
     ],
     "timezone": "Europe/London",
     "flag": "🇯🇪",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "جيرزي"
   },
   {
     "iso2": "JM",
@@ -1479,7 +1590,8 @@
     ],
     "timezone": "America/Jamaica",
     "flag": "🇯🇲",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "جامايكا"
   },
   {
     "iso2": "JO",
@@ -1492,7 +1604,8 @@
     ],
     "timezone": "Asia/Amman",
     "flag": "🇯🇴",
-    "priceTier": "A"
+    "priceTier": "A",
+    "nameAr": "الأردن"
   },
   {
     "iso2": "JP",
@@ -1505,7 +1618,8 @@
     ],
     "timezone": "Asia/Tokyo",
     "flag": "🇯🇵",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "اليابان"
   },
   {
     "iso2": "KE",
@@ -1518,7 +1632,8 @@
     ],
     "timezone": "Africa/Nairobi",
     "flag": "🇰🇪",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "كينيا"
   },
   {
     "iso2": "KG",
@@ -1531,7 +1646,8 @@
     ],
     "timezone": "Asia/Bishkek",
     "flag": "🇰🇬",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "قيرغيزستان"
   },
   {
     "iso2": "KH",
@@ -1544,7 +1660,8 @@
     ],
     "timezone": "Asia/Bangkok",
     "flag": "🇰🇭",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "كمبوديا"
   },
   {
     "iso2": "KI",
@@ -1557,7 +1674,8 @@
     ],
     "timezone": "Pacific/Kanton",
     "flag": "🇰🇮",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "كيريباتي"
   },
   {
     "iso2": "KM",
@@ -1570,7 +1688,8 @@
     ],
     "timezone": "Africa/Nairobi",
     "flag": "🇰🇲",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "جزر القمر"
   },
   {
     "iso2": "KN",
@@ -1583,7 +1702,8 @@
     ],
     "timezone": "America/Puerto_Rico",
     "flag": "🇰🇳",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "سانت كيتس ونيفيس"
   },
   {
     "iso2": "KP",
@@ -1596,7 +1716,8 @@
     ],
     "timezone": "Asia/Pyongyang",
     "flag": "🇰🇵",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "كوريا الشمالية"
   },
   {
     "iso2": "KR",
@@ -1609,7 +1730,8 @@
     ],
     "timezone": "Asia/Seoul",
     "flag": "🇰🇷",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "كوريا الجنوبية"
   },
   {
     "iso2": "KW",
@@ -1622,7 +1744,8 @@
     ],
     "timezone": "Asia/Kuwait",
     "flag": "🇰🇼",
-    "priceTier": "A"
+    "priceTier": "A",
+    "nameAr": "الكويت"
   },
   {
     "iso2": "KY",
@@ -1635,7 +1758,8 @@
     ],
     "timezone": "America/Panama",
     "flag": "🇰🇾",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "جزر كايمان"
   },
   {
     "iso2": "KZ",
@@ -1648,7 +1772,8 @@
     ],
     "timezone": "Asia/Almaty",
     "flag": "🇰🇿",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "كازاخستان"
   },
   {
     "iso2": "LA",
@@ -1661,7 +1786,8 @@
     ],
     "timezone": "Asia/Bangkok",
     "flag": "🇱🇦",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "لاوس"
   },
   {
     "iso2": "LB",
@@ -1674,7 +1800,8 @@
     ],
     "timezone": "Asia/Beirut",
     "flag": "🇱🇧",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "لبنان"
   },
   {
     "iso2": "LC",
@@ -1687,7 +1814,8 @@
     ],
     "timezone": "America/Puerto_Rico",
     "flag": "🇱🇨",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "سانت لوسيا"
   },
   {
     "iso2": "LI",
@@ -1700,7 +1828,8 @@
     ],
     "timezone": "Europe/Zurich",
     "flag": "🇱🇮",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "ليختنشتاين"
   },
   {
     "iso2": "LK",
@@ -1713,7 +1842,8 @@
     ],
     "timezone": "Asia/Colombo",
     "flag": "🇱🇰",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "سريلانكا"
   },
   {
     "iso2": "LR",
@@ -1726,7 +1856,8 @@
     ],
     "timezone": "Africa/Monrovia",
     "flag": "🇱🇷",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "ليبيريا"
   },
   {
     "iso2": "LS",
@@ -1739,7 +1870,8 @@
     ],
     "timezone": "Africa/Johannesburg",
     "flag": "🇱🇸",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "ليسوتو"
   },
   {
     "iso2": "LT",
@@ -1752,7 +1884,8 @@
     ],
     "timezone": "Europe/Vilnius",
     "flag": "🇱🇹",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "ليتوانيا"
   },
   {
     "iso2": "LU",
@@ -1765,7 +1898,8 @@
     ],
     "timezone": "Europe/Brussels",
     "flag": "🇱🇺",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "لوكسمبورغ"
   },
   {
     "iso2": "LV",
@@ -1778,7 +1912,8 @@
     ],
     "timezone": "Europe/Riga",
     "flag": "🇱🇻",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "لاتفيا"
   },
   {
     "iso2": "LY",
@@ -1791,7 +1926,8 @@
     ],
     "timezone": "Africa/Tripoli",
     "flag": "🇱🇾",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "ليبيا"
   },
   {
     "iso2": "MA",
@@ -1804,7 +1940,8 @@
     ],
     "timezone": "Africa/Casablanca",
     "flag": "🇲🇦",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "المغرب"
   },
   {
     "iso2": "MC",
@@ -1817,7 +1954,8 @@
     ],
     "timezone": "Europe/Paris",
     "flag": "🇲🇨",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "موناكو"
   },
   {
     "iso2": "MD",
@@ -1830,7 +1968,8 @@
     ],
     "timezone": "Europe/Chisinau",
     "flag": "🇲🇩",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "مولدوڤا"
   },
   {
     "iso2": "ME",
@@ -1843,7 +1982,8 @@
     ],
     "timezone": "Europe/Belgrade",
     "flag": "🇲🇪",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "الجبل الاسود"
   },
   {
     "iso2": "MF",
@@ -1856,7 +1996,8 @@
     ],
     "timezone": "America/Puerto_Rico",
     "flag": "🇲🇫",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "سانت مارتن"
   },
   {
     "iso2": "MG",
@@ -1869,7 +2010,8 @@
     ],
     "timezone": "Africa/Nairobi",
     "flag": "🇲🇬",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "مدغشقر"
   },
   {
     "iso2": "MH",
@@ -1882,7 +2024,8 @@
     ],
     "timezone": "Pacific/Kwajalein",
     "flag": "🇲🇭",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "جزر مارشال"
   },
   {
     "iso2": "MK",
@@ -1895,7 +2038,8 @@
     ],
     "timezone": "Europe/Belgrade",
     "flag": "🇲🇰",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "شمال مقدونيا"
   },
   {
     "iso2": "ML",
@@ -1908,7 +2052,8 @@
     ],
     "timezone": "Africa/Abidjan",
     "flag": "🇲🇱",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "مالي"
   },
   {
     "iso2": "MM",
@@ -1921,7 +2066,8 @@
     ],
     "timezone": "Asia/Yangon",
     "flag": "🇲🇲",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "ميانمار"
   },
   {
     "iso2": "MN",
@@ -1934,7 +2080,8 @@
     ],
     "timezone": "Asia/Hovd",
     "flag": "🇲🇳",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "منغوليا"
   },
   {
     "iso2": "MO",
@@ -1947,7 +2094,8 @@
     ],
     "timezone": "Asia/Macau",
     "flag": "🇲🇴",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "ماكاو"
   },
   {
     "iso2": "MP",
@@ -1960,7 +2108,8 @@
     ],
     "timezone": "Pacific/Guam",
     "flag": "🇲🇵",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "جزر ماريانا الشمالية"
   },
   {
     "iso2": "MQ",
@@ -1973,7 +2122,8 @@
     ],
     "timezone": "America/Martinique",
     "flag": "🇲🇶",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "مارتينيك"
   },
   {
     "iso2": "MR",
@@ -1986,7 +2136,8 @@
     ],
     "timezone": "Africa/Abidjan",
     "flag": "🇲🇷",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "موريتانيا"
   },
   {
     "iso2": "MS",
@@ -1999,7 +2150,8 @@
     ],
     "timezone": "America/Puerto_Rico",
     "flag": "🇲🇸",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "مونتسرات"
   },
   {
     "iso2": "MT",
@@ -2012,7 +2164,8 @@
     ],
     "timezone": "Europe/Malta",
     "flag": "🇲🇹",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "مالطا"
   },
   {
     "iso2": "MU",
@@ -2025,7 +2178,8 @@
     ],
     "timezone": "Indian/Mauritius",
     "flag": "🇲🇺",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "موريشيوس"
   },
   {
     "iso2": "MV",
@@ -2038,7 +2192,8 @@
     ],
     "timezone": "Indian/Maldives",
     "flag": "🇲🇻",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "المالديف"
   },
   {
     "iso2": "MW",
@@ -2051,7 +2206,8 @@
     ],
     "timezone": "Africa/Maputo",
     "flag": "🇲🇼",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "مالاوي"
   },
   {
     "iso2": "MX",
@@ -2064,7 +2220,8 @@
     ],
     "timezone": "America/Mexico_City",
     "flag": "🇲🇽",
-    "priceTier": "A"
+    "priceTier": "A",
+    "nameAr": "المسكيك"
   },
   {
     "iso2": "MY",
@@ -2077,7 +2234,8 @@
     ],
     "timezone": "Asia/Kuala_Lumpur",
     "flag": "🇲🇾",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "ماليزيا"
   },
   {
     "iso2": "MZ",
@@ -2090,7 +2248,8 @@
     ],
     "timezone": "Africa/Maputo",
     "flag": "🇲🇿",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "موزمبيق"
   },
   {
     "iso2": "NA",
@@ -2103,7 +2262,8 @@
     ],
     "timezone": "Africa/Windhoek",
     "flag": "🇳🇦",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "ناميبيا"
   },
   {
     "iso2": "NC",
@@ -2116,7 +2276,8 @@
     ],
     "timezone": "Pacific/Noumea",
     "flag": "🇳🇨",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "كاليدونيا الجديدة"
   },
   {
     "iso2": "NE",
@@ -2129,7 +2290,8 @@
     ],
     "timezone": "Africa/Lagos",
     "flag": "🇳🇪",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "النيجر"
   },
   {
     "iso2": "NF",
@@ -2142,7 +2304,8 @@
     ],
     "timezone": "Pacific/Norfolk",
     "flag": "🇳🇫",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "جزيرة نورفولك"
   },
   {
     "iso2": "NG",
@@ -2155,7 +2318,8 @@
     ],
     "timezone": "Africa/Lagos",
     "flag": "🇳🇬",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "نيجيريا"
   },
   {
     "iso2": "NI",
@@ -2168,7 +2332,8 @@
     ],
     "timezone": "America/Managua",
     "flag": "🇳🇮",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "نيكاراغوا"
   },
   {
     "iso2": "NL",
@@ -2181,7 +2346,8 @@
     ],
     "timezone": "Europe/Amsterdam",
     "flag": "🇳🇱",
-    "priceTier": "A"
+    "priceTier": "A",
+    "nameAr": "هولندا"
   },
   {
     "iso2": "NO",
@@ -2194,7 +2360,8 @@
     ],
     "timezone": "Europe/Oslo",
     "flag": "🇳🇴",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "النرويج"
   },
   {
     "iso2": "NP",
@@ -2207,7 +2374,8 @@
     ],
     "timezone": "Asia/Kathmandu",
     "flag": "🇳🇵",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "نيبال"
   },
   {
     "iso2": "NR",
@@ -2220,7 +2388,8 @@
     ],
     "timezone": "Pacific/Nauru",
     "flag": "🇳🇷",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "ناورو"
   },
   {
     "iso2": "NU",
@@ -2233,7 +2402,8 @@
     ],
     "timezone": "Pacific/Niue",
     "flag": "🇳🇺",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "نييوي"
   },
   {
     "iso2": "NZ",
@@ -2246,7 +2416,8 @@
     ],
     "timezone": "Pacific/Auckland",
     "flag": "🇳🇿",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "نيوزيلندا"
   },
   {
     "iso2": "OM",
@@ -2259,7 +2430,8 @@
     ],
     "timezone": "Asia/Muscat",
     "flag": "🇴🇲",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "عمان"
   },
   {
     "iso2": "PA",
@@ -2272,7 +2444,8 @@
     ],
     "timezone": "America/Panama",
     "flag": "🇵🇦",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "بنما"
   },
   {
     "iso2": "PE",
@@ -2285,7 +2458,8 @@
     ],
     "timezone": "America/Lima",
     "flag": "🇵🇪",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "بيرو"
   },
   {
     "iso2": "PF",
@@ -2298,7 +2472,8 @@
     ],
     "timezone": "Pacific/Gambier",
     "flag": "🇵🇫",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "بولينزيا الفرنسية"
   },
   {
     "iso2": "PG",
@@ -2311,7 +2486,8 @@
     ],
     "timezone": "Pacific/Bougainville",
     "flag": "🇵🇬",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "بابوا غينيا الجديدة"
   },
   {
     "iso2": "PH",
@@ -2324,7 +2500,8 @@
     ],
     "timezone": "Asia/Manila",
     "flag": "🇵🇭",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "الفلبين"
   },
   {
     "iso2": "PK",
@@ -2337,7 +2514,8 @@
     ],
     "timezone": "Asia/Karachi",
     "flag": "🇵🇰",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "باكستان"
   },
   {
     "iso2": "PL",
@@ -2350,7 +2528,8 @@
     ],
     "timezone": "Europe/Warsaw",
     "flag": "🇵🇱",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "بولندا"
   },
   {
     "iso2": "PM",
@@ -2363,7 +2542,8 @@
     ],
     "timezone": "America/Miquelon",
     "flag": "🇵🇲",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "سان بيير وميكلون"
   },
   {
     "iso2": "PN",
@@ -2376,7 +2556,8 @@
     ],
     "timezone": "Pacific/Pitcairn",
     "flag": "🇵🇳",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "جزر بيتكيرن"
   },
   {
     "iso2": "PR",
@@ -2389,7 +2570,8 @@
     ],
     "timezone": "America/Puerto_Rico",
     "flag": "🇵🇷",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "بويرتوريكو"
   },
   {
     "iso2": "PS",
@@ -2402,7 +2584,8 @@
     ],
     "timezone": "Asia/Gaza",
     "flag": "🇵🇸",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "فلسطين"
   },
   {
     "iso2": "PT",
@@ -2415,7 +2598,8 @@
     ],
     "timezone": "Europe/Lisbon",
     "flag": "🇵🇹",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "البرتغال"
   },
   {
     "iso2": "PW",
@@ -2428,7 +2612,8 @@
     ],
     "timezone": "Pacific/Palau",
     "flag": "🇵🇼",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "بالاو"
   },
   {
     "iso2": "PY",
@@ -2441,7 +2626,8 @@
     ],
     "timezone": "America/Asuncion",
     "flag": "🇵🇾",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "باراغواي"
   },
   {
     "iso2": "QA",
@@ -2454,7 +2640,8 @@
     ],
     "timezone": "Asia/Qatar",
     "flag": "🇶🇦",
-    "priceTier": "A"
+    "priceTier": "A",
+    "nameAr": "قطر"
   },
   {
     "iso2": "RE",
@@ -2467,7 +2654,8 @@
     ],
     "timezone": "Asia/Dubai",
     "flag": "🇷🇪",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "لا ريونيون"
   },
   {
     "iso2": "RO",
@@ -2480,7 +2668,8 @@
     ],
     "timezone": "Europe/Bucharest",
     "flag": "🇷🇴",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "رومانيا"
   },
   {
     "iso2": "RS",
@@ -2493,7 +2682,8 @@
     ],
     "timezone": "Europe/Belgrade",
     "flag": "🇷🇸",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "صيربيا"
   },
   {
     "iso2": "RU",
@@ -2506,7 +2696,8 @@
     ],
     "timezone": "Europe/Moscow",
     "flag": "🇷🇺",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "روسيا"
   },
   {
     "iso2": "RW",
@@ -2519,7 +2710,8 @@
     ],
     "timezone": "Africa/Maputo",
     "flag": "🇷🇼",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "رواندا"
   },
   {
     "iso2": "SA",
@@ -2532,7 +2724,8 @@
     ],
     "timezone": "Asia/Riyadh",
     "flag": "🇸🇦",
-    "priceTier": "A"
+    "priceTier": "A",
+    "nameAr": "السعودية"
   },
   {
     "iso2": "SB",
@@ -2545,7 +2738,8 @@
     ],
     "timezone": "Pacific/Guadalcanal",
     "flag": "🇸🇧",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "جزر سليمان"
   },
   {
     "iso2": "SC",
@@ -2558,7 +2752,8 @@
     ],
     "timezone": "Asia/Dubai",
     "flag": "🇸🇨",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "سيشل"
   },
   {
     "iso2": "SD",
@@ -2571,7 +2766,8 @@
     ],
     "timezone": "Africa/Khartoum",
     "flag": "🇸🇩",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "السودان"
   },
   {
     "iso2": "SE",
@@ -2584,7 +2780,8 @@
     ],
     "timezone": "Europe/Stockholm",
     "flag": "🇸🇪",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "السويد"
   },
   {
     "iso2": "SG",
@@ -2597,7 +2794,8 @@
     ],
     "timezone": "Asia/Singapore",
     "flag": "🇸🇬",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "سنغافورة"
   },
   {
     "iso2": "SH",
@@ -2610,7 +2808,8 @@
     ],
     "timezone": "Africa/Abidjan",
     "flag": "🇸🇭",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "سانت هيلينا وأسينشين وتريستان دا كونا"
   },
   {
     "iso2": "SI",
@@ -2623,7 +2822,8 @@
     ],
     "timezone": "Europe/Belgrade",
     "flag": "🇸🇮",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "سلوفينيا"
   },
   {
     "iso2": "SJ",
@@ -2636,7 +2836,8 @@
     ],
     "timezone": "Europe/Berlin",
     "flag": "🇸🇯",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "سفالبارد ويان ماين"
   },
   {
     "iso2": "SK",
@@ -2649,7 +2850,8 @@
     ],
     "timezone": "Europe/Prague",
     "flag": "🇸🇰",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "سلوفاكيا"
   },
   {
     "iso2": "SL",
@@ -2662,7 +2864,8 @@
     ],
     "timezone": "Africa/Abidjan",
     "flag": "🇸🇱",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "سيراليون"
   },
   {
     "iso2": "SM",
@@ -2675,7 +2878,8 @@
     ],
     "timezone": "Europe/Rome",
     "flag": "🇸🇲",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "سان مارينو"
   },
   {
     "iso2": "SN",
@@ -2688,7 +2892,8 @@
     ],
     "timezone": "Africa/Abidjan",
     "flag": "🇸🇳",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "السنغال"
   },
   {
     "iso2": "SO",
@@ -2701,7 +2906,8 @@
     ],
     "timezone": "Africa/Nairobi",
     "flag": "🇸🇴",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "الصومال"
   },
   {
     "iso2": "SR",
@@ -2714,7 +2920,8 @@
     ],
     "timezone": "America/Paramaribo",
     "flag": "🇸🇷",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "سورينام"
   },
   {
     "iso2": "SS",
@@ -2727,7 +2934,8 @@
     ],
     "timezone": "Africa/Juba",
     "flag": "🇸🇸",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "جنوب السودان"
   },
   {
     "iso2": "ST",
@@ -2740,7 +2948,8 @@
     ],
     "timezone": "Africa/Sao_Tome",
     "flag": "🇸🇹",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "ساو تومي وبرينسيب"
   },
   {
     "iso2": "SV",
@@ -2753,7 +2962,8 @@
     ],
     "timezone": "America/El_Salvador",
     "flag": "🇸🇻",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "السلفادور"
   },
   {
     "iso2": "SX",
@@ -2766,7 +2976,8 @@
     ],
     "timezone": "America/Puerto_Rico",
     "flag": "🇸🇽",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "سينت مارتن"
   },
   {
     "iso2": "SY",
@@ -2779,7 +2990,8 @@
     ],
     "timezone": "Asia/Damascus",
     "flag": "🇸🇾",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "سوريا"
   },
   {
     "iso2": "SZ",
@@ -2792,7 +3004,8 @@
     ],
     "timezone": "Africa/Johannesburg",
     "flag": "🇸🇿",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "إسواتيني"
   },
   {
     "iso2": "TC",
@@ -2805,7 +3018,8 @@
     ],
     "timezone": "America/Grand_Turk",
     "flag": "🇹🇨",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "جزر توركس وكايكوس"
   },
   {
     "iso2": "TD",
@@ -2818,7 +3032,8 @@
     ],
     "timezone": "Africa/Ndjamena",
     "flag": "🇹🇩",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "تشاد"
   },
   {
     "iso2": "TF",
@@ -2831,7 +3046,8 @@
     ],
     "timezone": "Asia/Dubai",
     "flag": "🇹🇫",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "أراض فرنسية جنوبية وأنتارتيكية"
   },
   {
     "iso2": "TG",
@@ -2844,7 +3060,8 @@
     ],
     "timezone": "Africa/Abidjan",
     "flag": "🇹🇬",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "توغو"
   },
   {
     "iso2": "TH",
@@ -2857,7 +3074,8 @@
     ],
     "timezone": "Asia/Bangkok",
     "flag": "🇹🇭",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "تايلند"
   },
   {
     "iso2": "TJ",
@@ -2870,7 +3088,8 @@
     ],
     "timezone": "Asia/Dushanbe",
     "flag": "🇹🇯",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "طاجيكستان"
   },
   {
     "iso2": "TK",
@@ -2883,7 +3102,8 @@
     ],
     "timezone": "Pacific/Fakaofo",
     "flag": "🇹🇰",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "توكيلاو"
   },
   {
     "iso2": "TL",
@@ -2896,7 +3116,8 @@
     ],
     "timezone": "Asia/Dili",
     "flag": "🇹🇱",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "تيمور الشرقية"
   },
   {
     "iso2": "TM",
@@ -2909,7 +3130,8 @@
     ],
     "timezone": "Asia/Ashgabat",
     "flag": "🇹🇲",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "تركمانستان"
   },
   {
     "iso2": "TN",
@@ -2922,7 +3144,8 @@
     ],
     "timezone": "Africa/Tunis",
     "flag": "🇹🇳",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "تونس"
   },
   {
     "iso2": "TO",
@@ -2935,7 +3158,8 @@
     ],
     "timezone": "Pacific/Tongatapu",
     "flag": "🇹🇴",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "تونغا"
   },
   {
     "iso2": "TR",
@@ -2948,7 +3172,8 @@
     ],
     "timezone": "Europe/Istanbul",
     "flag": "🇹🇷",
-    "priceTier": "A"
+    "priceTier": "A",
+    "nameAr": "تركيا"
   },
   {
     "iso2": "TT",
@@ -2961,7 +3186,8 @@
     ],
     "timezone": "America/Puerto_Rico",
     "flag": "🇹🇹",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "ترينيداد وتوباغو"
   },
   {
     "iso2": "TV",
@@ -2974,7 +3200,8 @@
     ],
     "timezone": "Pacific/Tarawa",
     "flag": "🇹🇻",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "توفالو"
   },
   {
     "iso2": "TW",
@@ -2987,7 +3214,8 @@
     ],
     "timezone": "Asia/Taipei",
     "flag": "🇹🇼",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "تايوان"
   },
   {
     "iso2": "TZ",
@@ -3000,7 +3228,8 @@
     ],
     "timezone": "Africa/Nairobi",
     "flag": "🇹🇿",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "تنزانيا"
   },
   {
     "iso2": "UA",
@@ -3013,7 +3242,8 @@
     ],
     "timezone": "Europe/Kyiv",
     "flag": "🇺🇦",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "أوكرانيا"
   },
   {
     "iso2": "UG",
@@ -3026,7 +3256,8 @@
     ],
     "timezone": "Africa/Nairobi",
     "flag": "🇺🇬",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "أوغندا"
   },
   {
     "iso2": "UM",
@@ -3039,7 +3270,8 @@
     ],
     "timezone": "Pacific/Pago_Pago",
     "flag": "🇺🇲",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "جزر الولايات المتحدة الصغيرة النائية"
   },
   {
     "iso2": "US",
@@ -3052,7 +3284,8 @@
     ],
     "timezone": "America/New_York",
     "flag": "🇺🇸",
-    "priceTier": "A"
+    "priceTier": "A",
+    "nameAr": "الولايات المتحدة"
   },
   {
     "iso2": "UY",
@@ -3065,7 +3298,8 @@
     ],
     "timezone": "America/Montevideo",
     "flag": "🇺🇾",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "الأوروغواي"
   },
   {
     "iso2": "UZ",
@@ -3078,7 +3312,8 @@
     ],
     "timezone": "Asia/Samarkand",
     "flag": "🇺🇿",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "أوزباكستان"
   },
   {
     "iso2": "VA",
@@ -3091,7 +3326,8 @@
     ],
     "timezone": "Europe/Rome",
     "flag": "🇻🇦",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "مدينة الفاتيكان"
   },
   {
     "iso2": "VC",
@@ -3104,7 +3340,8 @@
     ],
     "timezone": "America/Puerto_Rico",
     "flag": "🇻🇨",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "سانت فينسنت والغرينادين"
   },
   {
     "iso2": "VE",
@@ -3117,7 +3354,8 @@
     ],
     "timezone": "America/Caracas",
     "flag": "🇻🇪",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "فنزويلا"
   },
   {
     "iso2": "VG",
@@ -3130,7 +3368,8 @@
     ],
     "timezone": "America/Puerto_Rico",
     "flag": "🇻🇬",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "جزر العذراء"
   },
   {
     "iso2": "VI",
@@ -3143,7 +3382,8 @@
     ],
     "timezone": "America/Puerto_Rico",
     "flag": "🇻🇮",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "جزر العذراء الامريكية"
   },
   {
     "iso2": "VN",
@@ -3156,7 +3396,8 @@
     ],
     "timezone": "Asia/Ho_Chi_Minh",
     "flag": "🇻🇳",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "فيتنام"
   },
   {
     "iso2": "VU",
@@ -3169,7 +3410,8 @@
     ],
     "timezone": "Pacific/Efate",
     "flag": "🇻🇺",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "فانواتو"
   },
   {
     "iso2": "WF",
@@ -3182,7 +3424,8 @@
     ],
     "timezone": "Pacific/Tarawa",
     "flag": "🇼🇫",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "واليس وفوتونا"
   },
   {
     "iso2": "WS",
@@ -3195,7 +3438,8 @@
     ],
     "timezone": "Pacific/Apia",
     "flag": "🇼🇸",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "ساموا"
   },
   {
     "iso2": "XK",
@@ -3208,7 +3452,8 @@
     ],
     "timezone": "UTC",
     "flag": "🇽🇰",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "كوسوفو"
   },
   {
     "iso2": "YE",
@@ -3221,7 +3466,8 @@
     ],
     "timezone": "Asia/Aden",
     "flag": "🇾🇪",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "اليمن"
   },
   {
     "iso2": "YT",
@@ -3234,7 +3480,8 @@
     ],
     "timezone": "Africa/Nairobi",
     "flag": "🇾🇹",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "مايوت"
   },
   {
     "iso2": "ZA",
@@ -3247,7 +3494,8 @@
     ],
     "timezone": "Africa/Johannesburg",
     "flag": "🇿🇦",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "جنوب أفريقيا"
   },
   {
     "iso2": "ZM",
@@ -3260,7 +3508,8 @@
     ],
     "timezone": "Africa/Maputo",
     "flag": "🇿🇲",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "زامبيا"
   },
   {
     "iso2": "ZW",
@@ -3273,6 +3522,7 @@
     ],
     "timezone": "Africa/Maputo",
     "flag": "🇿🇼",
-    "priceTier": "B"
+    "priceTier": "B",
+    "nameAr": "زيمبابوي"
   }
 ]

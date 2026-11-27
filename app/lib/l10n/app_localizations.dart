@@ -2220,7 +2220,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'{count} min'**
-  String timeMinutes(Object count);
+  String timeMinutes(num count);
 
   /// No description provided for @difficulty.
   ///
@@ -2269,6 +2269,978 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Select photos'**
   String get selectPhotos;
+
+  /// No description provided for @goodMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning'**
+  String get goodMorning;
+
+  /// No description provided for @goodAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon'**
+  String get goodAfternoon;
+
+  /// No description provided for @goodEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening'**
+  String get goodEvening;
+
+  /// No description provided for @aiSorted.
+  ///
+  /// In en, this message translates to:
+  /// **'AI-sorted'**
+  String get aiSorted;
+
+  /// No description provided for @yourListIsClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Your list is clear'**
+  String get yourListIsClear;
+
+  /// No description provided for @yourListIsClearBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add what you need and AI will find the right aisle, a local price and a photo.'**
+  String get yourListIsClearBody;
+
+  /// No description provided for @addFirstItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your first item'**
+  String get addFirstItem;
+
+  /// No description provided for @readyToShop.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to shop'**
+  String get readyToShop;
+
+  /// No description provided for @quickAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick add'**
+  String get quickAdd;
+
+  /// No description provided for @smartSuggestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart suggestions'**
+  String get smartSuggestions;
+
+  /// No description provided for @fromYourHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'From your history'**
+  String get fromYourHistory;
+
+  /// No description provided for @yourKitchenInSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Your kitchen, in sync'**
+  String get yourKitchenInSync;
+
+  /// No description provided for @itemsReady.
+  ///
+  /// In en, this message translates to:
+  /// **'ready to shop'**
+  String get itemsReady;
+
+  /// No description provided for @yourList.
+  ///
+  /// In en, this message translates to:
+  /// **'Your list'**
+  String get yourList;
+
+  /// No description provided for @priceHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Price history'**
+  String get priceHistory;
+
+  /// No description provided for @priceHistoryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Scrub through what you paid'**
+  String get priceHistoryBody;
+
+  /// No description provided for @latestPurchase.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest purchase'**
+  String get latestPurchase;
+
+  /// No description provided for @noPriceHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan a receipt to start building price history.'**
+  String get noPriceHistory;
+
+  /// No description provided for @insightsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish a trip or scan a receipt to see where your money goes.'**
+  String get insightsEmptyBody;
+
+  /// No description provided for @itemsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No items} =1{1 item} other{{count} items}}'**
+  String itemsCount(num count);
+
+  /// No description provided for @readyItems.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No items ready} =1{1 item ready to shop} other{{count} items ready to shop}}'**
+  String readyItems(num count);
+
+  /// No description provided for @addItemCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Add items} =1{Add 1 item} other{Add {count} items}}'**
+  String addItemCount(num count);
+
+  /// No description provided for @tripsTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Trips'**
+  String get tripsTab;
+
+  /// No description provided for @itemsTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Items'**
+  String get itemsTab;
+
+  /// No description provided for @couldNotRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t refresh — showing saved data.'**
+  String get couldNotRefresh;
+
+  /// No description provided for @couldNotLoadInsights.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load insights'**
+  String get couldNotLoadInsights;
+
+  /// No description provided for @connectionRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get connectionRetry;
+
+  /// No description provided for @estimateAccuracyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish a trip with shelf prices to see how close estimates were.'**
+  String get estimateAccuracyHint;
+
+  /// No description provided for @aiUsageConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'AI usage is only available with a connection.'**
+  String get aiUsageConnection;
+
+  /// No description provided for @noAiUse.
+  ///
+  /// In en, this message translates to:
+  /// **'No AI use this month.'**
+  String get noAiUse;
+
+  /// No description provided for @finishedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get finishedLabel;
+
+  /// No description provided for @estimateError.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimate error'**
+  String get estimateError;
+
+  /// No description provided for @bySection.
+  ///
+  /// In en, this message translates to:
+  /// **'By section'**
+  String get bySection;
+
+  /// No description provided for @noTripItemDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved item details for this trip.'**
+  String get noTripItemDetails;
+
+  /// No description provided for @liveLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'LIVE'**
+  String get liveLabel;
+
+  /// No description provided for @aiFeatureEnrichment.
+  ///
+  /// In en, this message translates to:
+  /// **'Item enrichment'**
+  String get aiFeatureEnrichment;
+
+  /// No description provided for @aiFeaturePrices.
+  ///
+  /// In en, this message translates to:
+  /// **'Price estimates'**
+  String get aiFeaturePrices;
+
+  /// No description provided for @aiFeatureDecisions.
+  ///
+  /// In en, this message translates to:
+  /// **'Decisions'**
+  String get aiFeatureDecisions;
+
+  /// No description provided for @aiFeatureAutocomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Autocomplete'**
+  String get aiFeatureAutocomplete;
+
+  /// No description provided for @aiFeaturePhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Item photos'**
+  String get aiFeaturePhotos;
+
+  /// No description provided for @aiFeatureMeals.
+  ///
+  /// In en, this message translates to:
+  /// **'Meal plans'**
+  String get aiFeatureMeals;
+
+  /// No description provided for @aiFeatureSubstitutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Substitutes'**
+  String get aiFeatureSubstitutes;
+
+  /// No description provided for @aiFeatureAssistant.
+  ///
+  /// In en, this message translates to:
+  /// **'Assistant'**
+  String get aiFeatureAssistant;
+
+  /// No description provided for @aiFeatureReceipts.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt scans'**
+  String get aiFeatureReceipts;
+
+  /// No description provided for @aiFeatureFridge.
+  ///
+  /// In en, this message translates to:
+  /// **'Fridge meals'**
+  String get aiFeatureFridge;
+
+  /// No description provided for @aiFeaturePhotoAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo add'**
+  String get aiFeaturePhotoAdd;
+
+  /// No description provided for @aiFeatureLivePrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Live price check'**
+  String get aiFeatureLivePrice;
+
+  /// No description provided for @aiFeatureOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get aiFeatureOther;
+
+  /// No description provided for @shoppingMissingNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing items are carried to your next trip unless you turn that off when finishing.'**
+  String get shoppingMissingNote;
+
+  /// No description provided for @serves.
+  ///
+  /// In en, this message translates to:
+  /// **'Serves {count}'**
+  String serves(num count);
+
+  /// No description provided for @ingredientsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 ingredient} other{{count} ingredients}}'**
+  String ingredientsCount(num count);
+
+  /// No description provided for @adding.
+  ///
+  /// In en, this message translates to:
+  /// **'Adding…'**
+  String get adding;
+
+  /// No description provided for @createListFirstIngredients.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a list first to add ingredients.'**
+  String get createListFirstIngredients;
+
+  /// No description provided for @signedOutLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'You are signed out.'**
+  String get signedOutLabel;
+
+  /// No description provided for @profileUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile updated.'**
+  String get profileUpdated;
+
+  /// No description provided for @languageSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Language preference saved.'**
+  String get languageSaved;
+
+  /// No description provided for @noActiveSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'No active sessions.'**
+  String get noActiveSessions;
+
+  /// No description provided for @sessionsLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions could not be loaded.'**
+  String get sessionsLoadFailed;
+
+  /// No description provided for @sessionsNeedConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions need a connection to refresh.'**
+  String get sessionsNeedConnection;
+
+  /// No description provided for @deviceSignInAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'That device will need to sign in again.'**
+  String get deviceSignInAgain;
+
+  /// No description provided for @sessionSignedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Session signed out.'**
+  String get sessionSignedOut;
+
+  /// No description provided for @exportJsonDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Download your profile, houses, items, trips and history as JSON'**
+  String get exportJsonDescription;
+
+  /// No description provided for @shareLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get shareLabel;
+
+  /// No description provided for @exportEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'The export came back empty. Try again.'**
+  String get exportEmpty;
+
+  /// No description provided for @deleteAccountDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Deletes your account and removes you from every house. Owned houses must be transferred or emptied first.'**
+  String get deleteAccountDescription;
+
+  /// No description provided for @deleteAccountOwnedHouse.
+  ///
+  /// In en, this message translates to:
+  /// **'If you own a house with other members, transfer ownership first.'**
+  String get deleteAccountOwnedHouse;
+
+  /// No description provided for @typeDeleteToConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Type DELETE to confirm'**
+  String get typeDeleteToConfirm;
+
+  /// No description provided for @accountDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account has been deleted.'**
+  String get accountDeleted;
+
+  /// No description provided for @privacyLinkCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy link copied.'**
+  String get privacyLinkCopied;
+
+  /// No description provided for @privacyEmailSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Cartwise privacy policy'**
+  String get privacyEmailSubject;
+
+  /// No description provided for @myCartwiseDataSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'My Cartwise data'**
+  String get myCartwiseDataSubject;
+
+  /// No description provided for @houseNameUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'House name updated.'**
+  String get houseNameUpdated;
+
+  /// No description provided for @languageUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Language updated.'**
+  String get languageUpdated;
+
+  /// No description provided for @listCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'List created.'**
+  String get listCreated;
+
+  /// No description provided for @listRenamed.
+  ///
+  /// In en, this message translates to:
+  /// **'List renamed.'**
+  String get listRenamed;
+
+  /// No description provided for @keepOneList.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep at least one list in the house.'**
+  String get keepOneList;
+
+  /// No description provided for @deleteListQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete “{name}”?'**
+  String deleteListQuestion(String name);
+
+  /// No description provided for @deleteListMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The list and its checked items will be removed.'**
+  String get deleteListMessage;
+
+  /// No description provided for @listDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'List deleted.'**
+  String get listDeleted;
+
+  /// No description provided for @storeAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Store added.'**
+  String get storeAdded;
+
+  /// No description provided for @storeRenamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Store renamed.'**
+  String get storeRenamed;
+
+  /// No description provided for @deleteStoreQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String deleteStoreQuestion(String name);
+
+  /// No description provided for @deleteStoreMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Items stay on your lists. Trips already recorded keep their history.'**
+  String get deleteStoreMessage;
+
+  /// No description provided for @storeDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Store deleted.'**
+  String get storeDeleted;
+
+  /// No description provided for @sectionOrderSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Section order saved.'**
+  String get sectionOrderSaved;
+
+  /// No description provided for @budgetAmountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount in {currency} (leave empty for none)'**
+  String budgetAmountLabel(String currency);
+
+  /// No description provided for @newInviteCodeCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'New invite code created.'**
+  String get newInviteCodeCreated;
+
+  /// No description provided for @regenerateWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'The current code stops working immediately. Share the new one instead.'**
+  String get regenerateWarning;
+
+  /// No description provided for @removeMemberQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}?'**
+  String removeMemberQuestion(String name);
+
+  /// No description provided for @removeMemberMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'They lose access to the house immediately. Their own account and data stay intact.'**
+  String get removeMemberMessage;
+
+  /// No description provided for @transferOwnerQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Make {name} the owner?'**
+  String transferOwnerQuestion(String name);
+
+  /// No description provided for @transferOwnerMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You will become a regular member and lose owner-only controls. This can be reversed only by the new owner.'**
+  String get transferOwnerMessage;
+
+  /// No description provided for @leaveHouseQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave this house?'**
+  String get leaveHouseQuestion;
+
+  /// No description provided for @leaveHouseMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own account stays active.'**
+  String get leaveHouseMessage;
+
+  /// No description provided for @chooseNameCountryCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a name, country and city'**
+  String get chooseNameCountryCity;
+
+  /// No description provided for @raisedByUsage.
+  ///
+  /// In en, this message translates to:
+  /// **'raised by your usage'**
+  String get raisedByUsage;
+
+  /// No description provided for @keyVerifiedSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Key verified and saved.'**
+  String get keyVerifiedSaved;
+
+  /// No description provided for @pasteKeyFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste an OpenRouter API key first.'**
+  String get pasteKeyFirst;
+
+  /// No description provided for @removeKeyQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the OpenRouter key?'**
+  String get removeKeyQuestion;
+
+  /// No description provided for @removeKeyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'AI screens and features stop working for everyone in the house until a new key is added.'**
+  String get removeKeyMessage;
+
+  /// No description provided for @aiKeyRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'AI key removed.'**
+  String get aiKeyRemoved;
+
+  /// No description provided for @spendKeyNeedConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'Spend and key details need a connection.'**
+  String get spendKeyNeedConnection;
+
+  /// No description provided for @setExactAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Set exact amount'**
+  String get setExactAmount;
+
+  /// No description provided for @signOutDeviceQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out {device}?'**
+  String signOutDeviceQuestion(String device);
+
+  /// No description provided for @thisSession.
+  ///
+  /// In en, this message translates to:
+  /// **'this session'**
+  String get thisSession;
+
+  /// No description provided for @signedOutOnDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed out on this device.'**
+  String get signedOutOnDevice;
+
+  /// No description provided for @profileOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Changing your profile needs a connection.'**
+  String get profileOffline;
+
+  /// No description provided for @languageOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Changing language needs a connection.'**
+  String get languageOffline;
+
+  /// No description provided for @exportOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Exporting your data needs a connection.'**
+  String get exportOffline;
+
+  /// No description provided for @signOutOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Signing out a session needs a connection.'**
+  String get signOutOffline;
+
+  /// No description provided for @privacyShareText.
+  ///
+  /// In en, this message translates to:
+  /// **'Cartwise privacy policy: {url}'**
+  String privacyShareText(String url);
+
+  /// No description provided for @maxLists.
+  ///
+  /// In en, this message translates to:
+  /// **'A house can have at most 20 lists.'**
+  String get maxLists;
+
+  /// No description provided for @maxStores.
+  ///
+  /// In en, this message translates to:
+  /// **'A house can have at most 10 stores.'**
+  String get maxStores;
+
+  /// No description provided for @enterValidAmountExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid amount, for example 75.'**
+  String get enterValidAmountExample;
+
+  /// No description provided for @leaveOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaving a house needs a connection.'**
+  String get leaveOffline;
+
+  /// No description provided for @keyVerifiedSavedLast4.
+  ///
+  /// In en, this message translates to:
+  /// **'Key verified and saved (•••• {last4}).'**
+  String keyVerifiedSavedLast4(String last4);
+
+  /// No description provided for @leaveHouseBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave {name}? You keep your account and can rejoin with a new code.'**
+  String leaveHouseBody(String name);
+
+  /// No description provided for @inviteOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Creating an invite needs a connection.'**
+  String get inviteOffline;
+
+  /// No description provided for @removeMemberOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Removing a member needs a connection.'**
+  String get removeMemberOffline;
+
+  /// No description provided for @transferOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Transferring ownership needs a connection.'**
+  String get transferOffline;
+
+  /// No description provided for @inviteCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite code {code} copied.'**
+  String inviteCopied(String code);
+
+  /// No description provided for @inviteShareText.
+  ///
+  /// In en, this message translates to:
+  /// **'Join {name} on Cartwise: {link}'**
+  String inviteShareText(String name, String link);
+
+  /// No description provided for @inviteShareSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Join {name} on Cartwise'**
+  String inviteShareSubject(String name);
+
+  /// No description provided for @usdPerMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'USD per month (0–50)'**
+  String get usdPerMonth;
+
+  /// No description provided for @enterBudgetRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a budget between 0 and 50.'**
+  String get enterBudgetRange;
+
+  /// No description provided for @monthlyBudgetSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly AI budget set to {amount}.'**
+  String monthlyBudgetSet(String amount);
+
+  /// No description provided for @memberRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} removed.'**
+  String memberRemoved(String name);
+
+  /// No description provided for @memberNowOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is now the owner.'**
+  String memberNowOwner(String name);
+
+  /// No description provided for @stayOnList.
+  ///
+  /// In en, this message translates to:
+  /// **'they stay on your list'**
+  String get stayOnList;
+
+  /// No description provided for @cheaper.
+  ///
+  /// In en, this message translates to:
+  /// **'cheaper'**
+  String get cheaper;
+
+  /// No description provided for @pricier.
+  ///
+  /// In en, this message translates to:
+  /// **'pricier'**
+  String get pricier;
+
+  /// No description provided for @similar.
+  ///
+  /// In en, this message translates to:
+  /// **'similar'**
+  String get similar;
+
+  /// No description provided for @tagline.
+  ///
+  /// In en, this message translates to:
+  /// **'shopping, sorted.'**
+  String get tagline;
+
+  /// No description provided for @mealExample1.
+  ///
+  /// In en, this message translates to:
+  /// **'lasagna for 6'**
+  String get mealExample1;
+
+  /// No description provided for @mealExample2.
+  ///
+  /// In en, this message translates to:
+  /// **'kid\'s birthday snacks for 15'**
+  String get mealExample2;
+
+  /// No description provided for @mealExample3.
+  ///
+  /// In en, this message translates to:
+  /// **'chicken soup'**
+  String get mealExample3;
+
+  /// No description provided for @exampleMilk.
+  ///
+  /// In en, this message translates to:
+  /// **'milk'**
+  String get exampleMilk;
+
+  /// No description provided for @exampleEggs.
+  ///
+  /// In en, this message translates to:
+  /// **'2 dozen eggs'**
+  String get exampleEggs;
+
+  /// No description provided for @exampleDiapers.
+  ///
+  /// In en, this message translates to:
+  /// **'diapers size 3'**
+  String get exampleDiapers;
+
+  /// No description provided for @notChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'not checked'**
+  String get notChecked;
+
+  /// No description provided for @checkedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'checked'**
+  String get checkedLabel;
+
+  /// No description provided for @itemAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} added'**
+  String itemAdded(String name);
+
+  /// No description provided for @itemsAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} items added: {names}'**
+  String itemsAdded(num count, String names);
+
+  /// No description provided for @addedToList.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} added to the list'**
+  String addedToList(String name);
+
+  /// No description provided for @forItem.
+  ///
+  /// In en, this message translates to:
+  /// **'for {name}'**
+  String forItem(String name);
+
+  /// No description provided for @mealHint.
+  ///
+  /// In en, this message translates to:
+  /// **'lasagna for 6, chicken soup…'**
+  String get mealHint;
+
+  /// No description provided for @listHasOpenItems.
+  ///
+  /// In en, this message translates to:
+  /// **'This list still has {count} open items. Move or delete them first.'**
+  String listHasOpenItems(num count);
+
+  /// No description provided for @managementKeyError.
+  ///
+  /// In en, this message translates to:
+  /// **'That is a management or provisioning key. OpenRouter only allows a normal API key here. Create one at openrouter.ai/keys.'**
+  String get managementKeyError;
+
+  /// No description provided for @verifyKeyOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Verifying a key needs a connection.'**
+  String get verifyKeyOffline;
+
+  /// No description provided for @aiFeatureDecisionsJev.
+  ///
+  /// In en, this message translates to:
+  /// **'Decisions (Jev)'**
+  String get aiFeatureDecisionsJev;
+
+  /// No description provided for @spendThisMonthOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Spend this month {spend} of {budget}'**
+  String spendThisMonthOf(String spend, String budget);
+
+  /// No description provided for @budgetOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Changing the AI budget needs a connection.'**
+  String get budgetOffline;
+
+  /// No description provided for @locationUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Location updated to {city}, {country}. Prices will be re-estimated.'**
+  String locationUpdated(String city, String country);
+
+  /// No description provided for @locationOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Changing the location needs a connection.'**
+  String get locationOffline;
+
+  /// No description provided for @deleteHouseOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting a house needs a connection.'**
+  String get deleteHouseOffline;
+
+  /// No description provided for @deleteAccountOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting your account needs a connection.'**
+  String get deleteAccountOffline;
+
+  /// No description provided for @leaveHouseConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave {name}? Your account stays active and you can export your data first.'**
+  String leaveHouseConfirm(String name);
+
+  /// No description provided for @greetingWithName.
+  ///
+  /// In en, this message translates to:
+  /// **'{greeting}, {name}'**
+  String greetingWithName(String greeting, String name);
+
+  /// No description provided for @budgetUsage.
+  ///
+  /// In en, this message translates to:
+  /// **'{spend} of {budget} budget'**
+  String budgetUsage(String spend, String budget);
+
+  /// No description provided for @removingKeyOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Removing the key needs a connection.'**
+  String get removingKeyOffline;
+
+  /// No description provided for @noUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'No unit'**
+  String get noUnit;
+
+  /// No description provided for @platformWeb.
+  ///
+  /// In en, this message translates to:
+  /// **'Web'**
+  String get platformWeb;
 }
 
 class _AppLocalizationsDelegate

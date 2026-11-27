@@ -46,6 +46,7 @@ class _AiSettingsScreenState extends ConsumerState<AiSettingsScreen> {
 
     if (house == null) {
       return Scaffold(
+        backgroundColor: Colors.transparent,
         appBar: AppBar(leading: _backButton(), title: Text(l10n.aiSettings)),
         body: const Center(child: CircularProgressIndicator()),
       );
@@ -64,6 +65,7 @@ class _AiSettingsScreenState extends ConsumerState<AiSettingsScreen> {
     final pct = budget <= 0 ? 1.0 : spend / budget;
 
     return Scaffold(
+      backgroundColor: Colors.transparent,
       appBar: AppBar(
         leading: _backButton(),
         title: Text(l10n.aiSettings),
@@ -122,6 +124,7 @@ class _AiSettingsScreenState extends ConsumerState<AiSettingsScreen> {
   ) {
     final state = status?.state ?? house.aiState;
     return Scaffold(
+      backgroundColor: Colors.transparent,
       appBar: AppBar(leading: _backButton(), title: Text(l10n.aiSettings)),
       body: Center(
         child: ConstrainedBox(
@@ -161,7 +164,7 @@ class _AiSettingsScreenState extends ConsumerState<AiSettingsScreen> {
                               : Icons.info_outline,
                           size: 18,
                         ),
-                        label: Text(aiStateLabel(state, isOwner: false)),
+                        label: Text(aiStateLabel(l10n, state, isOwner: false)),
                       ),
                       if (statusAsync.hasError) ...[
                         const SizedBox(height: 12),
@@ -266,7 +269,7 @@ class _AiSettingsScreenState extends ConsumerState<AiSettingsScreen> {
         subtitle: Text(
           error is ApiException && error.isOffline
               ? l10n.offlineKeyRefresh
-              : errorMessage(error ?? 'Unknown error'),
+              : errorMessage(error ?? l10n.error),
         ),
         trailing: TextButton(
           onPressed: () => unawaited(_refresh()),
@@ -284,7 +287,10 @@ class _AiSettingsScreenState extends ConsumerState<AiSettingsScreen> {
             state == 'key_error' ||
             state == 'paused_budget');
     final last4 = status?.last4 ?? _lastKeyInfo?['last4']?.toString();
-    final label = status?.label ?? _lastKeyInfo?['label']?.toString();
+    final rawLabel = status?.label ?? _lastKeyInfo?['label']?.toString();
+    final label = rawLabel != null && rawLabel.startsWith('sk-or-')
+        ? null
+        : rawLabel;
     final credit =
         status?.limitRemainingUsd ??
         (_lastKeyInfo?['limitRemainingUsd'] as num?)?.toDouble();
@@ -329,7 +335,7 @@ class _AiSettingsScreenState extends ConsumerState<AiSettingsScreen> {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        'Key credit is low (${_usd(credit)}). Add credit on OpenRouter to keep AI working.',
+                        l10n.keyLow(_usd(credit)),
                         style: TextStyle(
                           color: Theme.of(context).colorScheme.onErrorContainer,
                         ),
@@ -486,7 +492,7 @@ class _AiSettingsScreenState extends ConsumerState<AiSettingsScreen> {
             children: [
               Expanded(
                 child: Text(
-                  'Spend this month ${_usd(spend)} of ${_usd(budget)}',
+                  l10n.spendThisMonthOf(_usd(spend), _usd(budget)),
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
               ),
@@ -542,7 +548,7 @@ class _AiSettingsScreenState extends ConsumerState<AiSettingsScreen> {
                 style: Theme.of(context).textTheme.titleSmall,
               ),
               IconButton(
-                tooltip: 'Set exact amount',
+                tooltip: l10n.setExactAmount,
                 onPressed: _savingBudget ? null : () => _askBudget(budget),
                 icon: const Icon(Icons.edit_outlined),
               ),
@@ -562,7 +568,7 @@ class _AiSettingsScreenState extends ConsumerState<AiSettingsScreen> {
               bottom: 8,
             ),
             child: Text(
-              'Spend and key details need a connection.',
+              l10n.spendKeyNeedConnection,
               style: Theme.of(context).textTheme.bodySmall,
             ),
           ),
@@ -661,7 +667,7 @@ class _AiSettingsScreenState extends ConsumerState<AiSettingsScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
               child: Row(
                 children: [
-                  Expanded(child: Text(_featureLabel(feature.feature))),
+                  Expanded(child: Text(_featureLabel(l10n, feature.feature))),
                   SizedBox(
                     width: 56,
                     child: Text('${feature.calls}', textAlign: TextAlign.end),
@@ -697,7 +703,7 @@ class _AiSettingsScreenState extends ConsumerState<AiSettingsScreen> {
     final l10n = AppLocalizations.of(context);
     final key = _keyController.text.trim();
     if (key.isEmpty) {
-      _snack('Paste an OpenRouter API key first.', error: true);
+      _snack(l10n.pasteKeyFirst, error: true);
       return;
     }
     setState(() => _savingKey = true);
@@ -717,8 +723,8 @@ class _AiSettingsScreenState extends ConsumerState<AiSettingsScreen> {
       final last4 = result['last4']?.toString();
       _snack(
         last4 == null
-            ? 'Key verified and saved.'
-            : 'Key verified and saved (•••• $last4).',
+            ? l10n.keyVerifiedSaved
+            : l10n.keyVerifiedSavedLast4(last4),
       );
     } on ApiException catch (e) {
       if (!mounted) return;
@@ -733,10 +739,10 @@ class _AiSettingsScreenState extends ConsumerState<AiSettingsScreen> {
   String _keyError(ApiException error) {
     final lower = error.message.toLowerCase();
     if (lower.contains('management') || lower.contains('provisioning')) {
-      return 'That is a management or provisioning key. OpenRouter only allows a normal API key here. Create one at openrouter.ai/keys.';
+      return AppLocalizations.of(context).managementKeyError;
     }
     if (error.isOffline) {
-      return 'Verifying a key needs a connection. ${error.message}';
+      return '${AppLocalizations.of(context).verifyKeyOffline} ${error.message}';
     }
     return error.message;
   }
@@ -744,8 +750,8 @@ class _AiSettingsScreenState extends ConsumerState<AiSettingsScreen> {
   Future<void> _removeKey() async {
     final l10n = AppLocalizations.of(context);
     final confirmed = await _confirm(
-      title: l10n.removeKey,
-      message: 'Remove the OpenRouter key? AI screens and features stop working for everyone in the house until a new key is added.',
+      title: l10n.removeKeyQuestion,
+      message: l10n.removeKeyMessage,
       confirmLabel: l10n.removeKey,
     );
     if (confirmed != true || !mounted) return;
@@ -759,13 +765,11 @@ class _AiSettingsScreenState extends ConsumerState<AiSettingsScreen> {
       });
       ref.invalidate(aiStatusProvider(widget.houseId));
       await ref.read(syncEngineProvider).syncNow();
-      if (mounted) _snack('AI key removed.');
+      if (mounted) _snack(l10n.aiKeyRemoved);
     } on ApiException catch (e) {
       if (!mounted) return;
       _snack(
-        e.isOffline
-            ? 'Removing the key needs a connection. ${e.message}'
-            : e.message,
+        e.isOffline ? '${l10n.removingKeyOffline} ${e.message}' : e.message,
         error: true,
       );
     } catch (e) {
@@ -786,8 +790,8 @@ class _AiSettingsScreenState extends ConsumerState<AiSettingsScreen> {
           initialValue: text,
           autofocus: true,
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
-          decoration: const InputDecoration(
-            labelText: 'USD per month (0–50)',
+          decoration: InputDecoration(
+            labelText: l10n.usdPerMonth,
             prefixText: r'$ ',
           ),
           onChanged: (input) => text = input,
@@ -809,7 +813,7 @@ class _AiSettingsScreenState extends ConsumerState<AiSettingsScreen> {
     if (result == null || !mounted) return;
     final value = double.tryParse(result.replaceAll(',', '.'));
     if (value == null || value < 0 || value > 50) {
-      _snack('Enter a budget between 0 and 50.', error: true);
+      _snack(l10n.enterBudgetRange, error: true);
       return;
     }
     await _saveBudget(value);
@@ -830,15 +834,12 @@ class _AiSettingsScreenState extends ConsumerState<AiSettingsScreen> {
       await ref.read(syncEngineProvider).syncNow();
       if (!mounted) return;
       setState(() => _budget = null);
-      _snack('Monthly AI budget set to ${_usd(rounded, digits: 2)}.');
+      _snack(l10n.monthlyBudgetSet(_usd(rounded, digits: 2)));
     } on ApiException catch (e) {
       if (!mounted) return;
       setState(() => _budget = null);
       if (e.isOffline) {
-        _snack(
-          'Changing the AI budget needs a connection. ${e.message}',
-          error: true,
-        );
+        _snack('${l10n.budgetOffline} ${e.message}', error: true);
       } else {
         _snack(e.message, error: true);
       }
@@ -983,34 +984,36 @@ String _usd(double value, {int digits = 2}) {
     if (i > 0 && (whole.length - i) % 3 == 0) buffer.write(',');
     buffer.write(whole[i]);
   }
-  if (parts.length > 1 && digits > 0) return '\$$buffer.${parts[1]}';
-  return '\$$buffer';
+  final formatted = parts.length > 1 && digits > 0
+      ? '\$$buffer.${parts[1]}'
+      : '\$$buffer';
+  return '\u2066$formatted\u2069';
 }
 
-String _featureLabel(String feature) {
+String _featureLabel(AppLocalizations l10n, String feature) {
   switch (feature) {
     case 'enrich':
-      return 'Item enrichment';
+      return l10n.aiFeatureEnrichment;
     case 'market':
-      return 'Price estimates';
+      return l10n.aiFeaturePrices;
     case 'jev':
-      return 'Decisions (Jev)';
+      return l10n.aiFeatureDecisionsJev;
     case 'autocomplete':
-      return 'Autocomplete';
+      return l10n.aiFeatureAutocomplete;
     case 'photo':
-      return 'Item photos';
+      return l10n.aiFeaturePhotos;
     case 'meal':
-      return 'Meal plans';
+      return l10n.aiFeatureMeals;
     case 'substitutes':
-      return 'Substitutes';
+      return l10n.aiFeatureSubstitutes;
     case 'assistant':
-      return 'Assistant';
+      return l10n.aiFeatureAssistant;
     case 'receipt':
-      return 'Receipt scans';
+      return l10n.aiFeatureReceipts;
     case 'photo_add':
-      return 'Photo add';
+      return l10n.aiFeaturePhotoAdd;
     case 'live_price':
-      return 'Live price check';
+      return l10n.aiFeatureLivePrice;
     default:
       final readable = feature.replaceAll('_', ' ');
       return readable.isEmpty

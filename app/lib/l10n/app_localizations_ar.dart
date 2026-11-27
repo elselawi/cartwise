@@ -65,7 +65,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get addAnything => 'أضف أي شيء…';
 
   @override
-  String get runningLow => 'قارب على النفاد؟';
+  String get runningLow => 'على وشك النفاد؟';
 
   @override
   String get estimatedTotal => 'الإجمالي التقديري';
@@ -75,7 +75,10 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count عناصر بدون سعر',
+      other: '$count عنصر بدون سعر',
+      many: '$count عنصرًا بدون سعر',
+      few: '$count عناصر بدون سعر',
+      two: 'عنصران بدون سعر',
       one: 'عنصر واحد بدون سعر',
       zero: 'لا عناصر بدون سعر',
     );
@@ -137,10 +140,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get importance => 'الأهمية';
 
   @override
-  String get nice => 'لطيف';
+  String get nice => 'اختياري';
 
   @override
-  String get should => 'يُفضّل';
+  String get should => 'مستحسن';
 
   @override
   String get must => 'ضروري';
@@ -155,7 +158,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get estimate => 'تقدير';
 
   @override
-  String get yourReceipts => 'فواتيرك';
+  String get yourReceipts => 'إيصالاتك';
 
   @override
   String get you => 'أنت';
@@ -174,7 +177,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String boughtTimes(int count) {
-    return 'اشتُري $count×';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'اشتُري $count مرة',
+      many: 'اشتُري $count مرة',
+      few: 'اشتُري $count مرات',
+      two: 'اشتُري مرتين',
+      one: 'اشتُري مرة واحدة',
+      zero: 'لم يُشترَ بعد',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -186,7 +199,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get addDetails => 'أضف تفاصيل';
 
   @override
-  String get retryAi => 'أعد المحاولة';
+  String get retryAi => 'أعد المحاولة بالذكاء الاصطناعي';
 
   @override
   String get startShopping => 'ابدأ التسوق';
@@ -210,7 +223,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get finish => 'إنهاء';
 
   @override
-  String get fit => 'ملاءمة';
+  String get fit => 'ضبط الميزانية';
 
   @override
   String get notFound => 'غير موجود';
@@ -263,14 +276,24 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String addItems(int count) {
-    return 'أضف $count عناصر';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'أضف $count عنصر',
+      many: 'أضف $count عنصرًا',
+      few: 'أضف $count عناصر',
+      two: 'أضف عنصرين',
+      one: 'أضف عنصرًا واحدًا',
+      zero: 'أضف عناصر',
+    );
+    return '$_temp0';
   }
 
   @override
   String get alreadyOnYourList => 'موجود في قائمتك';
 
   @override
-  String get insights => 'الرؤى';
+  String get insights => 'التحليلات';
 
   @override
   String get spendThisMonth => 'مصروف هذا الشهر';
@@ -280,11 +303,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String offBy(String pct) {
-    return 'التقديرات كانت بعيدة بنسبة $pct% في المتوسط';
+    return 'كانت التقديرات بعيدة بنحو $pct% في المتوسط';
   }
 
   @override
-  String get topItems => 'أكثر العناصر';
+  String get topItems => 'الأكثر شراءً';
 
   @override
   String get aiUsage => 'استخدام الذكاء الاصطناعي هذا الشهر';
@@ -329,7 +352,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get diet => 'قواعد الغذاء';
 
   @override
-  String get household => 'الأسرة';
+  String get household => 'أفراد المنزل';
 
   @override
   String get adults => 'بالغون';
@@ -341,7 +364,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get babies => 'رضّع';
 
   @override
-  String get pets => 'حيوانات';
+  String get pets => 'حيوانات أليفة';
 
   @override
   String get tripBudget => 'ميزانية الرحلة الافتراضية';
@@ -386,13 +409,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get spendByFeature => 'المصروف حسب الميزة';
 
   @override
-  String get profile => 'الملف';
+  String get profile => 'الملف الشخصي';
 
   @override
   String get appearance => 'المظهر';
 
   @override
-  String get theme => 'السمة';
+  String get theme => 'وضع العرض';
 
   @override
   String get system => 'النظام';
@@ -498,11 +521,20 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get disclosure =>
-      'تُرسل أسماء العناصر إلى OpenRouter ومزودي النماذج الذين يوجّه إليهم.';
+      'تُرسل أسماء العناصر إلى OpenRouter وإلى مزوّدي النماذج الذين يوجّه الطلبات إليهم.';
 
   @override
   String joinPreview(String name, int count) {
-    return 'الانضمام إلى $name، $count أعضاء؟';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count عضو',
+      many: '$count عضوًا',
+      few: '$count أعضاء',
+      two: 'عضوان',
+      one: 'عضو واحد',
+    );
+    return 'الانضمام إلى $name؟ ($_temp0)';
   }
 
   @override
@@ -539,11 +571,21 @@ class AppLocalizationsAr extends AppLocalizations {
   String get budgetLine => 'خط الميزانية';
 
   @override
-  String get fitToBudget => 'طابق الميزانية';
+  String get fitToBudget => 'ضبط حسب الميزانية';
 
   @override
   String deferItems(int count, String amount) {
-    return 'أجّل $count عناصر (≈ $amount)';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count عنصر',
+      many: '$count عنصرًا',
+      few: '$count عناصر',
+      two: 'عنصرين',
+      one: 'عنصرًا واحدًا',
+      zero: 'لا عناصر',
+    );
+    return 'أجّل $_temp0 (≈ $amount)';
   }
 
   @override
@@ -580,7 +622,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get loading => 'جارٍ التحميل…';
 
   @override
-  String get retry => 'إعادة';
+  String get retry => 'إعادة المحاولة';
 
   @override
   String get failed => 'فشل';
@@ -613,7 +655,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get thisMonth => 'هذا الشهر';
 
   @override
-  String get noInsightsYet => 'أنهِ رحلة لرؤية الرؤى.';
+  String get noInsightsYet => 'أنهِ رحلة لعرض التحليلات.';
 
   @override
   String get selectStore => 'اختر متجرًا';
@@ -642,16 +684,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get clear => 'مسح';
 
   @override
-  String get claimLive => 'يشاهد المتسوقون الآخرون هذا الادعاء مباشرة.';
+  String get claimLive => 'يرى المتسوقون الآخرون من يتولى هذا القسم مباشرة.';
 
   @override
-  String get nobodyClaimed => 'لم يطالب أحد بهذا القسم';
+  String get nobodyClaimed => 'لم يتولَّ أحد هذا القسم';
 
   @override
-  String get unclaimedOpen => 'الأقسام غير المطالب بها متاحة للجميع.';
+  String get unclaimedOpen => 'الأقسام غير المحجوزة متاحة للجميع.';
 
   @override
-  String get releaseSection => 'تحرير القسم';
+  String get releaseSection => 'إلغاء تولي القسم';
 
   @override
   String get noStore => 'بدون متجر';
@@ -673,7 +715,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String addedCountTo(int count, String list) {
-    return 'تمت إضافة $count إلى $list';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count عنصر',
+      many: '$count عنصرًا',
+      few: '$count عناصر',
+      two: 'عنصرين',
+      one: 'عنصر واحد',
+      zero: 'لا عناصر',
+    );
+    return 'تمت إضافة $_temp0 إلى $list';
   }
 
   @override
@@ -692,7 +744,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get atLeast10Chars => '10 أحرف على الأقل';
 
   @override
-  String get focusAddField => 'ركّز على حقل الإضافة عند فتح التطبيق';
+  String get focusAddField => 'فتح حقل الإضافة تلقائيًا عند بدء التطبيق';
 
   @override
   String get hapticsDesc => 'اهتزازات خفيفة عند تحديد العناصر';
@@ -701,7 +753,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get thisDevice => 'هذا الجهاز';
 
   @override
-  String get signOutQuestion => 'تسجيل الخروج من Cartwise على هذا الجهاز؟';
+  String get signOutQuestion => 'تسجيل الخروج من كارتوايز على هذا الجهاز؟';
 
   @override
   String get currencyLabel => 'العملة';
@@ -753,7 +805,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get more => 'المزيد';
 
   @override
-  String get youOnSection => 'أنت على هذا القسم';
+  String get youOnSection => 'أنت تتولى هذا القسم';
 
   @override
   String get auto => 'تلقائي';
@@ -855,7 +907,8 @@ class AppLocalizationsAr extends AppLocalizations {
       'الملف الشخصي والمنزل والقوائم والعناصر والرحلات والسجل وإجماليات الذكاء الاصطناعي';
 
   @override
-  String get exportCsvDesc => 'جداول مناسبة لجداول البيانات للعناصر والمشتريات';
+  String get exportCsvDesc =>
+      'جداول جاهزة للتصدير إلى برامج الجداول للعناصر والمشتريات';
 
   @override
   String get dangerZone => 'منطقة الخطر';
@@ -889,14 +942,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get cityLabel => 'المدينة';
 
   @override
-  String get citySearchOffline => 'البحث عن مدينة يحتاج إلى اتصال.';
+  String get citySearchOffline => 'البحث عن مدينة يتطلب اتصالاً.';
 
   @override
   String get refresh => 'تحديث';
 
   @override
   String get aiDisclosure =>
-      'تُرسل أسماء العناصر وبلد المنزل ومدينته وقواعد النظام الغذائي أو بيانات الأسرة إلى OpenRouter ومزودي النماذج الذين يوجه إليهم الطلبات. مادة المفتاح مشفرة ولا تُعرض مجدداً.';
+      'تُرسل أسماء العناصر وبلد المنزل ومدينته وقواعد النظام الغذائي وبيانات الأسرة إلى OpenRouter وإلى مزوّدي النماذج الذين يوجّه الطلبات إليهم. يُخزَّن المفتاح مشفرًا ولا يُعرض مرة أخرى.';
 
   @override
   String get aiManagedByOwner => 'الذكاء الاصطناعي يديره المالك';
@@ -922,7 +975,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get aiNoKeyBody =>
-      'ألصق مفتاح OpenRouter أدناه. حتى ذلك الحين يعمل Cartwise كقائمة تسوق عادية.';
+      'ألصق مفتاح OpenRouter أدناه. حتى ذلك الحين يعمل كارتوايز كقائمة تسوق عادية.';
 
   @override
   String get aiNearlyUsed => 'اقتربت ميزانية الذكاء الاصطناعي من النفاد';
@@ -959,7 +1012,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get keyStoredNote =>
-      'يخزن Cartwise المفتاح مشفراً ولا يعيده في أي استجابة أو سجل.';
+      'يخزن كارتوايز المفتاح مشفراً ولا يعيده في أي استجابة أو سجل.';
 
   @override
   String get openRouterHelp =>
@@ -984,7 +1037,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get ownerLeaveNote =>
-      'أنت المالك. اجعل عضواً آخر مالكاً من قائمته قبل مغادرة المنزل.';
+      'أنت المالك. عيّن عضوًا آخر مالكًا من قائمة الأعضاء قبل مغادرة المنزل.';
 
   @override
   String get inviteCodeBody =>
@@ -1062,7 +1115,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get noItemsLeft => 'لا توجد عناصر متبقية للتسوق';
 
   @override
-  String get missingTrayHint => 'كل ما لم تجده موجود في صينية المفقودات.';
+  String get missingTrayHint => 'كل ما لم تجده موجود في سلة المفقودات.';
 
   @override
   String get sectionDone => 'كل شيء في هذا القسم مكتمل.';
@@ -1084,7 +1137,7 @@ class AppLocalizationsAr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count عنصر',
-      many: '$count عنصراً',
+      many: '$count عنصرًا',
       few: '$count عناصر',
       two: 'عنصران',
       one: 'عنصر واحد',
@@ -1094,18 +1147,18 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get continueWithGoogle => 'المتابعة باستخدام Google';
+  String get continueWithGoogle => 'المتابعة مع Google';
 
   @override
   String get googleOnlyNote =>
-      'استخدم حساب Google لتسجيل الدخول أو إنشاء حساب Cartwise.';
+      'استخدم حساب Google لتسجيل الدخول أو إنشاء حساب كارتوايز.';
 
   @override
   String get waitingForGoogle => 'بانتظار تسجيل الدخول عبر Google…';
 
   @override
   String get googleWindowHint =>
-      'أكمل تسجيل الدخول في نافذة المتصفح. ستتحدث هذه الشاشة تلقائياً.';
+      'أكمل تسجيل الدخول في نافذة المتصفح. ستُحدَّث هذه الشاشة تلقائيًا.';
 
   @override
   String get googleSignInFailed =>
@@ -1121,21 +1174,21 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get googlePrivacyNote =>
-      'يتلقى Cartwise اسمك وبريدك الإلكتروني من Google. لا يتم إنشاء كلمة مرور أو تخزينها.';
+      'يتلقى كارتوايز اسمك وبريدك الإلكتروني من Google. لا يتم إنشاء كلمة مرور أو تخزينها.';
 
   @override
   String get googleAccount => 'حساب Google';
 
   @override
   String get googleAccountNote =>
-      'تتم إدارة تسجيل الدخول واستعادة الحساب عبر Google. لا يخزن Cartwise كلمة مرور.';
+      'تتم إدارة تسجيل الدخول واستعادة الحساب عبر Google. لا يخزن كارتوايز كلمة مرور.';
 
   @override
-  String get scanReceipt => 'مسح إيصال';
+  String get scanReceipt => 'تصوير إيصال';
 
   @override
   String get scanReceiptBody =>
-      'صوّر إيصالاً ورقيًا. يقرأ Cartwise المنتجات والأسعار ويحدّث سجل الأسعار ويعرض التغييرات.';
+      'صوّر إيصالاً ورقيًا. يقرأ كارتوايز المنتجات والأسعار ويحدّث سجل الأسعار ويعرض التغييرات.';
 
   @override
   String get fromCamera => 'الكاميرا';
@@ -1159,7 +1212,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get receiptNoItems => 'لم يتم العثور على منتجات في هذا الإيصال.';
 
   @override
-  String get storeDetected => 'المتجر';
+  String get storeDetected => 'المتجر المكتشف';
 
   @override
   String get cookFromFridge => 'اطبخ من ثلاجتي';
@@ -1169,8 +1222,18 @@ class AppLocalizationsAr extends AppLocalizations {
       'التقط حتى ثلاث صور لثلاجتك أو مؤنك. سيقترح الذكاء الاصطناعي وجبات يمكنك طهيها الآن، مرتبة حسب الوقت والصعوبة.';
 
   @override
-  String timeMinutes(Object count) {
-    return '$count دقيقة';
+  String timeMinutes(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count دقيقة',
+      many: '$count دقيقة',
+      few: '$count دقائق',
+      two: 'دقيقتان',
+      one: 'دقيقة واحدة',
+      zero: '0 دقيقة',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1189,11 +1252,622 @@ class AppLocalizationsAr extends AppLocalizations {
   String get ingredientsYouHave => 'لديك';
 
   @override
-  String get ingredientsMissing => 'ناقص';
+  String get ingredientsMissing => 'المكوّنات الناقصة';
 
   @override
   String get addMissingToList => 'أضف العناصر الناقصة';
 
   @override
   String get selectPhotos => 'اختر الصور';
+
+  @override
+  String get goodMorning => 'صباح الخير';
+
+  @override
+  String get goodAfternoon => 'طاب مساؤك';
+
+  @override
+  String get goodEvening => 'مساء الخير';
+
+  @override
+  String get aiSorted => 'مرتّب بالذكاء الاصطناعي';
+
+  @override
+  String get yourListIsClear => 'قائمتك فارغة';
+
+  @override
+  String get yourListIsClearBody =>
+      'أضف ما تحتاجه وسيجد الذكاء الاصطناعي القسم والسعر والصورة المناسبين.';
+
+  @override
+  String get addFirstItem => 'أضف أول عنصر';
+
+  @override
+  String get readyToShop => 'جاهز للتسوق';
+
+  @override
+  String get quickAdd => 'إضافة سريعة';
+
+  @override
+  String get smartSuggestions => 'اقتراحات ذكية';
+
+  @override
+  String get fromYourHistory => 'من سجلك';
+
+  @override
+  String get yourKitchenInSync => 'مطبخك، كل شيء متزامن';
+
+  @override
+  String get itemsReady => 'جاهز للتسوق';
+
+  @override
+  String get yourList => 'قائمتك';
+
+  @override
+  String get priceHistory => 'سجل الأسعار';
+
+  @override
+  String get priceHistoryBody => 'تنقّل بين الأسعار التي دفعتها';
+
+  @override
+  String get latestPurchase => 'آخر عملية شراء';
+
+  @override
+  String get noPriceHistory => 'امسح إيصالاً لبدء بناء سجل الأسعار.';
+
+  @override
+  String get insightsEmptyBody =>
+      'أكمل رحلة تسوق أو امسح إيصالاً لترى أين تذهب أموالك.';
+
+  @override
+  String itemsCount(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count عنصر',
+      many: '$count عنصرًا',
+      few: '$count عناصر',
+      two: 'عنصران',
+      one: 'عنصر واحد',
+      zero: 'لا عناصر',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String readyItems(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count عنصر جاهز للتسوق',
+      many: '$count عنصرًا جاهزًا للتسوق',
+      few: '$count عناصر جاهزة للتسوق',
+      two: 'عنصران جاهزان للتسوق',
+      one: 'عنصر واحد جاهز للتسوق',
+      zero: 'لا عناصر جاهزة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String addItemCount(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'أضف $count عنصر',
+      many: 'أضف $count عنصرًا',
+      few: 'أضف $count عناصر',
+      two: 'أضف عنصرين',
+      one: 'أضف عنصرًا واحدًا',
+      zero: 'أضف عناصر',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tripsTab => 'الرحلات';
+
+  @override
+  String get itemsTab => 'العناصر';
+
+  @override
+  String get couldNotRefresh => 'تعذّر التحديث — تُعرض البيانات المحفوظة.';
+
+  @override
+  String get couldNotLoadInsights => 'تعذّر تحميل التحليلات';
+
+  @override
+  String get connectionRetry => 'تحقق من اتصالك وحاول مجددًا.';
+
+  @override
+  String get estimateAccuracyHint =>
+      'أكمل رحلة مع أسعار الرف لمعرفة مدى دقة التقديرات.';
+
+  @override
+  String get aiUsageConnection =>
+      'يتوفر استخدام الذكاء الاصطناعي عند الاتصال فقط.';
+
+  @override
+  String get noAiUse => 'لا يوجد استخدام للذكاء الاصطناعي هذا الشهر.';
+
+  @override
+  String get finishedLabel => 'انتهت';
+
+  @override
+  String get estimateError => 'خطأ التقدير';
+
+  @override
+  String get bySection => 'حسب القسم';
+
+  @override
+  String get noTripItemDetails => 'لا توجد تفاصيل محفوظة لهذه الرحلة.';
+
+  @override
+  String get liveLabel => 'مباشر';
+
+  @override
+  String get aiFeatureEnrichment => 'إثراء العناصر';
+
+  @override
+  String get aiFeaturePrices => 'تقديرات الأسعار';
+
+  @override
+  String get aiFeatureDecisions => 'القرارات';
+
+  @override
+  String get aiFeatureAutocomplete => 'الإكمال التلقائي';
+
+  @override
+  String get aiFeaturePhotos => 'صور العناصر';
+
+  @override
+  String get aiFeatureMeals => 'خطط الوجبات';
+
+  @override
+  String get aiFeatureSubstitutes => 'البدائل';
+
+  @override
+  String get aiFeatureAssistant => 'المساعد';
+
+  @override
+  String get aiFeatureReceipts => 'مسح الإيصالات';
+
+  @override
+  String get aiFeatureFridge => 'وجبات الثلاجة';
+
+  @override
+  String get aiFeaturePhotoAdd => 'إضافة بالصور';
+
+  @override
+  String get aiFeatureLivePrice => 'فحص السعر المباشر';
+
+  @override
+  String get aiFeatureOther => 'أخرى';
+
+  @override
+  String get shoppingMissingNote =>
+      'تُنقل العناصر المفقودة إلى رحلتك القادمة ما لم تُوقف ذلك عند الإنهاء.';
+
+  @override
+  String serves(num count) {
+    return 'يكفي $count';
+  }
+
+  @override
+  String ingredientsCount(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مكوّن',
+      many: '$count مكوّنًا',
+      few: '$count مكوّنات',
+      two: 'مكوّنان',
+      one: 'مكوّن واحد',
+      zero: 'لا مكوّنات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adding => 'جارٍ الإضافة…';
+
+  @override
+  String get createListFirstIngredients => 'أنشئ قائمة أولًا لإضافة المكوّنات.';
+
+  @override
+  String get signedOutLabel => 'تم تسجيل خروجك.';
+
+  @override
+  String get profileUpdated => 'تم تحديث الملف الشخصي.';
+
+  @override
+  String get languageSaved => 'تم حفظ تفضيل اللغة.';
+
+  @override
+  String get noActiveSessions => 'لا توجد جلسات نشطة.';
+
+  @override
+  String get sessionsLoadFailed => 'تعذّر تحميل الجلسات.';
+
+  @override
+  String get sessionsNeedConnection => 'تحتاج الجلسات إلى اتصال للتحديث.';
+
+  @override
+  String get deviceSignInAgain => 'سيحتاج ذلك الجهاز إلى تسجيل الدخول مجددًا.';
+
+  @override
+  String get sessionSignedOut => 'تم تسجيل الخروج من الجلسة.';
+
+  @override
+  String get exportJsonDescription =>
+      'نزّل ملفك الشخصي ومنازلك وعناصرك ورحلاتك وسجلك بصيغة JSON';
+
+  @override
+  String get shareLabel => 'مشاركة';
+
+  @override
+  String get exportEmpty => 'كان التصدير فارغًا. حاول مجددًا.';
+
+  @override
+  String get deleteAccountDescription =>
+      'يحذف حسابك ويزيلك من كل منزل. يجب نقل ملكية المنازل التي تملكها أو إفراغها أولًا.';
+
+  @override
+  String get deleteAccountOwnedHouse =>
+      'إذا كنت تملك منزلًا مع أعضاء آخرين، فانقل الملكية أولًا.';
+
+  @override
+  String get typeDeleteToConfirm => 'اكتب DELETE للتأكيد';
+
+  @override
+  String get accountDeleted => 'تم حذف حسابك.';
+
+  @override
+  String get privacyLinkCopied => 'تم نسخ رابط سياسة الخصوصية.';
+
+  @override
+  String get privacyEmailSubject => 'سياسة خصوصية كارتوايز';
+
+  @override
+  String get myCartwiseDataSubject => 'بياناتي في كارتوايز';
+
+  @override
+  String get houseNameUpdated => 'تم تحديث اسم المنزل.';
+
+  @override
+  String get languageUpdated => 'تم تحديث اللغة.';
+
+  @override
+  String get listCreated => 'تم إنشاء القائمة.';
+
+  @override
+  String get listRenamed => 'تمت إعادة تسمية القائمة.';
+
+  @override
+  String get keepOneList => 'احتفظ بقائمة واحدة على الأقل في المنزل.';
+
+  @override
+  String deleteListQuestion(String name) {
+    return 'حذف «$name»؟';
+  }
+
+  @override
+  String get deleteListMessage => 'ستُحذف القائمة وعناصرها المحددة.';
+
+  @override
+  String get listDeleted => 'تم حذف القائمة.';
+
+  @override
+  String get storeAdded => 'تمت إضافة المتجر.';
+
+  @override
+  String get storeRenamed => 'تمت إعادة تسمية المتجر.';
+
+  @override
+  String deleteStoreQuestion(String name) {
+    return 'حذف $name؟';
+  }
+
+  @override
+  String get deleteStoreMessage =>
+      'تبقى العناصر في قوائمك، وتحتفظ الرحلات المسجلة بسجلها.';
+
+  @override
+  String get storeDeleted => 'تم حذف المتجر.';
+
+  @override
+  String get sectionOrderSaved => 'تم حفظ ترتيب الأقسام.';
+
+  @override
+  String budgetAmountLabel(String currency) {
+    return 'المبلغ بعملة $currency (اتركه فارغًا لعدم التحديد)';
+  }
+
+  @override
+  String get newInviteCodeCreated => 'تم إنشاء رمز دعوة جديد.';
+
+  @override
+  String get regenerateWarning =>
+      'يتوقف الرمز الحالي فورًا. شارك الرمز الجديد بدلًا منه.';
+
+  @override
+  String removeMemberQuestion(String name) {
+    return 'إزالة $name؟';
+  }
+
+  @override
+  String get removeMemberMessage =>
+      'يفقد الوصول إلى المنزل فورًا، ويبقى حسابه وبياناته سليمة.';
+
+  @override
+  String transferOwnerQuestion(String name) {
+    return 'تعيين $name مالكًا؟';
+  }
+
+  @override
+  String get transferOwnerMessage =>
+      'ستصبح عضوًا عاديًا وتفقد أدوات المالك. لا يمكن عكس ذلك إلا بواسطة المالك الجديد.';
+
+  @override
+  String get leaveHouseQuestion => 'مغادرة هذا المنزل؟';
+
+  @override
+  String get leaveHouseMessage => 'يبقى حسابك نشطًا.';
+
+  @override
+  String get chooseNameCountryCity => 'اختر اسمًا ودولة ومدينة';
+
+  @override
+  String get raisedByUsage => 'رفعها استخدامك';
+
+  @override
+  String get keyVerifiedSaved => 'تم التحقق من المفتاح وحفظه.';
+
+  @override
+  String get pasteKeyFirst => 'ألصق مفتاح OpenRouter أولًا.';
+
+  @override
+  String get removeKeyQuestion => 'إزالة مفتاح OpenRouter؟';
+
+  @override
+  String get removeKeyMessage =>
+      'تتوقف شاشات وميزات الذكاء الاصطناعي للجميع في المنزل حتى يُضاف مفتاح جديد.';
+
+  @override
+  String get aiKeyRemoved => 'تمت إزالة مفتاح الذكاء الاصطناعي.';
+
+  @override
+  String get spendKeyNeedConnection =>
+      'تفاصيل الإنفاق والمفتاح تحتاج إلى اتصال.';
+
+  @override
+  String get setExactAmount => 'تعيين مبلغ محدد';
+
+  @override
+  String signOutDeviceQuestion(String device) {
+    return 'تسجيل الخروج من $device؟';
+  }
+
+  @override
+  String get thisSession => 'هذه الجلسة';
+
+  @override
+  String get signedOutOnDevice => 'تم تسجيل الخروج على هذا الجهاز.';
+
+  @override
+  String get profileOffline => 'تغيير ملفك الشخصي يحتاج إلى اتصال.';
+
+  @override
+  String get languageOffline => 'تغيير اللغة يحتاج إلى اتصال.';
+
+  @override
+  String get exportOffline => 'تصدير بياناتك يحتاج إلى اتصال.';
+
+  @override
+  String get signOutOffline => 'تسجيل الخروج من الجلسة يحتاج إلى اتصال.';
+
+  @override
+  String privacyShareText(String url) {
+    return 'سياسة خصوصية كارتوايز: $url';
+  }
+
+  @override
+  String get maxLists => 'يمكن أن يحتوي المنزل على 20 قائمة كحد أقصى.';
+
+  @override
+  String get maxStores => 'يمكن أن يحتوي المنزل على 10 متاجر كحد أقصى.';
+
+  @override
+  String get enterValidAmountExample => 'أدخل مبلغًا صالحًا، مثل 75.';
+
+  @override
+  String get leaveOffline => 'مغادرة المنزل تحتاج إلى اتصال.';
+
+  @override
+  String keyVerifiedSavedLast4(String last4) {
+    return 'تم التحقق من المفتاح وحفظه (•••• $last4).';
+  }
+
+  @override
+  String leaveHouseBody(String name) {
+    return 'مغادرة $name؟ يبقى حسابك ويمكنك الانضمام مجددًا برمز جديد.';
+  }
+
+  @override
+  String get inviteOffline => 'إنشاء الدعوة يحتاج إلى اتصال.';
+
+  @override
+  String get removeMemberOffline => 'إزالة عضو تحتاج إلى اتصال.';
+
+  @override
+  String get transferOffline => 'نقل الملكية يحتاج إلى اتصال.';
+
+  @override
+  String inviteCopied(String code) {
+    return 'تم نسخ رمز الدعوة $code.';
+  }
+
+  @override
+  String inviteShareText(String name, String link) {
+    return 'انضم إلى $name على كارتوايز: $link';
+  }
+
+  @override
+  String inviteShareSubject(String name) {
+    return 'انضم إلى $name على كارتوايز';
+  }
+
+  @override
+  String get usdPerMonth => 'دولار شهريًا (0–50)';
+
+  @override
+  String get enterBudgetRange => 'أدخل ميزانية بين 0 و50.';
+
+  @override
+  String monthlyBudgetSet(String amount) {
+    return 'تم تعيين ميزانية الذكاء الاصطناعي الشهرية إلى $amount.';
+  }
+
+  @override
+  String memberRemoved(String name) {
+    return 'تمت إزالة $name.';
+  }
+
+  @override
+  String memberNowOwner(String name) {
+    return '$name أصبح المالك الآن.';
+  }
+
+  @override
+  String get stayOnList => 'تبقى في قائمتك';
+
+  @override
+  String get cheaper => 'أرخص';
+
+  @override
+  String get pricier => 'أغلى';
+
+  @override
+  String get similar => 'مماثل';
+
+  @override
+  String get tagline => 'التسوق، بترتيب.';
+
+  @override
+  String get mealExample1 => 'لازانيا لـ 6 أشخاص';
+
+  @override
+  String get mealExample2 => 'وجبات خفيفة لعيد ميلاد طفل لـ 15';
+
+  @override
+  String get mealExample3 => 'شوربة دجاج';
+
+  @override
+  String get exampleMilk => 'حليب';
+
+  @override
+  String get exampleEggs => '24 بيضة';
+
+  @override
+  String get exampleDiapers => 'حفاضات مقاس 3';
+
+  @override
+  String get notChecked => 'غير محدد';
+
+  @override
+  String get checkedLabel => 'محدد';
+
+  @override
+  String itemAdded(String name) {
+    return 'تمت إضافة $name';
+  }
+
+  @override
+  String itemsAdded(num count, String names) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تمت إضافة $count عنصر: $names',
+      many: 'تمت إضافة $count عنصرًا: $names',
+      few: 'تمت إضافة $count عناصر: $names',
+      two: 'تمت إضافة عنصرين: $names',
+      one: 'تمت إضافة عنصر واحد: $names',
+      zero: 'لم تُضف عناصر',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String addedToList(String name) {
+    return 'تمت إضافة $name إلى القائمة';
+  }
+
+  @override
+  String forItem(String name) {
+    return 'لـ $name';
+  }
+
+  @override
+  String get mealHint => 'لازانيا لـ 6 أشخاص، شوربة دجاج…';
+
+  @override
+  String listHasOpenItems(num count) {
+    return 'لا تزال هذه القائمة تحتوي على $count عناصر مفتوحة. انقلها أو احذفها أولًا.';
+  }
+
+  @override
+  String get managementKeyError =>
+      'هذا مفتاح إدارة أو تجهيز. يسمح OpenRouter هنا بمفتاح API عادي فقط. أنشئ مفتاحًا على openrouter.ai/keys.';
+
+  @override
+  String get verifyKeyOffline => 'التحقق من المفتاح يحتاج إلى اتصال.';
+
+  @override
+  String get aiFeatureDecisionsJev => 'القرارات (Jev)';
+
+  @override
+  String spendThisMonthOf(String spend, String budget) {
+    return 'مصروف هذا الشهر $spend من $budget';
+  }
+
+  @override
+  String get budgetOffline => 'تغيير ميزانية الذكاء الاصطناعي يحتاج إلى اتصال.';
+
+  @override
+  String locationUpdated(String city, String country) {
+    return 'تم تحديث الموقع إلى $city، $country. ستُعاد تقديرات الأسعار.';
+  }
+
+  @override
+  String get locationOffline => 'تغيير الموقع يحتاج إلى اتصال.';
+
+  @override
+  String get deleteHouseOffline => 'حذف المنزل يحتاج إلى اتصال.';
+
+  @override
+  String get deleteAccountOffline => 'حذف حسابك يحتاج إلى اتصال.';
+
+  @override
+  String leaveHouseConfirm(String name) {
+    return 'مغادرة $name؟ يبقى حسابك نشطًا ويمكنك تصدير بياناتك أولًا.';
+  }
+
+  @override
+  String greetingWithName(String greeting, String name) {
+    return '$greeting، $name';
+  }
+
+  @override
+  String budgetUsage(String spend, String budget) {
+    return '$spend من ميزانية $budget';
+  }
+
+  @override
+  String get removingKeyOffline => 'إزالة المفتاح تحتاج إلى اتصال.';
+
+  @override
+  String get noUnit => 'بدون وحدة';
+
+  @override
+  String get platformWeb => 'الويب';
 }

@@ -3,8 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/api/models.dart';
+import '../../core/haptics.dart';
 import '../../core/providers.dart';
 import '../../core/theme.dart';
+import '../../widgets/brand_widgets.dart';
 import '../../l10n/app_localizations.dart';
 
 class WelcomeScreen extends ConsumerStatefulWidget {
@@ -26,6 +28,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
   }
 
   Future<void> _googleSignIn() async {
+    AppHaptics.tap();
     final l10n = AppLocalizations.of(context);
     final api = ref.read(apiClientProvider);
     final controller = ref.read(sessionControllerProvider.notifier);
@@ -114,200 +117,361 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final wide = MediaQuery.sizeOf(context).width >= 900;
-    final pitch = Column(
+    final wide = MediaQuery.sizeOf(context).width >= 940;
+
+    final pitch = _pitch(l10n, theme);
+    final form = _signInCard(l10n, theme);
+
+    return Scaffold(
+      backgroundColor: Colors.transparent,
+      body: AppBackdrop(
+        dark: theme.brightness == Brightness.dark,
+        child: SafeArea(
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final contentWidth = constraints.maxWidth - 40 > 1100
+                  ? 1100.0
+                  : constraints.maxWidth - 40;
+              return SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(20, 26, 20, 26),
+                child: Center(
+                  child: SizedBox(
+                    width: contentWidth,
+                    child: wide
+                        ? Row(
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              Expanded(
+                                flex: 6,
+                                child: Padding(
+                                  padding: const EdgeInsetsDirectional.only(
+                                    end: 36,
+                                  ),
+                                  child: pitch,
+                                ),
+                              ),
+                              SizedBox(width: 410, child: form),
+                            ],
+                          )
+                        : Column(
+                            children: [
+                              pitch,
+                              const SizedBox(height: 30),
+                              ConstrainedBox(
+                                constraints: const BoxConstraints(
+                                  maxWidth: 430,
+                                ),
+                                child: form,
+                              ),
+                            ],
+                          ),
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _pitch(AppLocalizations l10n, ThemeData theme) {
+    final scheme = theme.colorScheme;
+    return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Row(
           children: [
             Container(
-              width: 52,
-              height: 52,
+              width: 48,
+              height: 48,
               decoration: BoxDecoration(
-                color: kSeed,
-                borderRadius: BorderRadius.circular(16),
+                gradient: AppGradients.hero,
+                borderRadius: BorderRadius.circular(17),
+                boxShadow: AppShadows.glow(AppColors.forest),
               ),
               child: const Icon(
-                Icons.shopping_basket,
-                color: Colors.white,
-                size: 30,
+                Icons.shopping_bag_rounded,
+                color: AppColors.lime,
+                size: 27,
               ),
             ),
             const SizedBox(width: 12),
             Text(
-              l10n.appName,
+              l10n.appName.toLowerCase(),
+              style: theme.textTheme.headlineSmall?.copyWith(
+                fontWeight: FontWeight.w900,
+                letterSpacing: -0.7,
+              ),
+            ),
+            const SizedBox(width: 9),
+            const SparkleBadge(label: 'AI'),
+          ],
+        ),
+        const SizedBox(height: 34),
+        Eyebrow(l10n.yourKitchenInSync),
+        const SizedBox(height: 10),
+        Text(
+          l10n.welcomeTitle,
+          style: theme.textTheme.displayLarge?.copyWith(
+            fontSize: MediaQuery.sizeOf(context).width >= 940 ? 62 : 40,
+            height: 0.98,
+            letterSpacing: -1.4,
+          ),
+        ),
+        const SizedBox(height: 18),
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 570),
+          child: Text(
+            l10n.welcomeBody,
+            style: theme.textTheme.titleMedium?.copyWith(
+              color: scheme.onSurfaceVariant,
+              height: 1.5,
+              fontSize: 17,
+            ),
+          ),
+        ),
+        const SizedBox(height: 28),
+        Wrap(
+          spacing: 10,
+          runSpacing: 10,
+          children: [
+            _benefit(
+              icon: Icons.auto_awesome_rounded,
+              text: l10n.welcomeBullet1,
+              color: AppColors.mint,
+              delay: 220,
+            ),
+            _benefit(
+              icon: Icons.savings_outlined,
+              text: l10n.welcomeBullet2,
+              color: AppColors.citrus,
+              delay: 280,
+            ),
+            _benefit(
+              icon: Icons.wifi_off_rounded,
+              text: l10n.welcomeBullet3,
+              color: AppColors.coral,
+              delay: 340,
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _benefit({
+    required IconData icon,
+    required String text,
+    required Color color,
+    required int delay,
+  }) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      decoration: BoxDecoration(
+        color: Theme.of(context).colorScheme.surfaceContainerLow
+            .withValues(alpha: 0.7),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: Theme.of(context).colorScheme.outlineVariant
+              .withValues(alpha: 0.55),
+        ),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 28,
+            height: 28,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: color.withValues(alpha: 0.18),
+              shape: BoxShape.circle,
+            ),
+            child: Icon(icon, size: 15, color: color),
+          ),
+          const SizedBox(width: 8),
+          Flexible(
+            child: Text(
+              text,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(context).textTheme.bodySmall
+                  ?.copyWith(fontWeight: FontWeight.w600),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _signInCard(AppLocalizations l10n, ThemeData theme) {
+    final scheme = theme.colorScheme;
+    final dark = theme.brightness == Brightness.dark;
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(AppRadii.xl),
+      child: Container(
+        padding: const EdgeInsets.all(26),
+        decoration: BoxDecoration(
+          color: (dark ? AppColors.nightRaised : Colors.white).withValues(
+            alpha: 0.92,
+          ),
+          borderRadius: BorderRadius.circular(AppRadii.xl),
+          border: Border.all(
+            color: scheme.outlineVariant.withValues(alpha: 0.55),
+          ),
+          boxShadow: AppShadows.soft(theme.brightness),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 58,
+              height: 58,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                gradient: AppGradients.ai,
+                shape: BoxShape.circle,
+                boxShadow: AppShadows.glow(AppColors.mint),
+              ),
+              child: const Icon(
+                Icons.eco_rounded,
+                color: AppColors.forest,
+                size: 30,
+              ),
+            ),
+            const SizedBox(height: 20),
+            Text(
+              l10n.signIn,
               style: theme.textTheme.headlineSmall?.copyWith(
                 fontWeight: FontWeight.w800,
               ),
             ),
-          ],
-        ),
-        const SizedBox(height: 32),
-        Text(
-          l10n.welcomeTitle,
-          style: theme.textTheme.displaySmall?.copyWith(
-            fontWeight: FontWeight.w800,
-            height: 1.1,
-          ),
-        ),
-        const SizedBox(height: 16),
-        Text(
-          l10n.welcomeBody,
-          style: theme.textTheme.titleMedium?.copyWith(
-            color: theme.colorScheme.onSurfaceVariant,
-            height: 1.5,
-          ),
-        ),
-        const SizedBox(height: 28),
-        for (final line in [
-          l10n.welcomeBullet1,
-          l10n.welcomeBullet2,
-          l10n.welcomeBullet3,
-        ])
-          Padding(
-            padding: const EdgeInsets.only(bottom: 12),
-            child: Row(
-              children: [
-                Icon(
-                  Icons.check_circle,
-                  color: theme.colorScheme.primary,
-                  size: 20,
-                ),
-                const SizedBox(width: 10),
-                Expanded(child: Text(line, style: theme.textTheme.bodyLarge)),
-              ],
-            ),
-          ),
-      ],
-    );
-
-    final form = Card(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              l10n.signIn,
-              style: theme.textTheme.headlineSmall?.copyWith(
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-            const SizedBox(height: 10),
+            const SizedBox(height: 8),
             Text(
               l10n.googleOnlyNote,
               style: theme.textTheme.bodyMedium?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-                height: 1.45,
+                color: scheme.onSurfaceVariant,
+                height: 1.5,
               ),
             ),
-            const SizedBox(height: 24),
+            const SizedBox(height: 22),
             if (_busy) ...[
-              const Center(
-                child: SizedBox(
-                  width: 28,
-                  height: 28,
-                  child: CircularProgressIndicator(strokeWidth: 2.5),
+              Container(
+                padding: const EdgeInsets.all(18),
+                decoration: BoxDecoration(
+                  color: scheme.primaryContainer.withValues(alpha: 0.55),
+                  borderRadius: BorderRadius.circular(AppRadii.md),
+                ),
+                child: Column(
+                  children: [
+                    const SizedBox(
+                      width: 26,
+                      height: 26,
+                      child: CircularProgressIndicator(strokeWidth: 2.5),
+                    ),
+                    const SizedBox(height: 13),
+                    Text(
+                      l10n.waitingForGoogle,
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(height: 5),
+                    Text(
+                      l10n.googleWindowHint,
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: scheme.onSurfaceVariant,
+                      ),
+                    ),
+                    const SizedBox(height: 7),
+                    TextButton(onPressed: _cancel, child: Text(l10n.cancel)),
+                  ],
                 ),
               ),
-              const SizedBox(height: 14),
-              Text(
-                l10n.waitingForGoogle,
-                textAlign: TextAlign.center,
-                style: theme.textTheme.titleSmall?.copyWith(
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              const SizedBox(height: 6),
-              Text(
-                l10n.googleWindowHint,
-                textAlign: TextAlign.center,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
-              ),
-              const SizedBox(height: 12),
-              TextButton(onPressed: _cancel, child: Text(l10n.cancel)),
             ] else ...[
               FilledButton(
-                onPressed: _googleSignIn,
                 style: FilledButton.styleFrom(
-                  backgroundColor: Colors.white,
-                  foregroundColor: const Color(0xFF1F1F1F),
-                  side: BorderSide(color: theme.colorScheme.outlineVariant),
+                  backgroundColor: theme.brightness == Brightness.light
+                      ? AppColors.forest
+                      : AppColors.lime,
+                  foregroundColor: theme.brightness == Brightness.light
+                      ? Colors.white
+                      : AppColors.forest,
+                  minimumSize: const Size(0, 58),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(17),
+                  ),
                 ),
+                onPressed: _googleSignIn,
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Container(
-                      width: 22,
-                      height: 22,
+                      width: 25,
+                      height: 25,
                       alignment: Alignment.center,
                       decoration: const BoxDecoration(
-                        color: Color(0xFF4285F4),
+                        color: Colors.white,
                         shape: BoxShape.circle,
                       ),
                       child: const Text(
                         'G',
                         style: TextStyle(
-                          color: Colors.white,
+                          color: Color(0xFF4285F4),
+                          fontWeight: FontWeight.w900,
+                          fontSize: 15,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Flexible(
+                      child: Text(
+                        l10n.continueWithGoogle,
+                        maxLines: 2,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
                           fontWeight: FontWeight.w800,
                           fontSize: 14,
                         ),
                       ),
                     ),
-                    const SizedBox(width: 10),
-                    Text(l10n.continueWithGoogle),
                   ],
                 ),
               ),
               if (_error != null) ...[
                 const SizedBox(height: 14),
-                Text(
-                  _error!,
-                  style: TextStyle(color: theme.colorScheme.error, height: 1.4),
+                Container(
+                  padding: const EdgeInsets.all(11),
+                  decoration: BoxDecoration(
+                    color: scheme.errorContainer,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Text(
+                    _error!,
+                    style: TextStyle(
+                      color: scheme.onErrorContainer,
+                      fontSize: 12,
+                      height: 1.4,
+                    ),
+                  ),
                 ),
               ],
-              const SizedBox(height: 12),
+              const SizedBox(height: 14),
               Text(
                 l10n.googlePrivacyNote,
                 textAlign: TextAlign.center,
                 style: theme.textTheme.bodySmall?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
+                  color: scheme.onSurfaceVariant,
+                  height: 1.45,
                 ),
               ),
             ],
           ],
-        ),
-      ),
-    );
-
-    return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 1080),
-              child: wide
-                  ? Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        Expanded(
-                          flex: 6,
-                          child: Padding(
-                            padding: const EdgeInsets.all(24),
-                            child: pitch,
-                          ),
-                        ),
-                        Expanded(flex: 4, child: form),
-                      ],
-                    )
-                  : Column(children: [pitch, const SizedBox(height: 32), form]),
-            ),
-          ),
         ),
       ),
     );

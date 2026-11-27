@@ -3,13 +3,18 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:intl/intl.dart';
 
 import '../../core/api/models.dart';
 import '../../core/db/database.dart';
 import '../../core/format.dart';
+import '../../core/haptics.dart';
 import '../../core/providers.dart';
+import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
+import '../../widgets/aisle_widgets.dart';
+import '../../widgets/brand_widgets.dart';
 
 class InsightsScreen extends ConsumerStatefulWidget {
   const InsightsScreen({super.key, required this.houseId});
@@ -60,6 +65,7 @@ class _InsightsScreenState extends ConsumerState<InsightsScreen> {
     final l10n = AppLocalizations.of(context);
     final source = await showModalBottomSheet<ImageSource>(
       context: context,
+      useRootNavigator: true,
       builder: (context) => SafeArea(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -97,9 +103,8 @@ class _InsightsScreenState extends ConsumerState<InsightsScreen> {
       await _showReceipt(data);
     } on ApiException catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(e.message)),
-        );
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(e.message)));
       }
     } catch (e) {
       if (mounted) {
@@ -120,9 +125,12 @@ class _InsightsScreenState extends ConsumerState<InsightsScreen> {
         .whereType<Map>()
         .map((e) => e.cast<String, dynamic>())
         .toList();
-    final items = ((data['items'] as List?) ?? const []).whereType<Map>().length;
+    final items = ((data['items'] as List?) ?? const [])
+        .whereType<Map>()
+        .length;
     await showModalBottomSheet<void>(
       context: context,
+      useRootNavigator: true,
       isScrollControlled: true,
       showDragHandle: true,
       builder: (context) => SafeArea(
@@ -132,41 +140,92 @@ class _InsightsScreenState extends ConsumerState<InsightsScreen> {
             shrinkWrap: true,
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 28),
             children: [
-              Text(
-                l10n.receiptScanned,
-                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              const SizedBox(height: 12),
-              if ((data['storeName'] as String?)?.isNotEmpty ?? false)
-                ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  leading: const Icon(Icons.storefront_outlined),
-                  title: Text(l10n.storeDetected),
-                  subtitle: Text(data['storeName'] as String),
-                ),
-              if (data['totalMinor'] is num)
-                ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  leading: const Icon(Icons.receipt_long_outlined),
-                  title: Text(l10n.receiptTotal),
-                  trailing: Text(
-                    moneyText(house, (data['totalMinor'] as num).toInt()),
-                    style: const TextStyle(fontWeight: FontWeight.w700),
+              Container(
+                padding: const EdgeInsets.fromLTRB(16, 15, 16, 15),
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [Color(0xFFE4F5EA), Color(0xFFFFF6E3)],
                   ),
+                  borderRadius: BorderRadius.circular(AppRadii.lg),
                 ),
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                leading: const Icon(Icons.shopping_basket_outlined),
-                title: Text('$items ${items == 1 ? 'item' : 'items'}'),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 48,
+                      height: 48,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.7),
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      child: const Icon(
+                        Icons.receipt_long_rounded,
+                        size: 25,
+                        color: AppColors.pine,
+                      ),
+                    ),
+                    const SizedBox(width: 11),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            l10n.receiptScanned,
+                            style: Theme.of(context).textTheme.titleLarge,
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            [
+                              if ((data['storeName'] as String?)?.isNotEmpty ??
+                                  false)
+                                data['storeName'] as String,
+                              '$items ${items == 1 ? 'item' : 'items'}',
+                            ].join(' · '),
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: Theme.of(context)
+                                  .colorScheme
+                                  .onSurfaceVariant,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    if (data['totalMinor'] is num)
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          Text(
+                            l10n.receiptTotal,
+                            style: TextStyle(
+                              fontSize: 10,
+                              color: Theme.of(context)
+                                  .colorScheme
+                                  .onSurfaceVariant,
+                            ),
+                          ),
+                          Text(
+                            moneyText(
+                              house,
+                              (data['totalMinor'] as num).toInt(),
+                            ),
+                            style: const TextStyle(
+                              fontWeight: FontWeight.w800,
+                              fontSize: 16,
+                            ),
+                          ),
+                        ],
+                      ),
+                  ],
+                ),
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: 14),
               Text(
                 l10n.priceChanges,
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.w700,
-                ),
+                style: Theme.of(context).textTheme.titleMedium
+                    ?.copyWith(fontWeight: FontWeight.w700),
               ),
               if (changes.isEmpty)
                 Padding(
@@ -190,7 +249,8 @@ class _InsightsScreenState extends ConsumerState<InsightsScreen> {
                     trailing: Text(
                       '${(change['pct'] as num?)?.toStringAsFixed(1) ?? ''}%',
                       style: TextStyle(
-                        color: (change['pct'] as num?) != null &&
+                        color:
+                            (change['pct'] as num?) != null &&
                                 (change['pct'] as num) > 0
                             ? Theme.of(context).colorScheme.error
                             : Theme.of(context).colorScheme.primary,
@@ -209,24 +269,38 @@ class _InsightsScreenState extends ConsumerState<InsightsScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final house = ref.watch(houseProvider(widget.houseId)).value;
-    final history = ref.watch(historyProvider(widget.houseId)).value ?? const <HistoryEntry>[];
+    final history =
+        ref.watch(historyProvider(widget.houseId)).value ??
+        const <HistoryEntry>[];
     final trips =
-        ref.watch(finishedTripsProvider(widget.houseId)).value ?? const <Trip>[];
-    final stores = ref.watch(storesProvider(widget.houseId)).value ?? const <Store>[];
+        ref.watch(finishedTripsProvider(widget.houseId)).value ??
+        const <Trip>[];
+    final stores =
+        ref.watch(storesProvider(widget.houseId)).value ?? const <Store>[];
     final session = ref.watch(sessionControllerProvider).value;
     if (house == null) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
     final isOwner =
-        session?.houses.any((h) => h.id == widget.houseId && h.role == 'owner') ?? false;
+        session?.houses.any(
+          (h) => h.id == widget.houseId && h.role == 'owner',
+        ) ??
+        false;
     final locale = localeFor(house);
-    final data = _remote != null ? _InsightsData.fromJson(_remote!) : _localData(history, trips);
+    final data = _remote != null
+        ? _InsightsData.fromJson(_remote!)
+        : _localData(history, trips);
 
     return DefaultTabController(
       length: 3,
       child: Scaffold(
+        backgroundColor: Colors.transparent,
         appBar: AppBar(
-          title: Text(l10n.insights),
+          title: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [Eyebrow(l10n.history), Text(l10n.insights)],
+          ),
+          toolbarHeight: 74,
           actions: [
             if (_scanningReceipt)
               const Padding(
@@ -238,33 +312,84 @@ class _InsightsScreenState extends ConsumerState<InsightsScreen> {
                 ),
               )
             else
-              IconButton(
-                tooltip: l10n.scanReceipt,
-                icon: const Icon(Icons.document_scanner_outlined),
-                onPressed: _scanReceipt,
+              Padding(
+                padding: const EdgeInsetsDirectional.only(end: 8),
+                child: IconButton.filledTonal(
+                  tooltip: l10n.scanReceipt,
+                  style: IconButton.styleFrom(
+                    backgroundColor: AppColors.lime,
+                    foregroundColor: AppColors.forest,
+                  ),
+                  icon: const Icon(Icons.document_scanner_outlined),
+                  onPressed: () {
+                    AppHaptics.tap();
+                    _scanReceipt();
+                  },
+                ),
               ),
           ],
-          bottom: TabBar(
-            tabs: [
-              Tab(text: l10n.thisMonth),
-              const Tab(text: 'Trips'),
-              const Tab(text: 'Items'),
-            ],
+          bottom: PreferredSize(
+            preferredSize: const Size.fromHeight(58),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+              child: Container(
+                padding: const EdgeInsets.all(4),
+                decoration: BoxDecoration(
+                  color: Theme.of(context).colorScheme.surfaceContainerHigh
+                      .withValues(alpha: 0.62),
+                  borderRadius: BorderRadius.circular(999),
+                ),
+                child: TabBar(
+                  dividerColor: Colors.transparent,
+                  indicatorSize: TabBarIndicatorSize.tab,
+                  indicator: BoxDecoration(
+                    color: Theme.of(context).colorScheme.primary,
+                    borderRadius: BorderRadius.circular(999),
+                  ),
+                  labelColor: Theme.of(context).colorScheme.onPrimary,
+                  unselectedLabelColor: Theme.of(context)
+                      .colorScheme
+                      .onSurfaceVariant,
+                  labelStyle: const TextStyle(
+                    fontWeight: FontWeight.w800,
+                    fontSize: 12,
+                  ),
+                  tabs: [
+                    Tab(text: l10n.thisMonth),
+                    Tab(text: l10n.tripsTab),
+                    Tab(text: l10n.itemsTab),
+                  ],
+                ),
+              ),
+            ),
           ),
         ),
         body: !_loaded
             ? const Center(child: CircularProgressIndicator())
             : TabBarView(
                 children: [
-                  _refreshable(_tabChildren(l10n, data, () {
-                    return _monthTab(house, l10n, locale, isOwner, data);
-                  })),
-                  _refreshable(_tabChildren(l10n, data, () {
-                    return _tripsTab(house, l10n, locale, data, stores, history);
-                  })),
-                  _refreshable(_tabChildren(l10n, data, () {
-                    return _itemsTab(l10n, house, data);
-                  })),
+                  _refreshable(
+                    _tabChildren(l10n, data, () {
+                      return _monthTab(house, l10n, locale, isOwner, data);
+                    }),
+                  ),
+                  _refreshable(
+                    _tabChildren(l10n, data, () {
+                      return _tripsTab(
+                        house,
+                        l10n,
+                        locale,
+                        data,
+                        stores,
+                        history,
+                      );
+                    }),
+                  ),
+                  _refreshable(
+                    _tabChildren(l10n, data, () {
+                      return _itemsTab(l10n, house, data);
+                    }),
+                  ),
                 ],
               ),
       ),
@@ -299,47 +424,125 @@ class _InsightsScreenState extends ConsumerState<InsightsScreen> {
     final house = ref.read(houseProvider(widget.houseId)).value;
     if (house == null) return const SizedBox.shrink();
     final scheme = Theme.of(context).colorScheme;
-    return Card(
-      margin: const EdgeInsets.only(bottom: 12),
-      color: scheme.secondaryContainer,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: BrandCard(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            scheme.secondaryContainer.withValues(alpha: 0.9),
+            scheme.surfaceContainerLow,
+          ],
+        ),
+        padding: const EdgeInsets.fromLTRB(15, 13, 15, 13),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
               children: [
-                Icon(Icons.price_change_outlined, color: scheme.onSecondaryContainer),
-                const SizedBox(width: 8),
-                Text(
-                  l10n.priceChanges,
-                  style: TextStyle(
-                    fontWeight: FontWeight.w700,
-                    color: scheme.onSecondaryContainer,
+                Container(
+                  width: 34,
+                  height: 34,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.55),
+                    shape: BoxShape.circle,
+                  ),
+                  child: const Text('📉', style: TextStyle(fontSize: 17)),
+                ),
+                const SizedBox(width: 9),
+                Expanded(
+                  child: Text(
+                    l10n.priceChanges,
+                    style: Theme.of(context).textTheme.titleMedium,
                   ),
                 ),
+                SoftPill(label: '${_priceAlerts.length}'),
               ],
             ),
-            for (final alert in _priceAlerts.take(5))
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                dense: true,
-                title: Text(alert['name']?.toString() ?? ''),
-                subtitle: Text(
-                  '${moneyText(house, (alert['old_typ_minor'] as num?)?.toInt() ?? 0)} → '
-                  '${moneyText(house, (alert['new_typ_minor'] as num?)?.toInt() ?? 0)}'
-                  '${(alert['store_name'] as String?)?.isNotEmpty ?? false ? ' · ${alert['store_name']}' : ''}',
-                ),
-                trailing: Text(
-                  '${(alert['pct'] as num?)?.toStringAsFixed(1) ?? ''}%',
-                  style: TextStyle(
-                    fontWeight: FontWeight.w700,
-                    color: ((alert['pct'] as num?) ?? 0) > 0
-                        ? scheme.error
-                        : scheme.primary,
-                  ),
-                ),
+            const SizedBox(height: 10),
+            SizedBox(
+              height: 76,
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                itemCount: _priceAlerts.take(5).length,
+                separatorBuilder: (_, _) => const SizedBox(width: 8),
+                itemBuilder: (context, index) {
+                  final alert = _priceAlerts[index];
+                  final pct = (alert['pct'] as num?) ?? 0;
+                  final up = pct > 0;
+                  return Container(
+                    width: 208,
+                    padding: const EdgeInsets.all(11),
+                    decoration: BoxDecoration(
+                      color: scheme.surfaceContainerLow.withValues(alpha: 0.78),
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(
+                        color: scheme.outlineVariant.withValues(alpha: 0.5),
+                      ),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                alert['name']?.toString() ?? '',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w700,
+                                  fontSize: 12,
+                                ),
+                              ),
+                            ),
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 5,
+                                vertical: 2,
+                              ),
+                              decoration: BoxDecoration(
+                                color: (up ? AppColors.coral : AppColors.mint)
+                                    .withValues(alpha: 0.15),
+                                borderRadius: BorderRadius.circular(999),
+                              ),
+                              child: Text(
+                                '${pct > 0 ? '+' : ''}${pct.toStringAsFixed(1)}%',
+                                style: TextStyle(
+                                  fontSize: 9,
+                                  fontWeight: FontWeight.w800,
+                                  color: up ? AppColors.coral : AppColors.pine,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        const Spacer(),
+                        Text(
+                          '${moneyText(house, (alert['old_typ_minor'] as num?)?.toInt() ?? 0)} → '
+                          '${moneyText(house, (alert['new_typ_minor'] as num?)?.toInt() ?? 0)}',
+                          style: TextStyle(
+                            fontSize: 11,
+                            color: scheme.onSurfaceVariant,
+                          ),
+                        ),
+                        if ((alert['store_name'] as String?)?.isNotEmpty ??
+                            false)
+                          Text(
+                            alert['store_name'] as String,
+                            style: TextStyle(
+                              fontSize: 10,
+                              color: scheme.onSurfaceVariant,
+                            ),
+                          ),
+                      ],
+                    ),
+                  );
+                },
               ),
+            ),
           ],
         ),
       ),
@@ -361,7 +564,7 @@ class _InsightsScreenState extends ConsumerState<InsightsScreen> {
           const SizedBox(width: 8),
           Expanded(
             child: Text(
-              "Couldn't refresh — showing saved data.",
+              l10n.couldNotRefresh,
               style: TextStyle(fontSize: 13, color: scheme.onErrorContainer),
             ),
           ),
@@ -381,16 +584,14 @@ class _InsightsScreenState extends ConsumerState<InsightsScreen> {
             Icon(Icons.cloud_off, size: 40, color: scheme.onSurfaceVariant),
             const SizedBox(height: 12),
             Text(
-              "Couldn't load insights",
-              style: Theme.of(context)
-                  .textTheme
-                  .titleMedium
+              l10n.couldNotLoadInsights,
+              style: Theme.of(context).textTheme.titleMedium
                   ?.copyWith(fontWeight: FontWeight.w700),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 4),
             Text(
-              'Check your connection and try again.',
+              l10n.connectionRetry,
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: 13, color: scheme.onSurfaceVariant),
             ),
@@ -406,12 +607,15 @@ class _InsightsScreenState extends ConsumerState<InsightsScreen> {
     );
   }
 
-  Widget _card({required String title, Widget? trailing, required Widget child}) {
-    final theme = Theme.of(context);
-    return Card(
-      margin: const EdgeInsets.only(bottom: 12),
-      child: Padding(
-        padding: const EdgeInsets.all(16),
+  Widget _card({
+    required String title,
+    Widget? trailing,
+    required Widget child,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: BrandCard(
+        padding: const EdgeInsets.all(18),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -420,13 +624,13 @@ class _InsightsScreenState extends ConsumerState<InsightsScreen> {
                 Expanded(
                   child: Text(
                     title,
-                    style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+                    style: Theme.of(context).textTheme.titleMedium,
                   ),
                 ),
                 ?trailing,
               ],
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 13),
             child,
           ],
         ),
@@ -458,43 +662,160 @@ class _InsightsScreenState extends ConsumerState<InsightsScreen> {
   ) {
     final scheme = Theme.of(context).colorScheme;
     final total = data.monthTotal;
+    if (total == 0 &&
+        data.bySection.every((section) => section.spendMinor == 0)) {
+      return [
+        _card(
+          title: l10n.spendThisMonth,
+          child: SizedBox(
+            width: double.infinity,
+            child: BrandEmptyState(
+              emoji: '🌱',
+              title: l10n.noInsightsYet,
+              body: l10n.insightsEmptyBody,
+            ),
+          ),
+        ),
+        if (isOwner) _aiUsageCard(house, l10n, data.aiUsage),
+      ];
+    }
     return [
+      if (data.bySection.isEmpty)
+        _card(title: l10n.spendThisMonth, child: _muted(l10n.noInsightsYet))
+      else
+        Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child:
+              BrandCard(
+                    gradient: AppGradients.hero,
+                    borderColor: Colors.transparent,
+                    padding: const EdgeInsets.fromLTRB(19, 18, 19, 18),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Eyebrow(l10n.spendThisMonth, color: AppColors.lime),
+                            const Spacer(),
+                            SparkleBadge(label: l10n.liveLabel),
+                          ],
+                        ),
+                        const SizedBox(height: 7),
+                        Text(
+                          moneyText(house, total),
+                          style: Theme.of(context).textTheme.displaySmall
+                              ?.copyWith(color: Colors.white, fontSize: 38),
+                        ),
+                        const SizedBox(height: 3),
+                        Text(
+                          l10n.estimatedTotal,
+                          style: TextStyle(
+                            color: Colors.white.withValues(alpha: 0.6),
+                            fontSize: 12,
+                          ),
+                        ),
+                        const SizedBox(height: 13),
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(999),
+                          child: TweenAnimationBuilder<double>(
+                            tween: Tween(begin: 0, end: 0.72),
+                            duration: const Duration(milliseconds: 750),
+                            curve: Curves.easeOutCubic,
+                            builder: (context, value, _) =>
+                                LinearProgressIndicator(
+                                  value: value,
+                                  minHeight: 8,
+                                  backgroundColor: Colors.white.withValues(
+                                    alpha: 0.16,
+                                  ),
+                                  color: AppColors.lime,
+                                ),
+                          ),
+                        ),
+                        const SizedBox(height: 9),
+                        Row(
+                          children: [
+                            Text(
+                              '${data.bySection.length} ${l10n.aisle.toUpperCase()}',
+                              style: TextStyle(
+                                color: Colors.white.withValues(alpha: 0.6),
+                                fontSize: 10,
+                              ),
+                            ),
+                            const Spacer(),
+                            Flexible(
+                              child: Text(
+                                data.estimateErrorPct == null
+                                    ? ''
+                                    : l10n.offBy(
+                                        _percentText(data.estimateErrorPct!),
+                                      ),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  color: Colors.white.withValues(alpha: 0.6),
+                                  fontSize: 10,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  )
+                  .animate()
+                  .fadeIn(duration: 420.ms)
+                  .slideY(begin: 0.04, end: 0, curve: AppMotion.gentle),
+        ),
       _card(
-        title: l10n.spendThisMonth,
-        trailing: data.bySection.isEmpty
-            ? null
-            : Text(
-                moneyText(house, total),
-                style: Theme.of(context)
-                    .textTheme
-                    .titleLarge
-                    ?.copyWith(fontWeight: FontWeight.w700),
-              ),
-        child: data.bySection.isEmpty
-            ? _muted(l10n.noInsightsYet)
-            : Column(
-                children: [
-                  for (final section in data.bySection)
-                    _spendBar(house, locale, section, data.maxSectionSpend),
-                ],
-              ),
+        title: l10n.byAisle,
+        trailing: Text(
+          moneyText(house, total),
+          style: Theme.of(context).textTheme.titleMedium
+              ?.copyWith(color: scheme.primary, fontWeight: FontWeight.w800),
+        ),
+        child: Column(
+          children: [
+            for (final section in data.bySection)
+              _spendBar(house, locale, section, data.maxSectionSpend),
+          ],
+        ),
       ),
       _card(
         title: l10n.estimateAccuracy,
         child: data.estimateErrorPct == null
-            ? _muted('Finish a trip with shelf prices to see how close estimates were.')
-            : Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+            ? _muted(l10n.estimateAccuracyHint)
+            : Row(
                 children: [
-                  Text(
-                    '${_percentText(data.estimateErrorPct!)}%',
-                    style: Theme.of(context).textTheme.displaySmall?.copyWith(
-                          fontWeight: FontWeight.w700,
-                          color: scheme.primary,
+                  SizedBox(
+                    width: 66,
+                    height: 66,
+                    child: Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        CircularProgressIndicator(
+                          value: (data.estimateErrorPct! / 30).clamp(0.0, 1.0),
+                          strokeWidth: 8,
+                          backgroundColor: scheme.surfaceContainerHighest,
+                          color: scheme.tertiary,
                         ),
+                        Text(
+                          '${_percentText(data.estimateErrorPct!)}%',
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w800,
+                            fontSize: 12,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                  const SizedBox(height: 4),
-                  Text(l10n.offBy(_percentText(data.estimateErrorPct!))),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Text(
+                      l10n.offBy(_percentText(data.estimateErrorPct!)),
+                      style: Theme.of(context).textTheme.bodyMedium,
+                    ),
+                  ),
                 ],
               ),
       ),
@@ -502,46 +823,70 @@ class _InsightsScreenState extends ConsumerState<InsightsScreen> {
     ];
   }
 
-  Widget _spendBar(House house, String locale, _SectionSpend section, int maxSpend) {
+  Widget _spendBar(
+    House house,
+    String locale,
+    _SectionSpend section,
+    int maxSpend,
+  ) {
     final scheme = Theme.of(context).colorScheme;
-    final fraction = maxSpend <= 0 ? 0.0 : (section.spendMinor / maxSpend).clamp(0.0, 1.0);
+    final fraction = maxSpend <= 0
+        ? 0.0
+        : (section.spendMinor / maxSpend).clamp(0.0, 1.0);
+    final tint = aisleTint(section.aisleId);
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 6),
+      padding: const EdgeInsets.symmetric(vertical: 7),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Text(aisleEmoji(section.aisleId), style: const TextStyle(fontSize: 16)),
-              const SizedBox(width: 8),
+              Container(
+                width: 30,
+                height: 30,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: tint.withValues(alpha: 0.18),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Text(
+                  aisleEmoji(section.aisleId),
+                  style: const TextStyle(fontSize: 15),
+                ),
+              ),
+              const SizedBox(width: 9),
               Expanded(
                 child: Text(
                   aisleName(section.aisleId, locale),
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(fontWeight: FontWeight.w600),
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w600,
+                    fontSize: 13,
+                  ),
                 ),
               ),
               const SizedBox(width: 8),
-              Text(moneyText(house, section.spendMinor)),
+              Text(
+                moneyText(house, section.spendMinor),
+                style: const TextStyle(
+                  fontWeight: FontWeight.w700,
+                  fontSize: 12,
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 6),
           ClipRRect(
-            borderRadius: BorderRadius.circular(6),
-            child: SizedBox(
-              height: 10,
-              child: Stack(
-                children: [
-                  Positioned.fill(
-                    child: ColoredBox(color: scheme.surfaceContainerHighest),
-                  ),
-                  FractionallySizedBox(
-                    widthFactor: fraction,
-                    heightFactor: 1,
-                    alignment: AlignmentDirectional.centerStart,
-                    child: ColoredBox(color: scheme.primary),
-                  ),
-                ],
+            borderRadius: BorderRadius.circular(999),
+            child: TweenAnimationBuilder<double>(
+              tween: Tween(begin: 0, end: fraction),
+              duration: const Duration(milliseconds: 650),
+              curve: Curves.easeOutCubic,
+              builder: (context, value, _) => LinearProgressIndicator(
+                value: value,
+                minHeight: 7,
+                backgroundColor: scheme.surfaceContainerHighest,
+                color: tint,
               ),
             ),
           ),
@@ -550,49 +895,138 @@ class _InsightsScreenState extends ConsumerState<InsightsScreen> {
     );
   }
 
-  Widget _aiUsageCard(House house, AppLocalizations l10n, List<_AiFeature> features) {
-    final scheme = Theme.of(context).colorScheme;
-    final total = features.fold<double>(0, (sum, feature) => sum + feature.costUsd);
+  Widget _aiUsageCard(
+    House house,
+    AppLocalizations l10n,
+    List<_AiFeature> features,
+  ) {
+    final total = features.fold<double>(
+      0,
+      (sum, feature) => sum + feature.costUsd,
+    );
     final budget = house.aiBudgetUsdMicros / 1000000;
     final fraction = budget <= 0 ? 0.0 : (total / budget).clamp(0.0, 1.0);
-    return _card(
-      title: l10n.aiUsage,
-      trailing: Text(
-        _remote == null ? '—' : _usdText(total),
-        style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(6),
-            child: LinearProgressIndicator(value: fraction, minHeight: 8),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            '${_remote == null ? '—' : _usdText(total)} of ${_usdText(budget)} budget',
-            style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant),
-          ),
-          if (_remote == null)
-            _muted('AI usage is only available with a connection.')
-          else if (features.isEmpty)
-            _muted('No AI use this month.')
-          else
-            for (final feature in features)
-              Padding(
-                padding: const EdgeInsets.only(top: 8),
-                child: Row(
-                  children: [
-                    Expanded(child: Text(_featureLabel(feature.feature))),
-                    Text('${feature.calls}',
-                        style: TextStyle(color: scheme.onSurfaceVariant)),
-                    const SizedBox(width: 12),
-                    Text(_usdText(feature.costUsd),
-                        style: const TextStyle(fontWeight: FontWeight.w600)),
-                  ],
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: BrandCard(
+        gradient: AppGradients.hero,
+        borderColor: Colors.transparent,
+        padding: const EdgeInsets.all(18),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Container(
+                  width: 38,
+                  height: 38,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.12),
+                    borderRadius: BorderRadius.circular(13),
+                  ),
+                  child: const Icon(
+                    Icons.auto_awesome,
+                    size: 19,
+                    color: AppColors.lime,
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l10n.aiUsage,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 15,
+                        ),
+                      ),
+                      Text(
+                        _remote == null ? '—' : _usdText(total),
+                        style: const TextStyle(
+                          color: AppColors.lime,
+                          fontWeight: FontWeight.w800,
+                          fontSize: 17,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                SoftPill(
+                  label: _usdText(budget),
+                  color: Colors.white.withValues(alpha: 0.10),
+                  foreground: Colors.white,
+                ),
+              ],
+            ),
+            const SizedBox(height: 13),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(999),
+              child: TweenAnimationBuilder<double>(
+                tween: Tween(begin: 0, end: fraction),
+                duration: const Duration(milliseconds: 700),
+                curve: Curves.easeOutCubic,
+                builder: (context, value, _) => LinearProgressIndicator(
+                  value: value,
+                  minHeight: 8,
+                  backgroundColor: Colors.white.withValues(alpha: 0.14),
+                  color: AppColors.lime,
                 ),
               ),
-        ],
+            ),
+            const SizedBox(height: 6),
+            Text(
+              l10n.budgetUsage(_usdText(total), _usdText(budget)),
+              style: TextStyle(
+                color: Colors.white.withValues(alpha: 0.6),
+                fontSize: 11,
+              ),
+            ),
+            if (_remote == null)
+              _muted(l10n.aiUsageConnection)
+            else if (features.isEmpty)
+              _muted(l10n.noAiUse)
+            else ...[
+              const SizedBox(height: 6),
+              for (final feature in features.take(6))
+                Padding(
+                  padding: const EdgeInsets.only(top: 7),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          _featureLabel(l10n, feature.feature),
+                          style: TextStyle(
+                            color: Colors.white.withValues(alpha: 0.8),
+                            fontSize: 12,
+                          ),
+                        ),
+                      ),
+                      Text(
+                        '${feature.calls}',
+                        style: TextStyle(
+                          color: Colors.white.withValues(alpha: 0.5),
+                          fontSize: 11,
+                        ),
+                      ),
+                      const SizedBox(width: 14),
+                      Text(
+                        _usdText(feature.costUsd),
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 12,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+            ],
+          ],
+        ),
       ),
     );
   }
@@ -608,9 +1042,7 @@ class _InsightsScreenState extends ConsumerState<InsightsScreen> {
     List<HistoryEntry> history,
   ) {
     if (data.trips.isEmpty) {
-      return [
-        _card(title: 'Trips', child: _muted(l10n.noInsightsYet)),
-      ];
+      return [_card(title: l10n.tripsTab, child: _muted(l10n.noInsightsYet))];
     }
     return [
       for (final trip in data.trips)
@@ -627,102 +1059,133 @@ class _InsightsScreenState extends ConsumerState<InsightsScreen> {
     List<HistoryEntry> history,
   ) {
     final scheme = Theme.of(context).colorScheme;
-    final storeName = _storeName(stores, trip.storeId);
+    final storeName = _storeName(l10n, stores, trip.storeId);
     final started = DateTime.fromMillisecondsSinceEpoch(trip.startedAt);
     final date = DateFormat.yMMMd(locale).format(started);
     final errorPct = trip.estimateErrorPct;
     final entries = history.where((e) => e.tripId == trip.id).toList();
     final byAisle = <String, int>{};
     for (final entry in entries) {
-      byAisle[entry.aisleId] = (byAisle[entry.aisleId] ?? 0) + (entry.pricePaidMinor ?? 0);
+      byAisle[entry.aisleId] =
+          (byAisle[entry.aisleId] ?? 0) + (entry.pricePaidMinor ?? 0);
     }
     final aisleRows = byAisle.entries.toList()
       ..sort((a, b) => b.value.compareTo(a.value));
 
-    return Card(
-      margin: const EdgeInsets.only(bottom: 12),
-      child: Theme(
-        data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
-        child: ExpansionTile(
-          tilePadding: const EdgeInsetsDirectional.fromSTEB(14, 4, 14, 4),
-          childrenPadding: const EdgeInsetsDirectional.fromSTEB(14, 0, 14, 14),
-          leading: CircleAvatar(
-            backgroundColor: scheme.surfaceContainerHighest,
-            child: Icon(Icons.storefront, size: 20, color: scheme.onSurfaceVariant),
-          ),
-          title: Text(storeName, style: const TextStyle(fontWeight: FontWeight.w700)),
-          subtitle: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const SizedBox(height: 2),
-              Text(
-                '${relativeDay(trip.startedAt, locale: locale)} · $date',
-                style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant),
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: BrandCard(
+        padding: EdgeInsets.zero,
+        child: Theme(
+          data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+          child: ExpansionTile(
+            shape: const RoundedRectangleBorder(side: BorderSide.none),
+            collapsedShape: const RoundedRectangleBorder(side: BorderSide.none),
+            tilePadding: const EdgeInsetsDirectional.fromSTEB(14, 6, 14, 6),
+            childrenPadding: const EdgeInsetsDirectional.fromSTEB(
+              14,
+              0,
+              14,
+              14,
+            ),
+            leading: Container(
+              width: 42,
+              height: 42,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                gradient: AppGradients.mintGlow,
+                borderRadius: BorderRadius.circular(14),
               ),
-              const SizedBox(height: 4),
-              Wrap(
-                spacing: 8,
-                runSpacing: 4,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [
-                  Text('${l10n.estimated} ${_amount(house, trip.estMinor)}'),
-                  Text('${l10n.actual} ${_amount(house, trip.actualMinor)}'),
-                  if (errorPct != null) _errorBadge(errorPct),
-                ],
-              ),
-              const SizedBox(height: 2),
-              Text(
-                '${l10n.bought} ${trip.bought ?? '—'} · ${l10n.missing} ${trip.missing ?? '—'}',
-                style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant),
-              ),
-            ],
-          ),
-          children: [
-            _kv(l10n.estimated, _amount(house, trip.estMinor)),
-            _kv(l10n.actual, _amount(house, trip.actualMinor)),
-            if (trip.endedAt != null)
-              _kv(
-                'Finished',
-                DateFormat.yMMMd(locale).add_Hm().format(
-                      DateTime.fromMillisecondsSinceEpoch(trip.endedAt!),
-                    ),
-              ),
-            _kv(l10n.bought, '${trip.bought ?? '—'}'),
-            _kv(l10n.missing, '${trip.missing ?? '—'}'),
-            if (errorPct != null) _kv('Estimate error', '${_percentText(errorPct)}%'),
-            const SizedBox(height: 10),
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: Text(
-                'By section',
-                style: TextStyle(
-                  fontWeight: FontWeight.w700,
-                  fontSize: 13,
-                  color: scheme.onSurface,
-                ),
+              child: Icon(
+                Icons.storefront_rounded,
+                size: 20,
+                color: scheme.primary,
               ),
             ),
-            if (aisleRows.isEmpty)
-              _muted('No saved item details for this trip.')
-            else
-              for (final row in aisleRows)
-                Padding(
-                  padding: const EdgeInsets.only(top: 6),
-                  child: Row(
-                    children: [
-                      Text(aisleEmoji(row.key)),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Text(
-                          aisleName(row.key, locale),
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                      Text(moneyText(house, row.value)),
-                    ],
+            title: Text(
+              storeName,
+              style: const TextStyle(fontWeight: FontWeight.w700),
+            ),
+            subtitle: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const SizedBox(height: 2),
+                Text(
+                  '${relativeDay(trip.startedAt, locale: locale)} · $date',
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: scheme.onSurfaceVariant,
                   ),
                 ),
-          ],
+                const SizedBox(height: 4),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 4,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Text('${l10n.estimated} ${_amount(house, trip.estMinor)}'),
+                    Text('${l10n.actual} ${_amount(house, trip.actualMinor)}'),
+                    if (errorPct != null) _errorBadge(errorPct),
+                  ],
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  '${l10n.bought} ${trip.bought ?? '—'} · ${l10n.missing} ${trip.missing ?? '—'}',
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: scheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
+            ),
+            children: [
+              _kv(l10n.estimated, _amount(house, trip.estMinor)),
+              _kv(l10n.actual, _amount(house, trip.actualMinor)),
+              if (trip.endedAt != null)
+                _kv(
+                  l10n.finishedLabel,
+                  DateFormat.yMMMd(locale).add_Hm().format(
+                    DateTime.fromMillisecondsSinceEpoch(trip.endedAt!),
+                  ),
+                ),
+              _kv(l10n.bought, '${trip.bought ?? '—'}'),
+              _kv(l10n.missing, '${trip.missing ?? '—'}'),
+              if (errorPct != null)
+                _kv(l10n.estimateError, '${_percentText(errorPct)}%'),
+              const SizedBox(height: 10),
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: Text(
+                  l10n.bySection,
+                  style: TextStyle(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 13,
+                    color: scheme.onSurface,
+                  ),
+                ),
+              ),
+              if (aisleRows.isEmpty)
+                _muted(l10n.noTripItemDetails)
+              else
+                for (final row in aisleRows)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 6),
+                    child: Row(
+                      children: [
+                        Text(aisleEmoji(row.key)),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            aisleName(row.key, locale),
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        Text(moneyText(house, row.value)),
+                      ],
+                    ),
+                  ),
+            ],
+          ),
         ),
       ),
     );
@@ -736,7 +1199,10 @@ class _InsightsScreenState extends ConsumerState<InsightsScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Expanded(
-            child: Text(label, style: TextStyle(fontSize: 13, color: scheme.onSurfaceVariant)),
+            child: Text(
+              label,
+              style: TextStyle(fontSize: 13, color: scheme.onSurfaceVariant),
+            ),
           ),
           const SizedBox(width: 12),
           Flexible(
@@ -756,8 +1222,8 @@ class _InsightsScreenState extends ConsumerState<InsightsScreen> {
     final (background, foreground) = pct <= 5
         ? (scheme.primaryContainer, scheme.onPrimaryContainer)
         : pct <= 15
-            ? (scheme.tertiaryContainer, scheme.onTertiaryContainer)
-            : (scheme.errorContainer, scheme.onErrorContainer);
+        ? (scheme.tertiaryContainer, scheme.onTertiaryContainer)
+        : (scheme.errorContainer, scheme.onErrorContainer);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
@@ -766,14 +1232,22 @@ class _InsightsScreenState extends ConsumerState<InsightsScreen> {
       ),
       child: Text(
         '${_percentText(pct)}% off',
-        style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: foreground),
+        style: TextStyle(
+          fontSize: 11,
+          fontWeight: FontWeight.w700,
+          color: foreground,
+        ),
       ),
     );
   }
 
   // ───────── items ─────────
 
-  List<Widget> _itemsTab(AppLocalizations l10n, House house, _InsightsData data) {
+  List<Widget> _itemsTab(
+    AppLocalizations l10n,
+    House house,
+    _InsightsData data,
+  ) {
     return [
       _card(
         title: l10n.topItems,
@@ -787,11 +1261,18 @@ class _InsightsScreenState extends ConsumerState<InsightsScreen> {
                       dense: true,
                       leading: CircleAvatar(
                         radius: 14,
-                        backgroundColor: Theme.of(context).colorScheme.surfaceContainerHighest,
-                        child: Text('${i + 1}', style: const TextStyle(fontSize: 12)),
+                        backgroundColor: Theme.of(context)
+                            .colorScheme
+                            .surfaceContainerHighest,
+                        child: Text(
+                          '${i + 1}',
+                          style: const TextStyle(fontSize: 12),
+                        ),
                       ),
                       title: Text(data.topItems[i].name),
-                      subtitle: Text(l10n.boughtTimes(data.topItems[i].purchases)),
+                      subtitle: Text(
+                        l10n.boughtTimes(data.topItems[i].purchases),
+                      ),
                       trailing: Text(
                         moneyText(house, data.topItems[i].spendMinor),
                         style: const TextStyle(fontWeight: FontWeight.w600),
@@ -816,14 +1297,17 @@ class _InsightsScreenState extends ConsumerState<InsightsScreen> {
         items: current.items + 1,
       );
     }
-    final sections = grouped.entries
-        .map((e) => _SectionSpend(
-              aisleId: e.key,
-              spendMinor: e.value.spend,
-              items: e.value.items,
-            ))
-        .toList()
-      ..sort((a, b) => b.spendMinor.compareTo(a.spendMinor));
+    final sections =
+        grouped.entries
+            .map(
+              (e) => _SectionSpend(
+                aisleId: e.key,
+                spendMinor: e.value.spend,
+                items: e.value.items,
+              ),
+            )
+            .toList()
+          ..sort((a, b) => b.spendMinor.compareTo(a.spendMinor));
 
     var errorSum = 0.0;
     var samples = 0;
@@ -839,17 +1323,25 @@ class _InsightsScreenState extends ConsumerState<InsightsScreen> {
     final topGrouped = <String, ({String name, int purchases, int spend})>{};
     for (final entry in history) {
       final current =
-          topGrouped[entry.canonicalKey] ?? (name: entry.name, purchases: 0, spend: 0);
+          topGrouped[entry.canonicalKey] ??
+          (name: entry.name, purchases: 0, spend: 0);
       topGrouped[entry.canonicalKey] = (
         name: current.name,
         purchases: current.purchases + 1,
         spend: current.spend + (entry.pricePaidMinor ?? 0),
       );
     }
-    final top = topGrouped.values
-        .map((v) => _TopItem(name: v.name, purchases: v.purchases, spendMinor: v.spend))
-        .toList()
-      ..sort((a, b) => b.purchases.compareTo(a.purchases));
+    final top =
+        topGrouped.values
+            .map(
+              (v) => _TopItem(
+                name: v.name,
+                purchases: v.purchases,
+                spendMinor: v.spend,
+              ),
+            )
+            .toList()
+          ..sort((a, b) => b.purchases.compareTo(a.purchases));
 
     return _InsightsData(
       bySection: sections,
@@ -866,21 +1358,24 @@ class _InsightsScreenState extends ConsumerState<InsightsScreen> {
             missing: trip.itemsMissing,
           ),
       ],
-      estimateErrorPct: samples > 0 ? (errorSum / samples * 1000).round() / 10 : null,
+      estimateErrorPct: samples > 0
+          ? (errorSum / samples * 1000).round() / 10
+          : null,
       topItems: top.take(10).toList(),
       aiUsage: const [],
     );
   }
 }
 
-String _storeName(List<Store> stores, String? id) {
+String _storeName(AppLocalizations l10n, List<Store> stores, String? id) {
   for (final store in stores) {
     if (store.id == id) return store.name;
   }
-  return 'Store';
+  return l10n.store;
 }
 
-String _amount(House house, int? minor) => minor == null ? '—' : moneyText(house, minor);
+String _amount(House house, int? minor) =>
+    minor == null ? '—' : moneyText(house, minor);
 
 String _percentText(double value) {
   final rounded = (value * 10).round() / 10;
@@ -892,29 +1387,42 @@ String _percentText(double value) {
 String _usdText(double value) {
   if (value == 0) return r'$0.00';
   final text = value >= 1 ? value.toStringAsFixed(2) : value.toStringAsFixed(3);
-  return '\$$text';
+  return '\u2066\$$text\u2069';
 }
 
-String _featureLabel(String feature) {
+String _featureLabel(AppLocalizations l10n, String feature) {
   switch (feature) {
     case 'enrich':
-      return 'Item enrichment';
+      return l10n.aiFeatureEnrichment;
     case 'market':
-      return 'Price estimates';
+      return l10n.aiFeaturePrices;
     case 'jev':
-      return 'Decisions';
+      return l10n.aiFeatureDecisions;
     case 'autocomplete':
-      return 'Autocomplete';
+      return l10n.aiFeatureAutocomplete;
     case 'photo':
-      return 'Item photos';
+      return l10n.aiFeaturePhotos;
     case 'meal':
-      return 'Meal plans';
+      return l10n.aiFeatureMeals;
     case 'substitutes':
-      return 'Substitutes';
+      return l10n.aiFeatureSubstitutes;
+    case 'fridge':
+      return l10n.aiFeatureFridge;
+    case 'receipt':
+    case 'receipts':
+      return l10n.aiFeatureReceipts;
+    case 'photo_add':
+      return l10n.aiFeaturePhotoAdd;
+    case 'live_price':
+      return l10n.aiFeatureLivePrice;
+    case 'assistant':
+      return l10n.aiFeatureAssistant;
   }
-  if (feature.isEmpty) return 'Other';
+  if (feature.isEmpty) return l10n.aiFeatureOther;
   final words = feature.replaceAll('_', ' ').trim();
-  return words.isEmpty ? 'Other' : words[0].toUpperCase() + words.substring(1);
+  return words.isEmpty
+      ? l10n.aiFeatureOther
+      : words[0].toUpperCase() + words.substring(1);
 }
 
 class _SectionSpend {
@@ -968,7 +1476,11 @@ class _TopItem {
 }
 
 class _AiFeature {
-  const _AiFeature({required this.feature, required this.calls, required this.costUsd});
+  const _AiFeature({
+    required this.feature,
+    required this.calls,
+    required this.costUsd,
+  });
   final String feature;
   final int calls;
   final double costUsd;
@@ -989,10 +1501,13 @@ class _InsightsData {
   final List<_TopItem> topItems;
   final List<_AiFeature> aiUsage;
 
-  int get monthTotal => bySection.fold(0, (sum, section) => sum + section.spendMinor);
+  int get monthTotal =>
+      bySection.fold(0, (sum, section) => sum + section.spendMinor);
 
-  int get maxSectionSpend =>
-      bySection.fold(0, (max, section) => section.spendMinor > max ? section.spendMinor : max);
+  int get maxSectionSpend => bySection.fold(
+    0,
+    (max, section) => section.spendMinor > max ? section.spendMinor : max,
+  );
 
   bool get isEmpty => bySection.isEmpty && trips.isEmpty && topItems.isEmpty;
 

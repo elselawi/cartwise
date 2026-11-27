@@ -516,5 +516,395 @@
   "ingredientsYouHave": "You have",
   "ingredientsMissing": "Missing",
   "addMissingToList": "Add missing items",
-  "selectPhotos": "Select photos"
+  "selectPhotos": "Select photos",
+  "goodMorning": "Good morning",
+  "goodAfternoon": "Good afternoon",
+  "goodEvening": "Good evening",
+  "aiSorted": "AI-sorted",
+  "yourListIsClear": "Your list is clear",
+  "yourListIsClearBody": "Add what you need and AI will find the right aisle, a local price and a photo.",
+  "addFirstItem": "Add your first item",
+  "readyToShop": "Ready to shop",
+  "quickAdd": "Quick add",
+  "smartSuggestions": "Smart suggestions",
+  "fromYourHistory": "From your history",
+  "yourKitchenInSync": "Your kitchen, in sync",
+  "itemsReady": "ready to shop",
+  "yourList": "Your list",
+  "priceHistory": "Price history",
+  "priceHistoryBody": "Scrub through what you paid",
+  "latestPurchase": "Latest purchase",
+  "noPriceHistory": "Scan a receipt to start building price history.",
+  "insightsEmptyBody": "Finish a trip or scan a receipt to see where your money goes.",
+  "itemsCount": "{count, plural, =0{No items} =1{1 item} other{{count} items}}",
+  "readyItems": "{count, plural, =0{No items ready} =1{1 item ready to shop} other{{count} items ready to shop}}",
+  "addItemCount": "{count, plural, =0{Add items} =1{Add 1 item} other{Add {count} items}}",
+  "tripsTab": "Trips",
+  "itemsTab": "Items",
+  "couldNotRefresh": "Couldn't refresh — showing saved data.",
+  "couldNotLoadInsights": "Couldn't load insights",
+  "connectionRetry": "Check your connection and try again.",
+  "estimateAccuracyHint": "Finish a trip with shelf prices to see how close estimates were.",
+  "aiUsageConnection": "AI usage is only available with a connection.",
+  "noAiUse": "No AI use this month.",
+  "finishedLabel": "Finished",
+  "estimateError": "Estimate error",
+  "bySection": "By section",
+  "noTripItemDetails": "No saved item details for this trip.",
+  "liveLabel": "LIVE",
+  "aiFeatureEnrichment": "Item enrichment",
+  "aiFeaturePrices": "Price estimates",
+  "aiFeatureDecisions": "Decisions",
+  "aiFeatureAutocomplete": "Autocomplete",
+  "aiFeaturePhotos": "Item photos",
+  "aiFeatureMeals": "Meal plans",
+  "aiFeatureSubstitutes": "Substitutes",
+  "aiFeatureAssistant": "Assistant",
+  "aiFeatureReceipts": "Receipt scans",
+  "aiFeatureFridge": "Fridge meals",
+  "aiFeaturePhotoAdd": "Photo add",
+  "aiFeatureLivePrice": "Live price check",
+  "aiFeatureOther": "Other",
+  "shoppingMissingNote": "Missing items are carried to your next trip unless you turn that off when finishing.",
+  "serves": "Serves {count}",
+  "ingredientsCount": "{count, plural, =1{1 ingredient} other{{count} ingredients}}",
+  "adding": "Adding…",
+  "createListFirstIngredients": "Create a list first to add ingredients.",
+  "signedOutLabel": "You are signed out.",
+  "profileUpdated": "Profile updated.",
+  "languageSaved": "Language preference saved.",
+  "noActiveSessions": "No active sessions.",
+  "sessionsLoadFailed": "Sessions could not be loaded.",
+  "sessionsNeedConnection": "Sessions need a connection to refresh.",
+  "deviceSignInAgain": "That device will need to sign in again.",
+  "sessionSignedOut": "Session signed out.",
+  "exportJsonDescription": "Download your profile, houses, items, trips and history as JSON",
+  "shareLabel": "Share",
+  "exportEmpty": "The export came back empty. Try again.",
+  "deleteAccountDescription": "Deletes your account and removes you from every house. Owned houses must be transferred or emptied first.",
+  "deleteAccountOwnedHouse": "If you own a house with other members, transfer ownership first.",
+  "typeDeleteToConfirm": "Type DELETE to confirm",
+  "accountDeleted": "Your account has been deleted.",
+  "privacyLinkCopied": "Privacy policy link copied.",
+  "privacyEmailSubject": "Cartwise privacy policy",
+  "myCartwiseDataSubject": "My Cartwise data",
+  "houseNameUpdated": "House name updated.",
+  "languageUpdated": "Language updated.",
+  "listCreated": "List created.",
+  "listRenamed": "List renamed.",
+  "keepOneList": "Keep at least one list in the house.",
+  "deleteListQuestion": "Delete “{name}”?",
+  "deleteListMessage": "The list and its checked items will be removed.",
+  "listDeleted": "List deleted.",
+  "storeAdded": "Store added.",
+  "storeRenamed": "Store renamed.",
+  "deleteStoreQuestion": "Delete {name}?",
+  "deleteStoreMessage": "Items stay on your lists. Trips already recorded keep their history.",
+  "storeDeleted": "Store deleted.",
+  "sectionOrderSaved": "Section order saved.",
+  "budgetAmountLabel": "Amount in {currency} (leave empty for none)",
+  "newInviteCodeCreated": "New invite code created.",
+  "regenerateWarning": "The current code stops working immediately. Share the new one instead.",
+  "removeMemberQuestion": "Remove {name}?",
+  "removeMemberMessage": "They lose access to the house immediately. Their own account and data stay intact.",
+  "transferOwnerQuestion": "Make {name} the owner?",
+  "transferOwnerMessage": "You will become a regular member and lose owner-only controls. This can be reversed only by the new owner.",
+  "leaveHouseQuestion": "Leave this house?",
+  "leaveHouseMessage": "Your own account stays active.",
+  "chooseNameCountryCity": "Choose a name, country and city",
+  "raisedByUsage": "raised by your usage",
+  "keyVerifiedSaved": "Key verified and saved.",
+  "pasteKeyFirst": "Paste an OpenRouter API key first.",
+  "removeKeyQuestion": "Remove the OpenRouter key?",
+  "removeKeyMessage": "AI screens and features stop working for everyone in the house until a new key is added.",
+  "aiKeyRemoved": "AI key removed.",
+  "spendKeyNeedConnection": "Spend and key details need a connection.",
+  "setExactAmount": "Set exact amount",
+  "@itemsCount": {
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
+  },
+  "@readyItems": {
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
+  },
+  "@addItemCount": {
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
+  },
+  "@ingredientsCount": {
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
+  },
+  "@serves": {
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
+  },
+  "@deleteListQuestion": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@deleteStoreQuestion": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@removeMemberQuestion": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@transferOwnerQuestion": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@budgetAmountLabel": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "signOutDeviceQuestion": "Sign out {device}?",
+  "thisSession": "this session",
+  "signedOutOnDevice": "Signed out on this device.",
+  "profileOffline": "Changing your profile needs a connection.",
+  "languageOffline": "Changing language needs a connection.",
+  "exportOffline": "Exporting your data needs a connection.",
+  "signOutOffline": "Signing out a session needs a connection.",
+  "privacyShareText": "Cartwise privacy policy: {url}",
+  "@signOutDeviceQuestion": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "@privacyShareText": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "maxLists": "A house can have at most 20 lists.",
+  "maxStores": "A house can have at most 10 stores.",
+  "enterValidAmountExample": "Enter a valid amount, for example 75.",
+  "leaveOffline": "Leaving a house needs a connection.",
+  "keyVerifiedSavedLast4": "Key verified and saved (•••• {last4}).",
+  "@keyVerifiedSavedLast4": {
+    "placeholders": {
+      "last4": {
+        "type": "String"
+      }
+    }
+  },
+  "leaveHouseBody": "Leave {name}? You keep your account and can rejoin with a new code.",
+  "inviteOffline": "Creating an invite needs a connection.",
+  "removeMemberOffline": "Removing a member needs a connection.",
+  "transferOffline": "Transferring ownership needs a connection.",
+  "inviteCopied": "Invite code {code} copied.",
+  "inviteShareText": "Join {name} on Cartwise: {link}",
+  "inviteShareSubject": "Join {name} on Cartwise",
+  "@leaveHouseBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@inviteCopied": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "@inviteShareText": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "link": {
+        "type": "String"
+      }
+    }
+  },
+  "@inviteShareSubject": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "usdPerMonth": "USD per month (0–50)",
+  "enterBudgetRange": "Enter a budget between 0 and 50.",
+  "monthlyBudgetSet": "Monthly AI budget set to {amount}.",
+  "memberRemoved": "{name} removed.",
+  "memberNowOwner": "{name} is now the owner.",
+  "@monthlyBudgetSet": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@memberRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@memberNowOwner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stayOnList": "they stay on your list",
+  "cheaper": "cheaper",
+  "pricier": "pricier",
+  "similar": "similar",
+  "tagline": "shopping, sorted.",
+  "mealExample1": "lasagna for 6",
+  "mealExample2": "kid's birthday snacks for 15",
+  "mealExample3": "chicken soup",
+  "exampleMilk": "milk",
+  "exampleEggs": "2 dozen eggs",
+  "exampleDiapers": "diapers size 3",
+  "notChecked": "not checked",
+  "checkedLabel": "checked",
+  "itemAdded": "{name} added",
+  "itemsAdded": "{count} items added: {names}",
+  "addedToList": "{name} added to the list",
+  "forItem": "for {name}",
+  "mealHint": "lasagna for 6, chicken soup…",
+  "listHasOpenItems": "This list still has {count} open items. Move or delete them first.",
+  "managementKeyError": "That is a management or provisioning key. OpenRouter only allows a normal API key here. Create one at openrouter.ai/keys.",
+  "verifyKeyOffline": "Verifying a key needs a connection.",
+  "aiFeatureDecisionsJev": "Decisions (Jev)",
+  "@itemAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@itemsAdded": {
+    "placeholders": {
+      "count": {
+        "type": "num"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "@addedToList": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@forItem": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@listHasOpenItems": {
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
+  },
+  "spendThisMonthOf": "Spend this month {spend} of {budget}",
+  "budgetOffline": "Changing the AI budget needs a connection.",
+  "locationUpdated": "Location updated to {city}, {country}. Prices will be re-estimated.",
+  "locationOffline": "Changing the location needs a connection.",
+  "deleteHouseOffline": "Deleting a house needs a connection.",
+  "deleteAccountOffline": "Deleting your account needs a connection.",
+  "leaveHouseConfirm": "Leave {name}? Your account stays active and you can export your data first.",
+  "@spendThisMonthOf": {
+    "placeholders": {
+      "spend": {
+        "type": "String"
+      },
+      "budget": {
+        "type": "String"
+      }
+    }
+  },
+  "@locationUpdated": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      },
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "@leaveHouseConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "greetingWithName": "{greeting}, {name}",
+  "@greetingWithName": {
+    "placeholders": {
+      "greeting": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetUsage": "{spend} of {budget} budget",
+  "removingKeyOffline": "Removing the key needs a connection.",
+  "@budgetUsage": {
+    "placeholders": {
+      "spend": {
+        "type": "String"
+      },
+      "budget": {
+        "type": "String"
+      }
+    }
+  },
+  "noUnit": "No unit",
+  "platformWeb": "Web"
 }

@@ -1167,7 +1167,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Take up to three photos of your fridge or pantry. AI will suggest meals you can make now, ranked by time and difficulty.';
 
   @override
-  String timeMinutes(Object count) {
+  String timeMinutes(num count) {
     return '$count min';
   }
 
@@ -1194,4 +1194,596 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get selectPhotos => 'Select photos';
+
+  @override
+  String get goodMorning => 'Good morning';
+
+  @override
+  String get goodAfternoon => 'Good afternoon';
+
+  @override
+  String get goodEvening => 'Good evening';
+
+  @override
+  String get aiSorted => 'AI-sorted';
+
+  @override
+  String get yourListIsClear => 'Your list is clear';
+
+  @override
+  String get yourListIsClearBody =>
+      'Add what you need and AI will find the right aisle, a local price and a photo.';
+
+  @override
+  String get addFirstItem => 'Add your first item';
+
+  @override
+  String get readyToShop => 'Ready to shop';
+
+  @override
+  String get quickAdd => 'Quick add';
+
+  @override
+  String get smartSuggestions => 'Smart suggestions';
+
+  @override
+  String get fromYourHistory => 'From your history';
+
+  @override
+  String get yourKitchenInSync => 'Your kitchen, in sync';
+
+  @override
+  String get itemsReady => 'ready to shop';
+
+  @override
+  String get yourList => 'Your list';
+
+  @override
+  String get priceHistory => 'Price history';
+
+  @override
+  String get priceHistoryBody => 'Scrub through what you paid';
+
+  @override
+  String get latestPurchase => 'Latest purchase';
+
+  @override
+  String get noPriceHistory =>
+      'Scan a receipt to start building price history.';
+
+  @override
+  String get insightsEmptyBody =>
+      'Finish a trip or scan a receipt to see where your money goes.';
+
+  @override
+  String itemsCount(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+      zero: 'No items',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String readyItems(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items ready to shop',
+      one: '1 item ready to shop',
+      zero: 'No items ready',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String addItemCount(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Add $count items',
+      one: 'Add 1 item',
+      zero: 'Add items',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tripsTab => 'Trips';
+
+  @override
+  String get itemsTab => 'Items';
+
+  @override
+  String get couldNotRefresh => 'Couldn\'t refresh — showing saved data.';
+
+  @override
+  String get couldNotLoadInsights => 'Couldn\'t load insights';
+
+  @override
+  String get connectionRetry => 'Check your connection and try again.';
+
+  @override
+  String get estimateAccuracyHint =>
+      'Finish a trip with shelf prices to see how close estimates were.';
+
+  @override
+  String get aiUsageConnection =>
+      'AI usage is only available with a connection.';
+
+  @override
+  String get noAiUse => 'No AI use this month.';
+
+  @override
+  String get finishedLabel => 'Finished';
+
+  @override
+  String get estimateError => 'Estimate error';
+
+  @override
+  String get bySection => 'By section';
+
+  @override
+  String get noTripItemDetails => 'No saved item details for this trip.';
+
+  @override
+  String get liveLabel => 'LIVE';
+
+  @override
+  String get aiFeatureEnrichment => 'Item enrichment';
+
+  @override
+  String get aiFeaturePrices => 'Price estimates';
+
+  @override
+  String get aiFeatureDecisions => 'Decisions';
+
+  @override
+  String get aiFeatureAutocomplete => 'Autocomplete';
+
+  @override
+  String get aiFeaturePhotos => 'Item photos';
+
+  @override
+  String get aiFeatureMeals => 'Meal plans';
+
+  @override
+  String get aiFeatureSubstitutes => 'Substitutes';
+
+  @override
+  String get aiFeatureAssistant => 'Assistant';
+
+  @override
+  String get aiFeatureReceipts => 'Receipt scans';
+
+  @override
+  String get aiFeatureFridge => 'Fridge meals';
+
+  @override
+  String get aiFeaturePhotoAdd => 'Photo add';
+
+  @override
+  String get aiFeatureLivePrice => 'Live price check';
+
+  @override
+  String get aiFeatureOther => 'Other';
+
+  @override
+  String get shoppingMissingNote =>
+      'Missing items are carried to your next trip unless you turn that off when finishing.';
+
+  @override
+  String serves(num count) {
+    return 'Serves $count';
+  }
+
+  @override
+  String ingredientsCount(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ingredients',
+      one: '1 ingredient',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adding => 'Adding…';
+
+  @override
+  String get createListFirstIngredients =>
+      'Create a list first to add ingredients.';
+
+  @override
+  String get signedOutLabel => 'You are signed out.';
+
+  @override
+  String get profileUpdated => 'Profile updated.';
+
+  @override
+  String get languageSaved => 'Language preference saved.';
+
+  @override
+  String get noActiveSessions => 'No active sessions.';
+
+  @override
+  String get sessionsLoadFailed => 'Sessions could not be loaded.';
+
+  @override
+  String get sessionsNeedConnection => 'Sessions need a connection to refresh.';
+
+  @override
+  String get deviceSignInAgain => 'That device will need to sign in again.';
+
+  @override
+  String get sessionSignedOut => 'Session signed out.';
+
+  @override
+  String get exportJsonDescription =>
+      'Download your profile, houses, items, trips and history as JSON';
+
+  @override
+  String get shareLabel => 'Share';
+
+  @override
+  String get exportEmpty => 'The export came back empty. Try again.';
+
+  @override
+  String get deleteAccountDescription =>
+      'Deletes your account and removes you from every house. Owned houses must be transferred or emptied first.';
+
+  @override
+  String get deleteAccountOwnedHouse =>
+      'If you own a house with other members, transfer ownership first.';
+
+  @override
+  String get typeDeleteToConfirm => 'Type DELETE to confirm';
+
+  @override
+  String get accountDeleted => 'Your account has been deleted.';
+
+  @override
+  String get privacyLinkCopied => 'Privacy policy link copied.';
+
+  @override
+  String get privacyEmailSubject => 'Cartwise privacy policy';
+
+  @override
+  String get myCartwiseDataSubject => 'My Cartwise data';
+
+  @override
+  String get houseNameUpdated => 'House name updated.';
+
+  @override
+  String get languageUpdated => 'Language updated.';
+
+  @override
+  String get listCreated => 'List created.';
+
+  @override
+  String get listRenamed => 'List renamed.';
+
+  @override
+  String get keepOneList => 'Keep at least one list in the house.';
+
+  @override
+  String deleteListQuestion(String name) {
+    return 'Delete “$name”?';
+  }
+
+  @override
+  String get deleteListMessage =>
+      'The list and its checked items will be removed.';
+
+  @override
+  String get listDeleted => 'List deleted.';
+
+  @override
+  String get storeAdded => 'Store added.';
+
+  @override
+  String get storeRenamed => 'Store renamed.';
+
+  @override
+  String deleteStoreQuestion(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get deleteStoreMessage =>
+      'Items stay on your lists. Trips already recorded keep their history.';
+
+  @override
+  String get storeDeleted => 'Store deleted.';
+
+  @override
+  String get sectionOrderSaved => 'Section order saved.';
+
+  @override
+  String budgetAmountLabel(String currency) {
+    return 'Amount in $currency (leave empty for none)';
+  }
+
+  @override
+  String get newInviteCodeCreated => 'New invite code created.';
+
+  @override
+  String get regenerateWarning =>
+      'The current code stops working immediately. Share the new one instead.';
+
+  @override
+  String removeMemberQuestion(String name) {
+    return 'Remove $name?';
+  }
+
+  @override
+  String get removeMemberMessage =>
+      'They lose access to the house immediately. Their own account and data stay intact.';
+
+  @override
+  String transferOwnerQuestion(String name) {
+    return 'Make $name the owner?';
+  }
+
+  @override
+  String get transferOwnerMessage =>
+      'You will become a regular member and lose owner-only controls. This can be reversed only by the new owner.';
+
+  @override
+  String get leaveHouseQuestion => 'Leave this house?';
+
+  @override
+  String get leaveHouseMessage => 'Your own account stays active.';
+
+  @override
+  String get chooseNameCountryCity => 'Choose a name, country and city';
+
+  @override
+  String get raisedByUsage => 'raised by your usage';
+
+  @override
+  String get keyVerifiedSaved => 'Key verified and saved.';
+
+  @override
+  String get pasteKeyFirst => 'Paste an OpenRouter API key first.';
+
+  @override
+  String get removeKeyQuestion => 'Remove the OpenRouter key?';
+
+  @override
+  String get removeKeyMessage =>
+      'AI screens and features stop working for everyone in the house until a new key is added.';
+
+  @override
+  String get aiKeyRemoved => 'AI key removed.';
+
+  @override
+  String get spendKeyNeedConnection =>
+      'Spend and key details need a connection.';
+
+  @override
+  String get setExactAmount => 'Set exact amount';
+
+  @override
+  String signOutDeviceQuestion(String device) {
+    return 'Sign out $device?';
+  }
+
+  @override
+  String get thisSession => 'this session';
+
+  @override
+  String get signedOutOnDevice => 'Signed out on this device.';
+
+  @override
+  String get profileOffline => 'Changing your profile needs a connection.';
+
+  @override
+  String get languageOffline => 'Changing language needs a connection.';
+
+  @override
+  String get exportOffline => 'Exporting your data needs a connection.';
+
+  @override
+  String get signOutOffline => 'Signing out a session needs a connection.';
+
+  @override
+  String privacyShareText(String url) {
+    return 'Cartwise privacy policy: $url';
+  }
+
+  @override
+  String get maxLists => 'A house can have at most 20 lists.';
+
+  @override
+  String get maxStores => 'A house can have at most 10 stores.';
+
+  @override
+  String get enterValidAmountExample => 'Enter a valid amount, for example 75.';
+
+  @override
+  String get leaveOffline => 'Leaving a house needs a connection.';
+
+  @override
+  String keyVerifiedSavedLast4(String last4) {
+    return 'Key verified and saved (•••• $last4).';
+  }
+
+  @override
+  String leaveHouseBody(String name) {
+    return 'Leave $name? You keep your account and can rejoin with a new code.';
+  }
+
+  @override
+  String get inviteOffline => 'Creating an invite needs a connection.';
+
+  @override
+  String get removeMemberOffline => 'Removing a member needs a connection.';
+
+  @override
+  String get transferOffline => 'Transferring ownership needs a connection.';
+
+  @override
+  String inviteCopied(String code) {
+    return 'Invite code $code copied.';
+  }
+
+  @override
+  String inviteShareText(String name, String link) {
+    return 'Join $name on Cartwise: $link';
+  }
+
+  @override
+  String inviteShareSubject(String name) {
+    return 'Join $name on Cartwise';
+  }
+
+  @override
+  String get usdPerMonth => 'USD per month (0–50)';
+
+  @override
+  String get enterBudgetRange => 'Enter a budget between 0 and 50.';
+
+  @override
+  String monthlyBudgetSet(String amount) {
+    return 'Monthly AI budget set to $amount.';
+  }
+
+  @override
+  String memberRemoved(String name) {
+    return '$name removed.';
+  }
+
+  @override
+  String memberNowOwner(String name) {
+    return '$name is now the owner.';
+  }
+
+  @override
+  String get stayOnList => 'they stay on your list';
+
+  @override
+  String get cheaper => 'cheaper';
+
+  @override
+  String get pricier => 'pricier';
+
+  @override
+  String get similar => 'similar';
+
+  @override
+  String get tagline => 'shopping, sorted.';
+
+  @override
+  String get mealExample1 => 'lasagna for 6';
+
+  @override
+  String get mealExample2 => 'kid\'s birthday snacks for 15';
+
+  @override
+  String get mealExample3 => 'chicken soup';
+
+  @override
+  String get exampleMilk => 'milk';
+
+  @override
+  String get exampleEggs => '2 dozen eggs';
+
+  @override
+  String get exampleDiapers => 'diapers size 3';
+
+  @override
+  String get notChecked => 'not checked';
+
+  @override
+  String get checkedLabel => 'checked';
+
+  @override
+  String itemAdded(String name) {
+    return '$name added';
+  }
+
+  @override
+  String itemsAdded(num count, String names) {
+    return '$count items added: $names';
+  }
+
+  @override
+  String addedToList(String name) {
+    return '$name added to the list';
+  }
+
+  @override
+  String forItem(String name) {
+    return 'for $name';
+  }
+
+  @override
+  String get mealHint => 'lasagna for 6, chicken soup…';
+
+  @override
+  String listHasOpenItems(num count) {
+    return 'This list still has $count open items. Move or delete them first.';
+  }
+
+  @override
+  String get managementKeyError =>
+      'That is a management or provisioning key. OpenRouter only allows a normal API key here. Create one at openrouter.ai/keys.';
+
+  @override
+  String get verifyKeyOffline => 'Verifying a key needs a connection.';
+
+  @override
+  String get aiFeatureDecisionsJev => 'Decisions (Jev)';
+
+  @override
+  String spendThisMonthOf(String spend, String budget) {
+    return 'Spend this month $spend of $budget';
+  }
+
+  @override
+  String get budgetOffline => 'Changing the AI budget needs a connection.';
+
+  @override
+  String locationUpdated(String city, String country) {
+    return 'Location updated to $city, $country. Prices will be re-estimated.';
+  }
+
+  @override
+  String get locationOffline => 'Changing the location needs a connection.';
+
+  @override
+  String get deleteHouseOffline => 'Deleting a house needs a connection.';
+
+  @override
+  String get deleteAccountOffline =>
+      'Deleting your account needs a connection.';
+
+  @override
+  String leaveHouseConfirm(String name) {
+    return 'Leave $name? Your account stays active and you can export your data first.';
+  }
+
+  @override
+  String greetingWithName(String greeting, String name) {
+    return '$greeting, $name';
+  }
+
+  @override
+  String budgetUsage(String spend, String budget) {
+    return '$spend of $budget budget';
+  }
+
+  @override
+  String get removingKeyOffline => 'Removing the key needs a connection.';
+
+  @override
+  String get noUnit => 'No unit';
+
+  @override
+  String get platformWeb => 'Web';
 }

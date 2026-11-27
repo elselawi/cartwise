@@ -13,6 +13,7 @@ import '../../core/format.dart';
 import '../../core/providers.dart';
 import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
+import '../../widgets/brand_widgets.dart';
 
 class MeScreen extends ConsumerStatefulWidget {
   const MeScreen({super.key});
@@ -36,7 +37,7 @@ class _MeScreenState extends ConsumerState<MeScreen> {
     final user = session?.user;
     final settings =
         ref.watch(localSettingsProvider).value ?? const LocalSettings();
-    final locale = user?.locale == 'ar' ? 'ar' : 'en';
+    final locale = Localizations.localeOf(context).languageCode;
 
     if (user == null) {
       return Scaffold(
@@ -47,7 +48,7 @@ class _MeScreenState extends ConsumerState<MeScreen> {
                 child: Padding(
                   padding: const EdgeInsets.all(24),
                   child: Text(
-                    'You are signed out.',
+                    l10n.signedOutLabel,
                     textAlign: TextAlign.center,
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
@@ -61,36 +62,100 @@ class _MeScreenState extends ConsumerState<MeScreen> {
     }
 
     return Scaffold(
+      backgroundColor: Colors.transparent,
       appBar: AppBar(leading: _backButton(), title: Text(l10n.profile)),
-      body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 720),
-          child: ListView(
-            padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
-            children: [
-              _profileCard(l10n, user),
-              const SizedBox(height: 12),
-              _appearanceCard(l10n, settings),
-              const SizedBox(height: 12),
-              _sessionsCard(l10n, locale),
-              const SizedBox(height: 12),
-              _securityCard(l10n),
-              const SizedBox(height: 12),
-              _dataCard(l10n),
-              const SizedBox(height: 12),
-              _deleteCard(l10n),
-              const SizedBox(height: 12),
-              _signOutTile(l10n),
-              const SizedBox(height: 20),
-              Center(
-                child: Text(
-                  'Cartwise ${AppConfig.appVersion}',
-                  style: Theme.of(context).textTheme.bodySmall,
+      body: AppBackdrop(
+        dark: Theme.of(context).brightness == Brightness.dark,
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 720),
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
+              children: [
+                _profileHero(l10n, user),
+                const SizedBox(height: 12),
+                _profileCard(l10n, user),
+                const SizedBox(height: 12),
+                _appearanceCard(l10n, settings),
+                const SizedBox(height: 12),
+                _sessionsCard(l10n, locale),
+                const SizedBox(height: 12),
+                _securityCard(l10n),
+                const SizedBox(height: 12),
+                _dataCard(l10n),
+                const SizedBox(height: 12),
+                _deleteCard(l10n),
+                const SizedBox(height: 12),
+                _signOutTile(l10n),
+                const SizedBox(height: 20),
+                Center(
+                  child: Text(
+                    'Cartwise ${AppConfig.appVersion}',
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
+      ),
+    );
+  }
+
+  Widget _profileHero(AppLocalizations l10n, AuthUser user) {
+    return BrandCard(
+      gradient: AppGradients.hero,
+      borderColor: Colors.transparent,
+      padding: const EdgeInsets.fromLTRB(18, 18, 14, 18),
+      child: Row(
+        children: [
+          CircleAvatar(
+            radius: 30,
+            backgroundColor: _hexColor(user.color),
+            child: Text(
+              _initial(user.displayName),
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 23,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+          ),
+          const SizedBox(width: 13),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  user.displayName,
+                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                const SizedBox(height: 3),
+                Text(
+                  user.email,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: Colors.white.withValues(alpha: 0.65),
+                    fontSize: 12,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          IconButton(
+            tooltip: l10n.save,
+            style: IconButton.styleFrom(
+              backgroundColor: Colors.white.withValues(alpha: 0.14),
+              foregroundColor: Colors.white,
+            ),
+            onPressed: _busy ? null : () => _editDisplayName(user),
+            icon: const Icon(Icons.edit_outlined, size: 18),
+          ),
+        ],
       ),
     );
   }
@@ -102,50 +167,12 @@ class _MeScreenState extends ConsumerState<MeScreen> {
       title: l10n.profile,
       children: [
         ListTile(
-          leading: CircleAvatar(
-            radius: 24,
-            backgroundColor: _hexColor(user.color),
-            child: Text(
-              _initial(user.displayName),
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 18,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-          ),
-          title: Text(
-            user.displayName,
-            style: Theme.of(context).textTheme.titleMedium,
-          ),
-          subtitle: Text(user.email),
-          trailing: IconButton(
-            tooltip: l10n.save,
-            onPressed: _busy ? null : () => _editDisplayName(user),
-            icon: const Icon(Icons.edit_outlined),
-          ),
-        ),
-        ListTile(
           leading: const Icon(Icons.alternate_email),
           title: Text(l10n.emailLabel),
           subtitle: Text(
             user.emailVerified
                 ? '${user.email} · ${l10n.verified}'
                 : '${user.email} · ${l10n.notVerified}',
-          ),
-        ),
-        ListTile(
-          leading: const Icon(Icons.translate),
-          title: Text(l10n.language),
-          subtitle: Text(user.locale == 'ar' ? 'العربية' : 'English'),
-          trailing: PopupMenuButton<String>(
-            tooltip: l10n.language,
-            initialValue: user.locale,
-            onSelected: (value) => _setLocale(value),
-            itemBuilder: (context) => const [
-              PopupMenuItem(value: 'en', child: Text('English')),
-              PopupMenuItem(value: 'ar', child: Text('العربية')),
-            ],
           ),
         ),
         if (!user.emailVerified)
@@ -179,35 +206,11 @@ class _MeScreenState extends ConsumerState<MeScreen> {
     try {
       await ref.read(apiClientProvider).patchMe(displayName: name);
       await ref.read(sessionControllerProvider.notifier).refresh();
-      if (mounted) _snack('Profile updated.');
+      if (mounted) _snack(l10n.profileUpdated);
     } on ApiException catch (e) {
       if (!mounted) return;
       _snack(
-        e.isOffline
-            ? 'Changing your profile needs a connection. ${e.message}'
-            : e.message,
-        error: true,
-      );
-    } catch (e) {
-      if (mounted) _snack(errorMessage(e), error: true);
-    } finally {
-      if (mounted) setState(() => _busy = false);
-    }
-  }
-
-  Future<void> _setLocale(String locale) async {
-    if (locale.isEmpty) return;
-    setState(() => _busy = true);
-    try {
-      await ref.read(apiClientProvider).patchMe(locale: locale);
-      await ref.read(sessionControllerProvider.notifier).refresh();
-      if (mounted) _snack('Language preference saved.');
-    } on ApiException catch (e) {
-      if (!mounted) return;
-      _snack(
-        e.isOffline
-            ? 'Changing language needs a connection. ${e.message}'
-            : e.message,
+        e.isOffline ? '${l10n.profileOffline} ${e.message}' : e.message,
         error: true,
       );
     } catch (e) {
@@ -289,7 +292,7 @@ class _MeScreenState extends ConsumerState<MeScreen> {
     return _SettingsCard(
       title: l10n.sessions,
       trailing: IconButton(
-        tooltip: 'Refresh',
+        tooltip: l10n.refresh,
         onPressed: _loadingSessions
             ? null
             : () => unawaited(_loadSessions(force: true)),
@@ -320,8 +323,8 @@ class _MeScreenState extends ConsumerState<MeScreen> {
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
             child: Text(
               _sessionsError == null
-                  ? 'No active sessions.'
-                  : 'Sessions could not be loaded.',
+                  ? l10n.noActiveSessions
+                  : l10n.sessionsLoadFailed,
             ),
           )
         else
@@ -336,12 +339,19 @@ class _MeScreenState extends ConsumerState<MeScreen> {
     final device = session['deviceLabel']?.toString();
     final platform = session['platform']?.toString();
     final lastUsed = _dateOf(session['lastUsedAt'] ?? session['createdAt']);
-    final title = device == null || device.isEmpty
-        ? (platform ?? AppLocalizations.of(context).device)
-        : device;
     final l10n = AppLocalizations.of(context);
+    final title = device == null || device.isEmpty
+        ? (platform ?? l10n.device)
+        : device == 'Google sign-in'
+        ? l10n.googleAccount
+        : device;
+    final platformLabel = platform == null || platform.isEmpty
+        ? null
+        : platform == 'web'
+        ? l10n.platformWeb
+        : platform[0].toUpperCase() + platform.substring(1);
     final details = [
-      if (platform != null && platform.isNotEmpty) platform,
+      ?platformLabel,
       if (lastUsed != null) l10n.lastUsedOn(_dateText(lastUsed, locale)),
     ].join(' · ');
     return ListTile(
@@ -365,6 +375,7 @@ class _MeScreenState extends ConsumerState<MeScreen> {
   }
 
   Future<void> _loadSessions({bool force = false}) async {
+    final l10n = AppLocalizations.of(context);
     if (!mounted || _loadingSessions) return;
     if (_sessionsLoaded && !force && _sessions.isNotEmpty) return;
     setState(() {
@@ -379,9 +390,7 @@ class _MeScreenState extends ConsumerState<MeScreen> {
     } on ApiException catch (e) {
       if (!mounted) return;
       setState(() {
-        _sessionsError = e.isOffline
-            ? 'Sessions need a connection to refresh.'
-            : e.message;
+        _sessionsError = e.isOffline ? l10n.sessionsNeedConnection : e.message;
       });
     } catch (e) {
       if (mounted) setState(() => _sessionsError = errorMessage(e));
@@ -394,10 +403,10 @@ class _MeScreenState extends ConsumerState<MeScreen> {
     final l10n = AppLocalizations.of(context);
     final id = session['id']?.toString();
     if (id == null) return;
-    final label = session['deviceLabel']?.toString() ?? 'this session';
+    final label = session['deviceLabel']?.toString() ?? l10n.thisSession;
     final confirmed = await _confirm(
-      title: 'Sign out $label?',
-      message: 'That device will need to sign in again.',
+      title: l10n.signOutDeviceQuestion(label),
+      message: l10n.deviceSignInAgain,
       confirmLabel: l10n.signOut,
     );
     if (confirmed != true || !mounted) return;
@@ -410,13 +419,11 @@ class _MeScreenState extends ConsumerState<MeScreen> {
             .where((s) => s['id']?.toString() != id)
             .toList(),
       );
-      _snack('Session signed out.');
+      _snack(l10n.sessionSignedOut);
     } on ApiException catch (e) {
       if (!mounted) return;
       _snack(
-        e.isOffline
-            ? 'Signing out a session needs a connection. ${e.message}'
-            : e.message,
+        e.isOffline ? '${l10n.signOutOffline} ${e.message}' : e.message,
         error: true,
       );
     } catch (e) {
@@ -449,9 +456,7 @@ class _MeScreenState extends ConsumerState<MeScreen> {
         ListTile(
           leading: const Icon(Icons.download_outlined),
           title: Text(l10n.exportData),
-          subtitle: const Text(
-            'Download your profile, houses, items, trips and history as JSON',
-          ),
+          subtitle: Text(l10n.exportJsonDescription),
           trailing: _busy
               ? const SizedBox(
                   width: 18,
@@ -466,7 +471,7 @@ class _MeScreenState extends ConsumerState<MeScreen> {
           title: Text(l10n.privacy),
           subtitle: Text(privacyUrl),
           trailing: IconButton(
-            tooltip: 'Share',
+            tooltip: l10n.shareLabel,
             onPressed: () => _sharePrivacy(privacyUrl),
             icon: const Icon(Icons.ios_share),
           ),
@@ -477,12 +482,13 @@ class _MeScreenState extends ConsumerState<MeScreen> {
   }
 
   Future<void> _exportMe() async {
+    final l10n = AppLocalizations.of(context);
     setState(() => _busy = true);
     try {
       final bytes = await ref.read(apiClientProvider).exportMe();
       if (!mounted) return;
       if (bytes.isEmpty) {
-        _snack('The export came back empty. Try again.', error: true);
+        _snack(l10n.exportEmpty, error: true);
         return;
       }
       const fileName = 'cartwise-account.json';
@@ -492,16 +498,13 @@ class _MeScreenState extends ConsumerState<MeScreen> {
             XFile.fromData(bytes, mimeType: 'application/json', name: fileName),
           ],
           fileNameOverrides: const [fileName],
-          subject: 'My Cartwise data',
+          subject: l10n.myCartwiseDataSubject,
         ),
       );
     } on ApiException catch (e) {
       if (!mounted) return;
       if (e.isOffline) {
-        _snack(
-          'Exporting your data needs a connection. ${e.message}',
-          error: true,
-        );
+        _snack('${l10n.exportOffline} ${e.message}', error: true);
       } else {
         _snack(e.message, error: true);
       }
@@ -514,7 +517,7 @@ class _MeScreenState extends ConsumerState<MeScreen> {
 
   Widget _deleteCard(AppLocalizations l10n) {
     return _SettingsCard(
-      title: 'Danger zone',
+      title: l10n.dangerZone,
       children: [
         ListTile(
           leading: Icon(
@@ -525,9 +528,7 @@ class _MeScreenState extends ConsumerState<MeScreen> {
             l10n.deleteAccount,
             style: TextStyle(color: Theme.of(context).colorScheme.error),
           ),
-          subtitle: const Text(
-            'Deletes your account and removes you from every house. Owned houses must be transferred or emptied first.',
-          ),
+          subtitle: Text(l10n.deleteAccountDescription),
           onTap: _busy ? null : _deleteAccount,
         ),
       ],
@@ -546,12 +547,10 @@ class _MeScreenState extends ConsumerState<MeScreen> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                'This permanently deletes your account. Your display name and email are anonymized, sessions are revoked and you are removed from every house. This cannot be undone.',
-              ),
+              Text(l10n.deleteHouseBody),
               const SizedBox(height: 8),
               Text(
-                'If you own a house with other members, transfer ownership first.',
+                l10n.deleteAccountOwnedHouse,
                 style: Theme.of(dialogContext).textTheme.bodySmall,
               ),
               const SizedBox(height: 16),
@@ -559,8 +558,8 @@ class _MeScreenState extends ConsumerState<MeScreen> {
                 autofocus: true,
                 autocorrect: false,
                 onChanged: (value) => setDialogState(() => typed = value),
-                decoration: const InputDecoration(
-                  labelText: 'Type DELETE to confirm',
+                decoration: InputDecoration(
+                  labelText: l10n.typeDeleteToConfirm,
                 ),
               ),
             ],
@@ -589,7 +588,7 @@ class _MeScreenState extends ConsumerState<MeScreen> {
     try {
       await ref.read(sessionControllerProvider.notifier).deleteAccount();
       if (!mounted) return;
-      _snack('Your account has been deleted.');
+      _snack(l10n.accountDeleted);
       context.go('/welcome');
     } on ApiException catch (e) {
       if (!mounted) return;
@@ -600,17 +599,14 @@ class _MeScreenState extends ConsumerState<MeScreen> {
         // server had already revoked the session.
         await _clearLocalSession();
         if (!mounted) return;
-        _snack('Your account has been deleted.');
+        _snack(l10n.accountDeleted);
         context.go('/welcome');
         return;
       }
       if (e.statusCode == 409) {
         _snack(e.message, error: true);
       } else if (e.isOffline) {
-        _snack(
-          'Deleting your account needs a connection. ${e.message}',
-          error: true,
-        );
+        _snack('${l10n.deleteAccountOffline} ${e.message}', error: true);
       } else {
         _snack(e.message, error: true);
       }
@@ -665,7 +661,7 @@ class _MeScreenState extends ConsumerState<MeScreen> {
       // ApiClient clears the local token even when the server call fails.
       ref.invalidate(sessionControllerProvider);
       if (!mounted) return;
-      _snack('Signed out on this device. ${errorMessage(e)}');
+      _snack('${l10n.signedOutOnDevice} ${errorMessage(e)}');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -682,16 +678,18 @@ class _MeScreenState extends ConsumerState<MeScreen> {
   }
 
   void _copyPrivacy(String url) {
+    final l10n = AppLocalizations.of(context);
     Clipboard.setData(ClipboardData(text: url));
-    _snack('Privacy policy link copied.');
+    _snack(l10n.privacyLinkCopied);
   }
 
   Future<void> _sharePrivacy(String url) async {
+    final l10n = AppLocalizations.of(context);
     try {
       await SharePlus.instance.share(
         ShareParams(
-          text: 'Cartwise privacy policy: $url',
-          subject: 'Cartwise privacy policy',
+          text: l10n.privacyShareText(url),
+          subject: l10n.privacyEmailSubject,
         ),
       );
     } catch (e) {

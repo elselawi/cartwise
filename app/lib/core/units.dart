@@ -183,42 +183,43 @@ LineValues? lineValues(int? typ, int? low, int? high, double multiplier) {
   );
 }
 
-String unitLabel(Unit? unit) {
+String unitLabel(Unit? unit, {String locale = 'en'}) {
+  final ar = locale.startsWith('ar');
   switch (unit) {
     case Unit.pcs:
-      return 'pcs';
+      return ar ? 'حبة' : 'pcs';
     case Unit.g:
-      return 'g';
+      return ar ? 'غ' : 'g';
     case Unit.kg:
-      return 'kg';
+      return ar ? 'كجم' : 'kg';
     case Unit.ml:
-      return 'ml';
+      return ar ? 'مل' : 'ml';
     case Unit.l:
-      return 'L';
+      return ar ? 'ل' : 'L';
     case Unit.pack:
-      return 'pack';
+      return ar ? 'عبوة' : 'pack';
     case Unit.dozen:
-      return 'dozen';
+      return ar ? 'دزينة' : 'dozen';
     case Unit.box:
-      return 'box';
+      return ar ? 'علبة' : 'box';
     case Unit.bottle:
-      return 'bottle';
+      return ar ? 'زجاجة' : 'bottle';
     case Unit.can:
-      return 'can';
+      return ar ? 'علبة معدنية' : 'can';
     case Unit.jar:
-      return 'jar';
+      return ar ? 'برطمان' : 'jar';
     case Unit.bag:
-      return 'bag';
+      return ar ? 'كيس' : 'bag';
     case Unit.roll:
-      return 'roll';
+      return ar ? 'لفة' : 'roll';
     case Unit.bunch:
-      return 'bunch';
+      return ar ? 'حزمة' : 'bunch';
     case Unit.loaf:
-      return 'loaf';
+      return ar ? 'رغيف' : 'loaf';
     case Unit.tray:
-      return 'tray';
+      return ar ? 'صينية' : 'tray';
     case Unit.tube:
-      return 'tube';
+      return ar ? 'أنبوب' : 'tube';
     case null:
       return '';
   }

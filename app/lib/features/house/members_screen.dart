@@ -48,6 +48,7 @@ class _MembersScreenState extends ConsumerState<MembersScreen> {
     final locale = house?.language == 'ar' ? 'ar' : 'en';
 
     return Scaffold(
+      backgroundColor: Colors.transparent,
       appBar: AppBar(
         leading: IconButton(
           tooltip: MaterialLocalizations.of(context).backButtonTooltip,
@@ -370,9 +371,7 @@ class _MembersScreenState extends ConsumerState<MembersScreen> {
             l10n.leaveHouse,
             style: TextStyle(color: Theme.of(context).colorScheme.error),
           ),
-          subtitle: Text(
-            'Leave $houseName. You keep your account and can rejoin with a new code.',
-          ),
+          subtitle: Text(l10n.leaveHouseBody(houseName)),
           onTap: currentUserId == null
               ? null
               : () => _leaveHouse(currentUserId),
@@ -387,7 +386,7 @@ class _MembersScreenState extends ConsumerState<MembersScreen> {
     if (active != null) {
       final confirmed = await _confirm(
         title: l10n.regenerate,
-        message: 'The current code stops working immediately. Share the new one instead.',
+        message: l10n.regenerateWarning,
         confirmLabel: l10n.regenerate,
       );
       if (confirmed != true || !mounted) return;
@@ -402,13 +401,11 @@ class _MembersScreenState extends ConsumerState<MembersScreen> {
         _invites = [result];
         _invitesLoaded = true;
       });
-      _snack('New invite code created.');
+      _snack(l10n.newInviteCodeCreated);
     } on ApiException catch (e) {
       if (!mounted) return;
       _snack(
-        e.isOffline
-            ? 'Creating an invite needs a connection. ${e.message}'
-            : e.message,
+        e.isOffline ? '${l10n.inviteOffline} ${e.message}' : e.message,
         error: true,
       );
     } catch (e) {
@@ -421,8 +418,8 @@ class _MembersScreenState extends ConsumerState<MembersScreen> {
   Future<void> _removeMember(Member member) async {
     final l10n = AppLocalizations.of(context);
     final confirmed = await _confirm(
-      title: 'Remove ${member.displayName}?',
-      message: 'They lose access to the house immediately. Their own account and data stay intact.',
+      title: l10n.removeMemberQuestion(member.displayName),
+      message: l10n.removeMemberMessage,
       confirmLabel: l10n.remove,
     );
     if (confirmed != true || !mounted) return;
@@ -437,13 +434,11 @@ class _MembersScreenState extends ConsumerState<MembersScreen> {
         // The next sync pulls the updated member list.
       }
       if (!mounted) return;
-      _snack('${member.displayName} removed.');
+      _snack(l10n.memberRemoved(member.displayName));
     } on ApiException catch (e) {
       if (!mounted) return;
       _snack(
-        e.isOffline
-            ? 'Removing a member needs a connection. ${e.message}'
-            : e.message,
+        e.isOffline ? '${l10n.removeMemberOffline} ${e.message}' : e.message,
         error: true,
       );
     } catch (e) {
@@ -456,8 +451,8 @@ class _MembersScreenState extends ConsumerState<MembersScreen> {
   Future<void> _transferOwnership(Member member) async {
     final l10n = AppLocalizations.of(context);
     final confirmed = await _confirm(
-      title: 'Make ${member.displayName} the owner?',
-      message: 'You will become a regular member and lose owner-only controls. This can be reversed only by the new owner.',
+      title: l10n.transferOwnerQuestion(member.displayName),
+      message: l10n.transferOwnerMessage,
       confirmLabel: l10n.transfer,
     );
     if (confirmed != true || !mounted) return;
@@ -477,13 +472,11 @@ class _MembersScreenState extends ConsumerState<MembersScreen> {
         // The next sync pulls the updated member roles.
       }
       if (!mounted) return;
-      _snack('${member.displayName} is now the owner.');
+      _snack(l10n.memberNowOwner(member.displayName));
     } on ApiException catch (e) {
       if (!mounted) return;
       _snack(
-        e.isOffline
-            ? 'Transferring ownership needs a connection. ${e.message}'
-            : e.message,
+        e.isOffline ? '${l10n.transferOffline} ${e.message}' : e.message,
         error: true,
       );
     } catch (e) {
@@ -497,7 +490,7 @@ class _MembersScreenState extends ConsumerState<MembersScreen> {
     final l10n = AppLocalizations.of(context);
     final confirmed = await _confirm(
       title: l10n.leaveHouse,
-      message: 'Leave this house? Your own account stays active.',
+      message: l10n.leaveHouseMessage,
       confirmLabel: l10n.leaveHouse,
     );
     if (confirmed != true || !mounted) return;
@@ -515,9 +508,7 @@ class _MembersScreenState extends ConsumerState<MembersScreen> {
     } on ApiException catch (e) {
       if (!mounted) return;
       _snack(
-        e.isOffline
-            ? 'Leaving a house needs a connection. ${e.message}'
-            : e.message,
+        e.isOffline ? '${l10n.leaveOffline} ${e.message}' : e.message,
         error: true,
       );
     } catch (e) {
@@ -528,17 +519,19 @@ class _MembersScreenState extends ConsumerState<MembersScreen> {
   }
 
   void _copyCode(String code) {
+    final l10n = AppLocalizations.of(context);
     final formatted = _formatCode(code);
     Clipboard.setData(ClipboardData(text: formatted));
-    _snack('Invite code $formatted copied.');
+    _snack(l10n.inviteCopied(formatted));
   }
 
   Future<void> _shareInvite(String houseName, String link) async {
+    final l10n = AppLocalizations.of(context);
     try {
       await SharePlus.instance.share(
         ShareParams(
-          text: 'Join $houseName on Cartwise: $link',
-          subject: 'Join $houseName on Cartwise',
+          text: l10n.inviteShareText(houseName, link),
+          subject: l10n.inviteShareSubject(houseName),
         ),
       );
     } catch (e) {

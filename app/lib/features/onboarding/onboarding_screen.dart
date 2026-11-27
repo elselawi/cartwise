@@ -6,7 +6,9 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/api/models.dart';
 import '../../core/providers.dart';
+import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
+import '../../widgets/brand_widgets.dart';
 
 enum _Mode { choose, create, join, ai }
 
@@ -28,7 +30,12 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   CountryOption? _country;
   CityOption? _city;
   String _language = 'en';
-  final Map<String, int> _profile = {'adults': 2, 'children': 0, 'babies': 0, 'pets': 0};
+  final Map<String, int> _profile = {
+    'adults': 2,
+    'children': 0,
+    'babies': 0,
+    'pets': 0,
+  };
   final Set<String> _diet = {};
   Map<String, dynamic>? _preview;
   String? _createdHouseId;
@@ -48,10 +55,16 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-      final pending = await ref.read(databaseProvider).getSetting('pendingJoinCode');
+      final pending = await ref
+          .read(databaseProvider)
+          .getSetting('pendingJoinCode');
       if (pending != null && pending.isNotEmpty && mounted) {
-        final code = pending.replaceAll(RegExp('[^A-Za-z0-9]'), '').toUpperCase();
-        _code.text = code.length == 8 ? '${code.substring(0, 4)}-${code.substring(4)}' : pending;
+        final code = pending
+            .replaceAll(RegExp('[^A-Za-z0-9]'), '')
+            .toUpperCase();
+        _code.text = code.length == 8
+            ? '${code.substring(0, 4)}-${code.substring(4)}'
+            : pending;
         setState(() => _mode = _Mode.join);
         await _loadPreview();
       }
@@ -72,13 +85,18 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     final selected = await showModalBottomSheet<CountryOption>(
       context: context,
       isScrollControlled: true,
-      builder: (context) => _CountryPicker(countries: countries),
+      builder: (context) =>
+          _CountryPicker(countries: countries, language: _language),
     );
     if (selected != null) {
       setState(() {
         _country = selected;
         _city = null;
-        _language = selected.languages.contains('ar') && selected.languages.first == 'ar' ? 'ar' : 'en';
+        _language =
+            selected.languages.contains('ar') &&
+                selected.languages.first == 'ar'
+            ? 'ar'
+            : 'en';
       });
     }
   }
@@ -97,7 +115,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   Future<void> _create() async {
     final l10n = AppLocalizations.of(context);
     if (_houseName.text.trim().isEmpty || _country == null || _city == null) {
-      setState(() => _error = 'Choose a name, country and city');
+      setState(() => _error = l10n.chooseNameCountryCity);
       return;
     }
     setState(() {
@@ -105,7 +123,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       _error = null;
     });
     try {
-      final data = await ref.read(apiClientProvider).createHouse(
+      final data = await ref
+          .read(apiClientProvider)
+          .createHouse(
             name: _houseName.text.trim(),
             countryCode: _country!.iso2,
             cityGeonameId: _city!.geonameId,
@@ -140,7 +160,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       _preview = null;
     });
     try {
-      final data = await ref.read(apiClientProvider).joinPreview(_code.text.replaceAll('-', ''));
+      final data = await ref
+          .read(apiClientProvider)
+          .joinPreview(_code.text.replaceAll('-', ''));
       setState(() => _preview = data);
     } on ApiException catch (e) {
       setState(() => _error = e.message);
@@ -155,11 +177,15 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       _error = null;
     });
     try {
-      final data = await ref.read(apiClientProvider).joinHouse(_code.text.replaceAll('-', ''));
+      final data = await ref
+          .read(apiClientProvider)
+          .joinHouse(_code.text.replaceAll('-', ''));
       final house = (data['house'] as Map).cast<String, dynamic>();
       await ref.read(databaseProvider).deleteSetting('pendingJoinCode');
       await ref.read(sessionControllerProvider.notifier).refresh();
-      await ref.read(activeHouseIdProvider.notifier).select(house['id'] as String);
+      await ref
+          .read(activeHouseIdProvider.notifier)
+          .select(house['id'] as String);
       if (!mounted) return;
       context.go('/house/${house['id']}/lists');
     } on ApiException catch (e) {
@@ -191,18 +217,51 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 620),
-              child: switch (_mode) {
-                _Mode.choose => _choose(l10n),
-                _Mode.create => _createForm(l10n),
-                _Mode.join => _joinForm(l10n),
-                _Mode.ai => _aiForm(l10n),
-              },
+      backgroundColor: Colors.transparent,
+      body: AppBackdrop(
+        dark: Theme.of(context).brightness == Brightness.dark,
+        child: SafeArea(
+          child: Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(24),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 620),
+                child: Column(
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Container(
+                          width: 42,
+                          height: 42,
+                          decoration: BoxDecoration(
+                            gradient: AppGradients.hero,
+                            borderRadius: BorderRadius.circular(15),
+                          ),
+                          child: const Icon(
+                            Icons.shopping_bag_rounded,
+                            color: AppColors.lime,
+                            size: 23,
+                          ),
+                        ),
+                        const SizedBox(width: 9),
+                        Text(
+                          l10n.appName.toLowerCase(),
+                          style: Theme.of(context).textTheme.titleLarge
+                              ?.copyWith(fontWeight: FontWeight.w900),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 20),
+                    switch (_mode) {
+                      _Mode.choose => _choose(l10n),
+                      _Mode.create => _createForm(l10n),
+                      _Mode.join => _joinForm(l10n),
+                      _Mode.ai => _aiForm(l10n),
+                    },
+                  ],
+                ),
+              ),
             ),
           ),
         ),
@@ -211,34 +270,63 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   }
 
   Widget _choose(AppLocalizations l10n) {
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(28),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Icon(Icons.home_work_outlined, size: 56, color: Theme.of(context).colorScheme.primary),
-            const SizedBox(height: 16),
-            Text(l10n.house, style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w700)),
-            const SizedBox(height: 24),
-            FilledButton.icon(
-              onPressed: () => setState(() => _mode = _Mode.create),
-              icon: const Icon(Icons.add_home_outlined),
-              label: Text(l10n.createHouse),
+    return BrandCard(
+      gradient: LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: [
+          Theme.of(context).colorScheme.primaryContainer
+              .withValues(alpha: 0.75),
+          Theme.of(context).colorScheme.surfaceContainerLow,
+        ],
+      ),
+      padding: const EdgeInsets.all(28),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Container(
+            width: 68,
+            height: 68,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: 0.55),
+              shape: BoxShape.circle,
             ),
-            const SizedBox(height: 12),
-            OutlinedButton.icon(
-              onPressed: () => setState(() => _mode = _Mode.join),
-              icon: const Icon(Icons.group_add_outlined),
-              label: Text(l10n.joinHouse),
+            child: const Text('🏡', style: TextStyle(fontSize: 34)),
+          ),
+          const SizedBox(height: 16),
+          Text(
+            l10n.house,
+            style: Theme.of(context).textTheme.headlineMedium
+                ?.copyWith(fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            l10n.yourKitchenInSync,
+            style: TextStyle(
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
             ),
-            const SizedBox(height: 16),
-            TextButton(
-              onPressed: () => ref.read(sessionControllerProvider.notifier).logout(),
-              child: Text(l10n.signOut),
-            ),
-          ],
-        ),
+          ),
+          const SizedBox(height: 24),
+          const SizedBox(height: 24),
+          FilledButton.icon(
+            onPressed: () => setState(() => _mode = _Mode.create),
+            icon: const Icon(Icons.add_home_outlined),
+            label: Text(l10n.createHouse),
+          ),
+          const SizedBox(height: 12),
+          OutlinedButton.icon(
+            onPressed: () => setState(() => _mode = _Mode.join),
+            icon: const Icon(Icons.group_add_outlined),
+            label: Text(l10n.joinHouse),
+          ),
+          const SizedBox(height: 16),
+          TextButton(
+            onPressed: () =>
+                ref.read(sessionControllerProvider.notifier).logout(),
+            child: Text(l10n.signOut),
+          ),
+        ],
       ),
     );
   }
@@ -250,7 +338,11 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(l10n.createHouse, style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700)),
+            Text(
+              l10n.createHouse,
+              style: Theme.of(context).textTheme.headlineSmall
+                  ?.copyWith(fontWeight: FontWeight.w700),
+            ),
             const SizedBox(height: 20),
             TextField(
               controller: _houseName,
@@ -260,7 +352,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             _PickerTile(
               icon: Icons.public,
               label: l10n.country,
-              value: _country == null ? null : '${_country!.flag}  ${_country!.name}',
+              value: _country == null
+                  ? null
+                  : '${_country!.flag}  ${_country!.displayName(_language)}',
               onTap: _pickCountry,
             ),
             const SizedBox(height: 12),
@@ -278,10 +372,14 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   ButtonSegment(value: 'ar', label: Text('العربية')),
                 ],
                 selected: {_language},
-                onSelectionChanged: (value) => setState(() => _language = value.first),
+                onSelectionChanged: (value) =>
+                    setState(() => _language = value.first),
               ),
             const SizedBox(height: 20),
-            Text(l10n.household, style: Theme.of(context).textTheme.titleMedium),
+            Text(
+              l10n.household,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
             const SizedBox(height: 8),
             Wrap(
               spacing: 8,
@@ -296,7 +394,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                       _ => l10n.pets,
                     },
                     value: entry.value,
-                    onChange: (value) => setState(() => _profile[entry.key] = value),
+                    onChange: (value) =>
+                        setState(() => _profile[entry.key] = value),
                   ),
               ],
             ),
@@ -323,13 +422,20 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             ),
             if (_error != null) ...[
               const SizedBox(height: 12),
-              Text(_error!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
+              Text(
+                _error!,
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
             ],
             const SizedBox(height: 20),
             FilledButton(
               onPressed: _busy ? null : _create,
               child: _busy
-                  ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
+                  ? const SizedBox(
+                      width: 20,
+                      height: 20,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
                   : Text(l10n.continueLabel),
             ),
             TextButton(
@@ -349,7 +455,11 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(l10n.joinTitle, style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700)),
+            Text(
+              l10n.joinTitle,
+              style: Theme.of(context).textTheme.headlineSmall
+                  ?.copyWith(fontWeight: FontWeight.w700),
+            ),
             const SizedBox(height: 16),
             TextField(
               controller: _code,
@@ -376,7 +486,10 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               ),
             if (_error != null) ...[
               const SizedBox(height: 12),
-              Text(_error!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
+              Text(
+                _error!,
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
             ],
             const SizedBox(height: 16),
             FilledButton(
@@ -384,7 +497,11 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   ? null
                   : (_preview == null ? _loadPreview : _join),
               child: _busy
-                  ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
+                  ? const SizedBox(
+                      width: 20,
+                      height: 20,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
                   : Text(_preview == null ? l10n.continueLabel : l10n.join),
             ),
             TextButton(
@@ -405,32 +522,56 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Icon(Icons.auto_awesome, size: 52, color: Theme.of(context).colorScheme.primary),
+            Icon(
+              Icons.auto_awesome,
+              size: 52,
+              color: Theme.of(context).colorScheme.primary,
+            ),
             const SizedBox(height: 16),
-            Text(l10n.aiSetupTitle, style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700)),
+            Text(
+              l10n.aiSetupTitle,
+              style: Theme.of(context).textTheme.headlineSmall
+                  ?.copyWith(fontWeight: FontWeight.w700),
+            ),
             const SizedBox(height: 12),
-            Text(l10n.aiSetupBody, style: Theme.of(context).textTheme.bodyLarge?.copyWith(height: 1.5)),
+            Text(
+              l10n.aiSetupBody,
+              style: Theme.of(context).textTheme.bodyLarge
+                  ?.copyWith(height: 1.5),
+            ),
             const SizedBox(height: 20),
             TextField(
               controller: _key,
               obscureText: true,
-              decoration: InputDecoration(labelText: l10n.pasteKey, prefixIcon: const Icon(Icons.key)),
+              decoration: InputDecoration(
+                labelText: l10n.pasteKey,
+                prefixIcon: const Icon(Icons.key),
+              ),
             ),
             const SizedBox(height: 12),
             Text(l10n.disclosure, style: Theme.of(context).textTheme.bodySmall),
             if (_error != null) ...[
               const SizedBox(height: 12),
-              Text(_error!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
+              Text(
+                _error!,
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
             ],
             const SizedBox(height: 20),
             FilledButton(
               onPressed: _busy ? null : _verifyKey,
               child: _busy
-                  ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
+                  ? const SizedBox(
+                      width: 20,
+                      height: 20,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
                   : Text(l10n.verify),
             ),
             TextButton(
-              onPressed: houseId == null ? null : () => context.go('/house/$houseId/lists'),
+              onPressed: houseId == null
+                  ? null
+                  : () => context.go('/house/$houseId/lists'),
               child: Text(l10n.skipForNow),
             ),
             if (_inviteCode != null)
@@ -450,7 +591,12 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 }
 
 class _PickerTile extends StatelessWidget {
-  const _PickerTile({required this.icon, required this.label, required this.value, this.onTap});
+  const _PickerTile({
+    required this.icon,
+    required this.label,
+    required this.value,
+    this.onTap,
+  });
   final IconData icon;
   final String label;
   final String? value;
@@ -475,7 +621,11 @@ class _PickerTile extends StatelessWidget {
 }
 
 class _StepperChip extends StatelessWidget {
-  const _StepperChip({required this.label, required this.value, required this.onChange});
+  const _StepperChip({
+    required this.label,
+    required this.value,
+    required this.onChange,
+  });
   final String label;
   final int value;
   final ValueChanged<int> onChange;
@@ -510,8 +660,9 @@ class _StepperChip extends StatelessWidget {
 }
 
 class _CountryPicker extends StatefulWidget {
-  const _CountryPicker({required this.countries});
+  const _CountryPicker({required this.countries, required this.language});
   final List<CountryOption> countries;
+  final String language;
 
   @override
   State<_CountryPicker> createState() => _CountryPickerState();
@@ -523,7 +674,13 @@ class _CountryPickerState extends State<_CountryPicker> {
   @override
   Widget build(BuildContext context) {
     final filtered = widget.countries
-        .where((c) => c.name.toLowerCase().contains(_query.toLowerCase()) || c.iso2.toLowerCase() == _query.toLowerCase())
+        .where(
+          (c) =>
+              c.name.toLowerCase().contains(_query.toLowerCase()) ||
+              (c.nameAr?.toLowerCase().contains(_query.toLowerCase()) ??
+                  false) ||
+              c.iso2.toLowerCase() == _query.toLowerCase(),
+        )
         .toList();
     return DraggableScrollableSheet(
       expand: false,
@@ -534,7 +691,10 @@ class _CountryPickerState extends State<_CountryPicker> {
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
             child: TextField(
               autofocus: true,
-              decoration: const InputDecoration(prefixIcon: Icon(Icons.search), labelText: 'Country'),
+              decoration: InputDecoration(
+                prefixIcon: const Icon(Icons.search),
+                labelText: AppLocalizations.of(context).country,
+              ),
               onChanged: (value) => setState(() => _query = value),
             ),
           ),
@@ -545,8 +705,11 @@ class _CountryPickerState extends State<_CountryPicker> {
               itemBuilder: (context, index) {
                 final country = filtered[index];
                 return ListTile(
-                  leading: Text(country.flag, style: const TextStyle(fontSize: 22)),
-                  title: Text(country.name),
+                  leading: Text(
+                    country.flag,
+                    style: const TextStyle(fontSize: 22),
+                  ),
+                  title: Text(country.displayName(widget.language)),
                   subtitle: Text('${country.currency} · ${country.timezone}'),
                   onTap: () => Navigator.pop(context, country),
                 );
@@ -620,7 +783,10 @@ class _CityPickerState extends State<_CityPicker> {
             child: TextField(
               controller: _query,
               autofocus: true,
-              decoration: const InputDecoration(prefixIcon: Icon(Icons.search), labelText: 'City'),
+              decoration: InputDecoration(
+                prefixIcon: const Icon(Icons.search),
+                labelText: AppLocalizations.of(context).city,
+              ),
               onChanged: _search,
             ),
           ),
@@ -628,7 +794,10 @@ class _CityPickerState extends State<_CityPicker> {
           if (_error != null)
             Padding(
               padding: const EdgeInsets.all(12),
-              child: Text(_error!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
+              child: Text(
+                _error!,
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
             ),
           Expanded(
             child: ListView.builder(
@@ -673,9 +842,13 @@ class _JoinScreenState extends ConsumerState<JoinScreen> {
 
   Future<void> _load() async {
     final session = ref.read(sessionControllerProvider).value;
-    final normalized = widget.code.replaceAll(RegExp('[^A-Za-z0-9]'), '').toUpperCase();
+    final normalized = widget.code
+        .replaceAll(RegExp('[^A-Za-z0-9]'), '')
+        .toUpperCase();
     if (session?.signedIn != true) {
-      await ref.read(databaseProvider).setSetting('pendingJoinCode', normalized);
+      await ref
+          .read(databaseProvider)
+          .setSetting('pendingJoinCode', normalized);
       return;
     }
     setState(() => _busy = true);
@@ -690,7 +863,9 @@ class _JoinScreenState extends ConsumerState<JoinScreen> {
   }
 
   Future<void> _join() async {
-    final normalized = widget.code.replaceAll(RegExp('[^A-Za-z0-9]'), '').toUpperCase();
+    final normalized = widget.code
+        .replaceAll(RegExp('[^A-Za-z0-9]'), '')
+        .toUpperCase();
     setState(() {
       _busy = true;
       _error = null;
@@ -700,7 +875,9 @@ class _JoinScreenState extends ConsumerState<JoinScreen> {
       final house = (data['house'] as Map).cast<String, dynamic>();
       await ref.read(databaseProvider).deleteSetting('pendingJoinCode');
       await ref.read(sessionControllerProvider.notifier).refresh();
-      await ref.read(activeHouseIdProvider.notifier).select(house['id'] as String);
+      await ref
+          .read(activeHouseIdProvider.notifier)
+          .select(house['id'] as String);
       if (!mounted) return;
       context.go('/house/${house['id']}/lists');
     } on ApiException catch (e) {
@@ -728,13 +905,23 @@ class _JoinScreenState extends ConsumerState<JoinScreen> {
                 children: [
                   const Icon(Icons.group_add_outlined, size: 48),
                   const SizedBox(height: 16),
-                  Text(l10n.joinTitle, style: Theme.of(context).textTheme.headlineSmall),
+                  Text(
+                    l10n.joinTitle,
+                    style: Theme.of(context).textTheme.headlineSmall,
+                  ),
                   const SizedBox(height: 12),
-                  SelectableText(widget.code, style: Theme.of(context).textTheme.titleLarge),
+                  SelectableText(
+                    widget.code,
+                    style: Theme.of(context).textTheme.titleLarge,
+                  ),
                   if (!signedIn) ...[
                     const SizedBox(height: 16),
-                    Text(l10n.signIn,
-                        style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant)),
+                    Text(
+                      l10n.signIn,
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      ),
+                    ),
                     const SizedBox(height: 12),
                     FilledButton(
                       onPressed: () => context.go('/welcome'),
@@ -742,10 +929,12 @@ class _JoinScreenState extends ConsumerState<JoinScreen> {
                     ),
                   ] else if (_preview != null) ...[
                     const SizedBox(height: 16),
-                    Text(l10n.joinPreview(
-                      _preview!['houseName']?.toString() ?? '',
-                      (_preview!['memberCount'] as num?)?.toInt() ?? 1,
-                    )),
+                    Text(
+                      l10n.joinPreview(
+                        _preview!['houseName']?.toString() ?? '',
+                        (_preview!['memberCount'] as num?)?.toInt() ?? 1,
+                      ),
+                    ),
                     const SizedBox(height: 16),
                     FilledButton(
                       onPressed: _busy ? null : _join,
@@ -758,7 +947,12 @@ class _JoinScreenState extends ConsumerState<JoinScreen> {
                     ),
                   if (_error != null) ...[
                     const SizedBox(height: 12),
-                    Text(_error!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
+                    Text(
+                      _error!,
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.error,
+                      ),
+                    ),
                   ],
                 ],
               ),

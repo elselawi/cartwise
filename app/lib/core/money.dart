@@ -19,14 +19,58 @@ double median(List<num> values) {
   if (values.isEmpty) return 0;
   final sorted = [...values]..sort();
   final mid = sorted.length ~/ 2;
-  return sorted.length.isEven ? (sorted[mid - 1] + sorted[mid]) / 2 : sorted[mid].toDouble();
+  return sorted.length.isEven
+      ? (sorted[mid - 1] + sorted[mid]) / 2
+      : sorted[mid].toDouble();
 }
 
-String formatMinor(int minor, String currency, int exp, {String locale = 'en'}) {
+String? arabicCurrencySymbol(String currency) =>
+    _arabicCurrencySymbols[currency];
+
+const _arabicCurrencySymbols = <String, String>{
+  'AED': 'د.إ',
+  'BHD': 'د.ب',
+  'DZD': 'د.ج',
+  'EGP': 'ج.م',
+  'IQD': 'د.ع',
+  'JOD': 'د.أ',
+  'KWD': 'د.ك',
+  'LBP': 'ل.ل',
+  'LYD': 'د.ل',
+  'MAD': 'د.م',
+  'OMR': 'ر.ع',
+  'QAR': 'ر.ق',
+  'SAR': 'ر.س',
+  'SDG': 'ج.س',
+  'SYP': 'ل.س',
+  'TND': 'د.ت',
+  'YER': 'ر.ي',
+  'USD': 'US\$',
+  'EUR': '€',
+  'GBP': '£',
+  'TRY': '₺',
+};
+
+String formatMinor(
+  int minor,
+  String currency,
+  int exp, {
+  String locale = 'en',
+}) {
   try {
-    final symbol = NumberFormat.simpleCurrency(locale: locale, name: currency).currencySymbol;
-    final body = NumberFormat.decimalPatternDigits(locale: locale, decimalDigits: exp)
-        .format(fromMinor(minor, exp));
+    final body = NumberFormat.decimalPatternDigits(
+      locale: locale,
+      decimalDigits: exp,
+    ).format(fromMinor(minor, exp));
+    final localized = locale.startsWith('ar')
+        ? _arabicCurrencySymbols[currency]
+        : null;
+    final symbol =
+        localized ??
+        NumberFormat.simpleCurrency(
+          locale: locale,
+          name: currency,
+        ).currencySymbol;
     if (symbol.trim().isEmpty) return body;
     final alphabetic = RegExp(r'\p{L}', unicode: true).hasMatch(symbol);
     return alphabetic ? '$body $symbol' : '$symbol$body';
@@ -36,7 +80,10 @@ String formatMinor(int minor, String currency, int exp, {String locale = 'en'}) 
 }
 
 int? parseMoneyToMinor(String input, int exp) {
-  final cleaned = input.trim().replaceAll(RegExp(r'\s'), '').replaceAll(',', '.');
+  final cleaned = input
+      .trim()
+      .replaceAll(RegExp(r'\s'), '')
+      .replaceAll(',', '.');
   if (!RegExp(r'^\d+(\.\d+)?$').hasMatch(cleaned)) return null;
   final value = double.tryParse(cleaned);
   if (value == null || value < 0 || value > 1000000) return null;
