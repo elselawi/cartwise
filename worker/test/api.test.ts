@@ -692,6 +692,8 @@ describe('Google auth', () => {
         { headers: { 'x-app-version': '1.0.0' } },
       );
       expect(callback.status).toBe(200);
+      expect(callback.headers.get('content-type')).toContain('text/html');
+      expect(callback.headers.get('content-security-policy')).toContain('sha256-');
       expect(await callback.text()).toContain('Signed in');
     } finally {
       vi.unstubAllGlobals();

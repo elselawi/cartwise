@@ -48,18 +48,17 @@ function page(title: string, message: string, close = false): string {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(title)}</title><style>body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;background:#f7f8f6;color:#1b1f1d}main{max-width:360px;padding:28px;text-align:center}h1{font-size:20px;margin:0 0 10px}p{line-height:1.5;color:#52605a}</style></head><body><main><h1>${escapeHtml(title)}</h1><p>${escapeHtml(message)}</p></main>${script}</body></html>`;
 }
 
-function pageResponse(
-  c: { header: (name: string, value: string) => void },
-  html: string,
-  status = 200,
-) {
-  c.header('content-type', 'text/html; charset=utf-8');
-  c.header('cache-control', 'no-store');
-  c.header(
-    'content-security-policy',
-    "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'",
-  );
-  return new Response(html, { status });
+function pageResponse(html: string, status = 200) {
+  return new Response(html, {
+    status,
+    headers: {
+      'content-type': 'text/html; charset=utf-8',
+      'cache-control': 'no-store',
+      'x-content-type-options': 'nosniff',
+      'content-security-policy':
+        "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'",
+    },
+  });
 }
 
 async function storeError(env: AppEnv['Bindings'], state: string, message: string) {
@@ -117,18 +116,14 @@ googleAuthRoutes.get('/callback', async (c) => {
   const error = c.req.query('error') ?? '';
 
   if (!state) {
-    return pageResponse(
-      c,
-      page('Sign-in failed', 'Google did not return a sign-in state. Open Cartwise and try again.'),
+    return pageResponse(page('Sign-in failed', 'Google did not return a sign-in state. Open Cartwise and try again.'),
       400,
     );
   }
   const stateKey = `google:state:${state}`;
   const stateRaw = await c.env.CACHE.get(stateKey);
   if (!stateRaw) {
-    return pageResponse(
-      c,
-      page('Sign-in expired', 'This sign-in link has expired. Open Cartwise and try again.'),
+    return pageResponse(page('Sign-in expired', 'This sign-in link has expired. Open Cartwise and try again.'),
       400,
     );
   }
@@ -136,23 +131,19 @@ googleAuthRoutes.get('/callback', async (c) => {
   if (error) {
     await storeError(c.env, state, 'Google sign-in was cancelled.');
     await c.env.CACHE.delete(stateKey);
-    return pageResponse(
-      c,
-      page('Sign-in cancelled', 'You can close this window and try again in Cartwise.', true),
+    return pageResponse(page('Sign-in cancelled', 'You can close this window and try again in Cartwise.', true),
       400,
     );
   }
   if (!code) {
     await storeError(c.env, state, 'Google did not return an authorization code.');
     await c.env.CACHE.delete(stateKey);
-    return pageResponse(
-      c,
-      page('Sign-in failed', 'Google did not return an authorization code. Try again.'),
+    return pageResponse(page('Sign-in failed', 'Google did not return an authorization code. Try again.'),
       400,
     );
   }
   if (!c.env.GOOGLE_CLIENT_ID || !c.env.GOOGLE_CLIENT_SECRET) {
-    return pageResponse(c, page('Sign-in unavailable', 'Google sign-in is not configured.'), 503);
+    return pageResponse(page('Sign-in unavailable', 'Google sign-in is not configured.'), 503);
   }
 
   let codeVerifier: string | undefined;
@@ -265,17 +256,13 @@ googleAuthRoutes.get('/callback', async (c) => {
       expirationTtl: 300,
     });
     await c.env.CACHE.delete(stateKey);
-    return pageResponse(
-      c,
-      page('Signed in', 'You can close this window and return to Cartwise.', true),
+    return pageResponse(page('Signed in', 'You can close this window and return to Cartwise.', true),
     );
   } catch (e) {
     logger.warn('google.callback_failed', { error: (e as Error).message });
     await storeError(c.env, state, 'Google sign-in could not be completed. Try again.');
     await c.env.CACHE.delete(stateKey);
-    return pageResponse(
-      c,
-      page(
+    return pageResponse(page(
         'Sign-in failed',
         'Google sign-in could not be completed. Close this window and try again.',
       ),
