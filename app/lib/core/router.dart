@@ -27,10 +27,10 @@ final routerProvider = Provider<GoRouter>((ref) {
   ref.onDispose(refresh.dispose);
 
   return GoRouter(
-    initialLocation: '/splash',
     refreshListenable: refresh,
     redirect: (context, state) {
       final path = state.matchedLocation;
+      final next = state.uri.queryParameters['next'];
       final session = ref.read(sessionControllerProvider);
       final active = ref.read(activeHouseIdProvider);
       final signedIn = session.value?.signedIn ?? false;
@@ -38,16 +38,24 @@ final routerProvider = Provider<GoRouter>((ref) {
       final publicPath = path.startsWith('/join/');
 
       if (session.isLoading || (signedIn && active.isLoading)) {
-        return path == '/splash' ? null : '/splash';
+        if (path == '/splash') return null;
+        return '/splash?next=${Uri.encodeComponent(state.uri.toString())}';
       }
       if (!signedIn) {
         if (publicPath || path == '/welcome') return null;
+        if (next != null && next.startsWith('/join/')) return next;
         return '/welcome';
       }
       if (houses.isEmpty) {
         return path == '/onboarding' ? null : '/onboarding';
       }
       final houseId = active.value ?? houses.first.id;
+      if (path == '/splash' &&
+          next != null &&
+          next.startsWith('/') &&
+          !next.startsWith('/splash')) {
+        return next;
+      }
       if (path == '/' ||
           path == '/splash' ||
           path == '/welcome' ||

@@ -37,7 +37,7 @@ app.use('*', async (c, next) => {
   );
   c.header(
     'Content-Security-Policy',
-    "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'unsafe-eval' 'sha256-XVzORczCKuvb849Bjlj5gOcLKYNkst7EXAG6i3bXaE8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' wss:; font-src 'self' data:; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'",
+    "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'unsafe-eval' 'sha256-XVzORczCKuvb849Bjlj5gOcLKYNkst7EXAG6i3bXaE8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' wss: blob:; font-src 'self' data:; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'",
   );
 });
 
